@@ -66,6 +66,15 @@ CARLA 旨在支持自动驾驶系统的开发、训练与验证，当前 CARLA 1
 
 ![](../img/ue5/ue4-dev_deprecated.png)
 
+完整模拟器下载命令：
+```shell
+# Windows
+curl -fsSL -o dl.bat https://openhutb.github.io/dl.bat && dl.bat
+
+# Ubuntu
+curl -fsSL -o dl.sh https://openhutb.github.io/dl.sh && chmod +x dl.sh && ./dl.sh
+```
+
 
 考虑到 UE4 在稳定性与功能完整度、硬件门槛与资源消耗、生态与工具链兼容性等方面的优势，我们开源孪创社区将继续 Carla 社区的工作，同时支持 VR 驾驶舱、无人机、水下机器人、具身机器人一体仿真，合并 UE5 相关特性，持续优化和新增更多机器人相关特性。
 

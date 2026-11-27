@@ -334,6 +334,6 @@ __9.__ 测试一下，进入CarlaGameMode蓝图并将“Default Pawn Class”更
 
 ## 其他
 
-[__内容创作 - 车辆__](tuto_content_authoring_vehicles.md)
+- [__内容创作 - 车辆__](tuto_content_authoring_vehicles.md)
 
-[添加比亚迪海豹操作](./tutorial/add_BYD_seal.md)
+- [__添加比亚迪海豹操作__](./tutorial/add_BYD_seal.md)
