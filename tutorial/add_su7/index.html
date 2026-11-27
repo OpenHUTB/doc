@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <link rel="shortcut icon" href="../../img/favicon.ico" />
+    <title>添加小米 SU7 - 开源孪创</title>
+    <link rel="stylesheet" href="../../css/theme.css" />
+    <link rel="stylesheet" href="../../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../../extra.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "\u6dfb\u52a0\u5c0f\u7c73 SU7";
+        var mkdocs_page_input_path = "tutorial/add_su7.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../.." class="icon icon-home"> 开源孪创
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+      <input type="text" name="q" placeholder="搜索文档" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption"><span class="caption-text">载具</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../vehicle/">无人车</a>
+                  </li>
+                  <li class="toctree-l1"><a class="" href="https://openhutb.github.io/air_doc/dev/Carla_Air/">无人机</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >潜水器</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../rov/">使用说明</a>
+                </li>
+                <li class="toctree-l2"><a class="" href="https://openhutb.github.io/mujoco_plugin/underwater/">MuJoCo 插件</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">模拟</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../concept/">概念</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../modules/">模块</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../development/">开发</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">场景</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../map_twin/">地图孪生</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../assert_twin/">资产孪生</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../unreal_engine/">模拟引擎</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">其他</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../ref/">参考目录</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../ecology/">生态系统</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../contribution/">贡献指南</a>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../..">开源孪创</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../.." class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">添加小米 SU7</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/OpenHUTB/doc/edit/master/docs/tutorial/add_su7.md"> 编辑页面</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <div><h1 id="su7">添加小米 SU7</h1>
+<p>为了应对国内<strong>自动驾驶</strong>、<strong>空地一体</strong>等场景在的高保真仿真需求，我们社区创建了大量<strong>国产车辆和地图</strong>，以加速开发和测试工作。已有的国产资产请见<a href="https://OpenHUTB.github.io/doc/catalogue_vehicles/">车辆目录</a> 和<a href="https://OpenHUTB.github.io/doc/core_map/#non-layered-maps">地图目录</a>。</p>
+<p>通过从源码构建 OpenHUTB，可以通过虚幻编辑器快速便捷地为它添加一款载具。</p>
+<h2 id="_1">准备工作</h2>
+<p>为了将自定义的一款载具添加到 OpenHUTB 中，需要做好如下准备工作：</p>
+<ul>
+<li>已经准备好的载具模型</li>
+<li>一份从源码构建的 OpenHUTB 和虚幻编辑器（详见 https://OpenHUTB.github.io/doc/build_windows/ ）</li>
+<li>安装好 OpenHUTB API 的 Python 环境</li>
+<li>最新版本的 Blender</li>
+</ul>
+<p>在本文中，将以小米 SU7 为例，将这款载具添加到 OpenHUTB 模拟器（兼容 Carla） 中，可以在 Sketchfab 中下载到所需要的资源：https://sketchfab.com/3d-models/xiaomi-su7-ca2cda599f5341068c992c9f44551bf9</p>
+<p><img alt="Sketchfab 的小米 SU7 资源" src="../../img/su7/sketchfab.png"></p>
+<h2 id="_2">准备要导入的载具</h2>
+<h3 id="_3">模型准备</h3>
+<p>首先将你所需要的模型下载到本地并解压，在这里选择了 gltf 格式</p>
+<p><img alt="选择的模型格式" src="../../img/su7/scene_gltf.png"></p>
+<p>打开 Blender，选择file -&gt; import -&gt; gltf即可导入：</p>
+<p><img alt="Blender 导入 gltf 格式" src="../../img/su7/import_gltf.png"></p>
+<p>接下来开始检查并整理模型，打开 face orientation，检查所有面的内外朝向都没问题（确保没有面的外侧是红色的）</p>
+<p><img alt="" src="../../img/su7/chek_face_orientation.png"></p>
+<p>为了方便后续的骨骼绑定，强烈建议将模型划分为 4 个轮子和车身两个部分：</p>
+<p><img alt="模型划分" src="../../img/su7/two_part.png"></p>
+<p>接下来，将模型缩放到以米为单位，并且以 x 轴为正前方，z 轴朝上，并且车轮刚好接触地面：</p>
+<p><img alt="缩放模型" src="../../img/su7/scale.png"></p>
+<p>（可选）如果希望给载具更多细节，可以从官方下载车牌并置于车头和车尾（ https://carla-assets.s3.us-east-005.backblazeb2.com/fbx/LicensePlate.rar ）</p>
+<p><img alt="为载具添加车牌" src="../../img/su7/license_plate.png"></p>
+<h3 id="_4">骨架对齐</h3>
+<p>接下来，下载所需要的载具骨架（ https://carla-assets.s3.us-east-005.backblazeb2.com/fbx/VehicleSkeleton.rar ），选择 file -&gt; import -&gt; fbx 导入到 Blender 中</p>
+<p><img alt="Blender 导入 fbx" src="../../img/su7/import_fbx.png"></p>
+<p>5 个骨骼为：Vehicle_Base（车身），Wheel_Front_Left（左前轮），Wheel_Front_Right（右前轮），Wheel_Rear_Left（左后轮）以及 Wheel_Rear_Right（右后轮）</p>
+<p>小心地将 4 个轮子的骨骼尾部对齐到车轮的中心</p>
+<p><img alt="轮子的骨骼尾部对齐到车轮的中心" src="../../img/su7/align.png"></p>
+<p><img alt="轮子的骨骼尾部对齐到车轮的中心 2" src="../../img/su7/align_2.png"></p>
+<p>接下来为 Base 和 Wheels 各添加一个 Modifier -&gt; Deform -&gt; Armature，object选择我们的骨架</p>
+<p><img alt="为车身添加 Armature" src="../../img/su7/add_modifier.png"></p>
+<h3 id="_5">顶点组绑定</h3>
+<p>接下来为每个轮子绑定到和 4 个骨骼同名的顶点组上：</p>
+<p><img alt="轮子绑定到和骨骼同名的顶点组" src="../../img/su7/binding.png"></p>
+<p>车身绑定为 Vehicle_Base:</p>
+<p><img alt="车身绑定" src="../../img/su7/binding_vehicle_base.png"></p>
+<p>做完这些工作之后，理论上你就已经完成了骨骼绑定，可以通过在 Pose Mode 下进行摆布验证骨骼是否都被正确绑定了</p>
+<p><img alt="验证骨骼绑定" src="../../img/su7/check_bone.gif"></p>
+<h3 id="_6">材质命名</h3>
+<p>在导出之前，强烈建议按照 Carla 的材质命名标准（M_CarPart_CarName）进行重新命名：</p>
+<p><img alt="按照 Carla 标准重命名" src="../../img/su7/rename.png"></p>
+<h3 id="_7">导出模型</h3>
+<p>上述工作都就绪之后，可以导出模型，选择 file -&gt; export -&gt; fbx，按照图中的设置导出模型</p>
+<p><img alt="导入 fbx 模型" src="../../img/su7/export_fbx.png"></p>
+<h1 id="_8">导入虚幻编辑器</h1>
+<p>首先打开虚幻编辑器，进入 Content-&gt;Carla-&gt;Static-&gt;Car-&gt;4Wheeled 下新建一个文件夹命名为导入的载具，并将导出的 fbx 进行导入，在导入的时候选择材质继承 M_CarPaint_Master，并重载 Base Color。</p>
+<p><img alt="导入到虚幻编辑器" src="../../img/su7/import_unreal.png"></p>
+<p>导入完成之后，打开骨骼模型</p>
+<p><img alt="" src="../../img/su7/open_bone.png"></p>
+<p>但是看着好像和在 Blender 看到的模型不太一样</p>
+<p><img alt="查看模型" src="../../img/su7/view_blender_model.png"></p>
+<p>不用担心，接下来把车灯和车窗换成已经有的透明材质（这里为了直接使用了特斯拉现成的车灯材质，为了美观把车漆调成了小米 SU7 的经典配色）。</p>
+<p><img alt="调色" src="../../img/su7/adjust_color.png"></p>
+<h3 id="_9">创建物理资产</h3>
+<p>打开物理资产</p>
+<p><img alt="物理资产" src="../../img/su7/open_physical_assert.png"></p>
+<p>选择 4 个轮子，选择 sphere 后重新生成碰撞体</p>
+<p><img alt="重新生成碰撞体" src="../../img/su7/re_generate_bodies.png"></p>
+<p>再把物理类型调成 Kinematic</p>
+<p><img alt="调整物理类型" src="../../img/su7/adjust_physical.png"></p>
+<p>同理，vehicle_base 选择为 Single Convex Hull 之后再重新生成（这样的碰撞基本够用，如果还需要更精细的类型就需要自行创建模型），物理类型是 Default</p>
+<p><img alt="" src="../../img/su7/single_convex_hull.png"></p>
+<h3 id="_10">创建动画</h3>
+<p>首先右键新建一个动画蓝图</p>
+<p><img alt="新建动画蓝图" src="../../img/su7/new_bp.png"></p>
+<p>父类选择 VehicleAnimInstance，骨骼选择已经有的骨骼</p>
+<p><img alt="选择父类" src="../../img/su7/vehile_anim_instance.png"></p>
+<p>接下来，找到 Content-&gt;Carla-&gt;Static-&gt;Car-&gt;4Wheeled-&gt;Tesla-&gt;Tesla_Animation 并打开，复制蓝图中的所有节点</p>
+<p><img alt="复制已有特斯拉蓝图" src="../../img/su7/copy_bp.png"></p>
+<p>再见这些节点粘贴到刚才新建的动画蓝图中，完成连线并点击左上角的编译，保存并退出</p>
+<p><img alt="连线并编译" src="../../img/su7/link_compile.png"></p>
+<h3 id="_11">配置载具蓝图</h3>
+<p>打开 Content-&gt;Carla-Blueprints-&gt;Vehicles，创建一个新的文件夹并命名为导入的载具</p>
+<p>右键选择新建蓝图，选择 VehicleWheel，分别为 BP_SU7_FrontWheel 和 BP_SU7_RearWheel</p>
+<p><img alt="新建小米 SU7 车轮蓝图" src="../../img/su7/config_bp.png"></p>
+<p>其中前轮（FrontWheel）如下配置：Collision Mesh 选择为 Wheel_Shape，Radius 和 Width 按照实际模型填写（这里因为和特斯拉的车辆尺寸差不多，这里直接使用特斯拉的尺寸），选择不被手刹影响，并且舵角为70</p>
+<p><img alt="配置前轮" src="../../img/su7/config_front_wheel.png"></p>
+<p>后轮（RearWheel）也同理，只是勾选可以被手刹影响，并且舵角为 0</p>
+<p><img alt="配置后轮" src="../../img/su7/config_rear_wheel.png"></p>
+<p>保存并点击左上角编译之后，在原地右键新建一个蓝图，选择 BaseVehiclePawn</p>
+<p><img alt="新建生成蓝图" src="../../img/su7/new_base_vehicle_pawn.png"></p>
+<p>点击打开，分别在 Mesh 配置刚才准备好的动画、骨骼模型以及 VehicleMovement 中配置 4 个轮子的蓝图</p>
+<p><img alt="配置网格" src="../../img/su7/config_mesh.png"></p>
+<p><img alt="配置 4 个轮子" src="../../img/su7/config_mesh_2.png"></p>
+<p>点击左上角编译并保存退出</p>
+<h3 id="_12">注册载具</h3>
+<p>打开 Content-&gt;Carla-Blueprints-&gt;Vehicles-&gt;VehicleFactory，点开 Vehicles</p>
+<p><img alt="在载具工厂中注册" src="../../img/su7/regist_vehicle.png"></p>
+<p>新建一个元素，填入汽车厂商以及型号，并指定为我们刚才创建的载具蓝图，完成之后保存编译退出</p>
+<p><img alt="填入产商和型号" src="../../img/su7/fill_in_factory.png"></p>
+<h2 id="_13">测试载具</h2>
+<p>完成上述所有工作之后，点击右上角的 Launch，启动 OpenHUTB 模拟器</p>
+<p>待 OpenHUTB 启动之后，打开控制台进入安装有 OpenHUTB API 的环境，找到 manual_control.py 脚本，增加参数 <code>--filter su7</code> 并启动</p>
+<p><img alt="命令行启动" src="../../img/su7/launch.png"></p>
+<p>接下来请通过轻推 <code>w</code> 键以享受驾驶之旅！</p>
+<p><img alt="手动驾驶" src="../../img/su7/manual_control.png"></p>
+<p>如果还想体验其他国产车的驾驶，请参考国产车目录：https://OpenHUTB.github.io/doc/catalogue_vehicles/</p>
+<h2 id="_14">结语</h2>
+<p>本文讲述如何将一个三维模型作为载具添加到 OpenHUTB 模拟器中。如果不想操作这么麻烦，可以直接跳转之前的步骤，直接下载已经打包好的场景，按照上一步中的<code>测试载具</code>进行连接驾驶。
+</p><div class="highlight"><pre><span></span><code><span class="c1"># Windows 系统的下载命令，运行 CarlaUE4.exe 启动模拟器</span>
+curl<span class="w"> </span>-fsSL<span class="w"> </span>-o<span class="w"> </span>dl.bat<span class="w"> </span>https://OpenHUTB.github.io/dl.bat<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>dl.bat
+
+<span class="c1"># Ubuntu 系统的下载命令，运行 CarlaUE4.sh 启动模拟器</span>
+curl<span class="w"> </span>-fsSL<span class="w"> </span>-o<span class="w"> </span>dl.sh<span class="w"> </span>https://OpenHUTB.github.io/dl.sh<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>chmod<span class="w"> </span>+x<span class="w"> </span>dl.sh<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>./dl.sh
+</code></pre></div>
+<h2 id="_15">参考</h2>
+<ul>
+<li>
+<p>添加新车：https://OpenHUTB.github.io/doc/tuto_A_add_vehicle/</p>
+</li>
+<li>
+<p>为 CarLA 添加一辆小米 SU7 Part I： https://www.cnblogs.com/uzuki/p/18810607</p>
+</li>
+<li>
+<p>添加自定义车辆： https://github.com/carla-simulator/carla/issues/1779</p>
+</li>
+<li>
+<p>小米 SU7 模型： https://sketchfab.com/3d-models/xiaomi-su7-ca2cda599f5341068c992c9f44551bf9</p>
+</li>
+</ul></div>
+              
+            </div>
+          </div><footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+      <p>OpenHUTB 版权所有 &copy; 2026</p>
+  </div>
+
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/OpenHUTB/doc" style="color: #fcfcfc">OpenHUTB</a>
+        </span>
+    
+    
+    
+  </span>
+</div>
+    <script src="../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../..";</script>
+    <script src="../../js/theme_extra.js"></script>
+    <script src="../../js/theme.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.4/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+      <script src="https://cdn.rawgit.com/knsv/mermaid/6.0.0/dist/mermaid.min.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/raphael/2.2.7/raphael.min.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/underscore.js/1.8.3/underscore-min.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/js-sequence-diagrams/1.0.6/sequence-diagram-min.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/flowchart/1.6.5/flowchart.min.js"></script>
+      <script src="../../js/umlconvert.js"></script>
+      <script src="../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>
