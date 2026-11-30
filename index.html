@@ -143,7 +143,17 @@
 </li>
 </ul>
 </div>
-<p>   如果对本文档中有任何问题可以在的<a href="https://github.com/OpenHUTB/doc/issues">问题</a>或<a href="https://mp.weixin.qq.com/s/Fxfh98b-UEpJhbINDjroJQ">公众号</a>页面讨论或者提交<a href="https://github.com/OpenHUTB/.github/blob/master/CONTRIBUTING.md">拉取请求</a>直接修改文档。</p></div>
+<p>   如果对本文档中有任何问题可以在的<a href="https://github.com/OpenHUTB/doc/issues">问题</a>或<a href="https://mp.weixin.qq.com/s/Fxfh98b-UEpJhbINDjroJQ">公众号</a>页面讨论或者提交<a href="https://github.com/OpenHUTB/.github/blob/master/CONTRIBUTING.md">拉取请求</a>直接修改文档。</p>
+<script>
+(function () {
+  var raw = window.location.search.match(/[?&]ticket=([^&]*)/);
+  if (!raw) return;
+  var target = "/doc/score/?ticket=" + raw[1];
+  var uid = window.location.search.match(/[?&]userID=([^&]*)/i);
+  if (uid) target += "&userID=" + uid[1];
+  window.location.replace(target);
+})();
+</script></div>
               
             </div>
           </div><footer>
@@ -198,5 +208,5 @@
 
 <!--
 MkDocs version : 1.5.9
-Build Date UTC : 2026-11-30 08:35:18.981341+00:00
+Build Date UTC : 2026-11-30 10:25:45.531926+00:00
 -->

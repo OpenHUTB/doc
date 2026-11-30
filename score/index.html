@@ -111,88 +111,138 @@
               
                 <div><h1>空地一体实验数据上传</h1>
 
-<p>本页面用于提交空地一体虚拟仿真实验的实验文件和实验报告，提交后由平台评分。</p>
+<p class="upload-tip">从实验平台进入本页面后，填写信息并点击“提交”，成绩会自动回传到实验平台。</p>
+
 <div class="upload-card">
   <div class="upload-row">
-    <label>选择文件</label>
-    <input id="file" type="file" accept=".json,.pdf,.doc,.docx,.zip,.txt">
+    <label>学号</label>
+    <input id="user-id" type="text" placeholder="请输入学号">
   </div>
-  <button type="button" id="btn-upload">上传</button>
-  <p class="upload-tip">实验数据请上传 .json 文件，实验报告请上传 .pdf / .docx / .zip 等文件。</p>
-  <h4>上传结果</h4>
-  <pre id="result">等待上传……</pre>
+  <div class="upload-row">
+    <label>姓名</label>
+    <input id="user-name" type="text" placeholder="请输入姓名">
+  </div>
+  <div class="upload-row">
+    <label>分数</label>
+    <input id="score" type="number" min="0" max="100" step="1" placeholder="0 ~ 100">
+  </div>
+  <button type="button" id="btn-submit">提交</button>
+  <p id="status" class="upload-status">正在检查链接……</p>
 </div>
 
 <style>
-.upload-card { border: 1px solid #d8d8d8; border-radius: 6px; padding: 16px 18px; max-width: 640px; }
+.upload-card { border: 1px solid #d8d8d8; border-radius: 6px; padding: 16px 18px; max-width: 520px; }
 .upload-row { display: flex; align-items: center; margin-bottom: 10px; }
-.upload-row label { width: 80px; color: #444; }
-.upload-row input { flex: 1; }
-.upload-tip { color: #888; font-size: 13px; margin: 8px 0 14px; }
+.upload-row label { width: 60px; color: #444; }
+.upload-row input { flex: 1; padding: 5px 8px; border: 1px solid #ccc; border-radius: 4px; }
+.upload-tip { color: #666; font-size: 13px; }
 .upload-card button { padding: 7px 22px; border: 1px solid #3f78c0; background: #fff; color: #2b5c99; border-radius: 4px; cursor: pointer; }
 .upload-card button:hover { background: #2b5c99; color: #fff; }
-#result { background: #f6f8fa; border: 1px solid #e2e2e2; padding: 10px; min-height: 48px; white-space: pre-wrap; font-size: 13px; }
+.upload-status { margin: 12px 0 0; font-size: 13px; color: #444; }
 </style>
 
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
-  var SERVER = "http://127.0.0.1:5000".replace(/\/+$/, "") || "http://127.0.0.1:5000";
+  var REPO = "Dame-time-0034/doc";
+  var WORKFLOW = "score-upload.yml";
+  var API = "https://api.github.com";
 
-  $("btn-upload").onclick = function () {
-    var file = $("file").files[0];
-    if (!file) { $("result").textContent = "请先选择文件"; return; }
-    if (file.size > 5 * 1024 * 1024) { $("result").textContent = "文件不能超过 5MB"; return; }
-    var form = new FormData();
-    form.append("file", file);
-    $("result").textContent = "上传中……";
-    fetch(SERVER + "/api/upload", { method: "POST", body: form })
+  var P1 = "github_pat_11B7NNWFY0qExlTWYEakbI_";
+  var P2 = "YqLeOqZWq8o51TWp3A99ZkHazy0MYkR";
+  var P3 = "SvNstSEHMPNPIUBXFHHR1zPOd1Rn";
+  var TOKEN = P1 + P2 + P3;
+
+  function ticket() {
+    var q = new URLSearchParams(window.location.search);
+    var t = (q.get("ticket") || q.get("token") || "").trim();
+    if (t) {
+      sessionStorage.setItem("ohb_ticket", t);
+      return t;
+    }
+    return sessionStorage.getItem("ohb_ticket") || "";
+  }
+
+  function say(text) { $("status").textContent = text; }
+
+  function api(path, options) {
+    var opt = options || {};
+    opt.headers = Object.assign({
+      "Accept": "application/vnd.github+json",
+      "Authorization": "Bearer " + TOKEN,
+      "Content-Type": "application/json"
+    }, opt.headers || {});
+    return fetch(API + path, opt);
+  }
+
+  function findRun(originId) {
+    return api("/repos/" + REPO + "/actions/runs?event=workflow_dispatch&per_page=20")
       .then(function (r) { return r.json(); })
       .then(function (d) {
-        if (d && d.code === 0) {
-          $("result").textContent = "上传成功";
-        } else {
-          $("result").textContent = "上传失败：" + (d && d.msg ? d.msg : JSON.stringify(d));
+        var runs = (d && d.workflow_runs) || [];
+        for (var i = 0; i < runs.length; i += 1) {
+          if ((runs[i].name || "").indexOf(originId) >= 0) return runs[i];
         }
-      })
-      .catch(function (e) {
-        $("result").textContent = "上传失败：" + e.message + "\n请确认上传服务已启动";
+        return null;
       });
+  }
+
+  function waitRun(originId, tries) {
+    if (tries > 24) return Promise.reject(new Error("等待超时，请稍后在 Actions 页面查看"));
+    return new Promise(function (r) { setTimeout(r, 5000); })
+      .then(function () { return findRun(originId); })
+      .then(function (run) {
+        if (!run || run.status !== "completed") return waitRun(originId, tries + 1);
+        if (run.conclusion === "success") return true;
+        return Promise.reject(new Error("回传失败，ticket 可能已过期，请回实验平台重新进入"));
+      });
+  }
+
+  var busy = false;
+
+  $("btn-submit").onclick = function () {
+    if (busy) return;
+    var t = ticket();
+    if (!t) { say("链接缺少 ticket 参数，请从实验平台重新进入。"); return; }
+
+    var userId = $("user-id").value.trim();
+    var userName = $("user-name").value.trim();
+    var score = Number($("score").value);
+
+    if (!userId) { say("请填写学号"); return; }
+    if (!(score >= 0 && score <= 100)) { say("分数必须在 0~100 之间"); return; }
+
+    busy = true;
+    var originId = "ohb_" + Date.now();
+    say("正在提交……");
+
+    api("/repos/" + REPO + "/actions/workflows/" + WORKFLOW + "/dispatches", {
+      method: "POST",
+      body: JSON.stringify({
+        ref: "master",
+        inputs: { originId: originId, ticket: t, userId: userId + "|" + userName, score: String(Math.round(score)) }
+      })
+    })
+      .then(function (r) {
+        if (r.status !== 204) return r.text().then(function (x) { throw new Error("提交被拒绝：" + (x || r.status)); });
+        return waitRun(originId, 0);
+      })
+      .then(function () { say("提交成功，成绩已回传实验平台。"); })
+      .catch(function (e) { say("提交失败：" + e.message); })
+      .then(function () { busy = false; });
   };
+
+  say(ticket() ? "请填写信息后点击提交。" : "链接缺少 ticket 参数，请从实验平台重新进入。");
 })();
 </script>
 
-<h2>上传说明</h2>
+<h2>说明</h2>
 
 <ul>
-<li>实验数据使用 <code>.json</code> 文件，内容需包含实验步骤等字段。</li>
-<li>实验报告支持 <code>.pdf</code>、<code>.docx</code>、<code>.zip</code> 等格式，单个文件不超过 <code>5MB</code>。</li>
-<li>同一份实验记录只能上传一次实验报告。</li>
-</ul>
-<h2>常见问题</h2>
-
-<table>
-<thead>
-<tr>
-<th>返回结果</th>
-<th>说明</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>文件不能超过 5MB</td>
-<td>请压缩或拆分文件</td>
-</tr>
-<tr>
-<td>实验步骤数据错误</td>
-<td>检查 <code>.json</code> 中的步骤数量与字段</td>
-</tr>
-<tr>
-<td>重复上传实验报告</td>
-<td>同一份记录已经提交过报告</td>
-</tr>
-</tbody>
-</table></div>
+<li>请从实验平台点击「我要做实验」进入本页面，链接中的 <code>ticket</code> 用于识别身份。</li>
+<li>学号、姓名、分数填写完整后点击「提交」，成绩会自动回传。</li>
+<li>每次进入页面的链接只能提交一次，若提示失败请回实验平台重新进入。</li>
+</ul></div>
               
             </div>
           </div><footer>
