@@ -27,7 +27,7 @@
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
-  var SERVER = "http://127.0.0.1:5000";
+  var SERVER = "{{ score_api }}".replace(/\/+$/, "") || "http://127.0.0.1:5000";
 
   $("btn-upload").onclick = function () {
     var file = $("file").files[0];
