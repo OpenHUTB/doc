@@ -76,6 +76,7 @@ nav:
   - 参考目录: 'ref.md'
   - 生态系统: 'ecology.md'
   - 贡献指南: 'contribution.md'
+  - 空地一体实验数据上传: 'score.md'
 
 # - mdx_math 用于行内公式显示
 markdown_extensions:
