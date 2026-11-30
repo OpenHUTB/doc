@@ -172,12 +172,18 @@
       });
   }
 
+  var START = 0;
+
   function waitRun(originId, tries) {
-    if (tries > 24) return Promise.reject(new Error("等待超时，请稍后在 Actions 页面查看"));
+    if (Date.now() - START > 180000) return Promise.reject(new Error("等待超时，请稍后在 Actions 页面查看"));
     return new Promise(function (r) { setTimeout(r, 5000); })
       .then(function () { return findRun(originId); })
       .then(function (run) {
-        if (!run || run.status !== "completed") return waitRun(originId, tries + 1);
+        if (!run || run.status !== "completed") {
+          var sec = Math.round((Date.now() - START) / 1000);
+          if (sec >= 20) say("已提交，正在回传（已等待 " + sec + " 秒，请勿关闭页面）");
+          return waitRun(originId, tries + 1);
+        }
         if (run.conclusion === "success") return true;
         return Promise.reject(new Error("回传失败，ticket 可能已过期，请回实验平台重新进入"));
       });
@@ -210,6 +216,7 @@
 
         say("正在提交……");
         var originId = "ohb_" + Date.now();
+        START = Date.now();
         return api("/repos/" + REPO + "/actions/workflows/" + WORKFLOW + "/dispatches", {
           method: "POST",
           body: JSON.stringify({
@@ -223,6 +230,7 @@
           })
         }).then(function (r) {
           if (r.status !== 204) return r.text().then(function (x) { throw new Error("提交被拒绝：" + (x || r.status)); });
+          say("已提交，正在回传（约 1 分钟，请勿关闭页面）");
           return waitRun(originId, 0);
         });
       })
