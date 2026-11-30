@@ -175,7 +175,7 @@
   var START = 0;
 
   function waitRun(originId, tries) {
-    if (Date.now() - START > 180000) return Promise.reject(new Error("等待超时，请稍后在 Actions 页面查看"));
+    if (Date.now() - START > 240000) return Promise.reject(new Error("等待超时，请稍后在 Actions 页面查看"));
     return new Promise(function (r) { setTimeout(r, 5000); })
       .then(function () { return findRun(originId); })
       .then(function (run) {
@@ -185,7 +185,7 @@
           return waitRun(originId, tries + 1);
         }
         if (run.conclusion === "success") return true;
-        return Promise.reject(new Error("回传失败，ticket 可能已过期，请回实验平台重新进入"));
+        return Promise.reject(new Error("回传失败：可能是网络波动或链接已失效，请稍后重试或回实验平台重新进入"));
       });
   }
 
@@ -249,3 +249,4 @@
 * 数据文件为 `.json`，需包含六模块评分表要求的全部指标。
 * 页面按评分表自动算分并提交，成绩由实验平台统一管理。
 * 每次进入页面的链接只能提交一次，若提示失败请回实验平台重新进入。
+* 完整流程与实测记录见 [空地一体实验数据回传流程](score_flow.md)。

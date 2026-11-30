@@ -1,4 +1,4 @@
-site_name: 开源孪创
+﻿site_name: 开源孪创
 # 参考链接：https://blog.csdn.net/m0_63203517/article/details/129765689
 
 #repo_url: https://github.com/carla-simulator/carla
@@ -79,6 +79,7 @@ nav:
   - 生态系统: 'ecology.md'
   - 贡献指南: 'contribution.md'
   - 空地一体实验数据上传: 'score.md'
+  - 空地一体实验数据回传流程: 'score_flow.md'
 
 # - mdx_math 用于行内公式显示
 markdown_extensions:
@@ -92,3 +93,4 @@ markdown_extensions:
         ,{ name: sequence, class: uml-sequence-diagram }
         ,{ name: mermaid, class: mermaid }
       ]
+
