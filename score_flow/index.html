@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>空地一体实验数据回传流程 - 开源孪创</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../extra.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "\u7a7a\u5730\u4e00\u4f53\u5b9e\u9a8c\u6570\u636e\u56de\u4f20\u6d41\u7a0b";
+        var mkdocs_page_input_path = "score_flow.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> 开源孪创
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="搜索文档" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption"><span class="caption-text">载具</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../vehicle/">无人车</a>
+                  </li>
+                  <li class="toctree-l1"><a class="" href="https://openhutb.github.io/air_doc/dev/Carla_Air/">无人机</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >潜水器</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../rov/">使用说明</a>
+                </li>
+                <li class="toctree-l2"><a class="" href="https://openhutb.github.io/mujoco_plugin/underwater/">MuJoCo 插件</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">模拟</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../concept/">概念</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../modules/">模块</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../development/">开发</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">场景</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../map_twin/">地图孪生</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../assert_twin/">资产孪生</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../unreal_engine/">模拟引擎</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">其他</span></p>
+              <ul class="current">
+                  <li class="toctree-l1"><a class="reference internal" href="../ref/">参考目录</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../ecology/">生态系统</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../contribution/">贡献指南</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../score/">空地一体实验数据上传</a>
+                  </li>
+                  <li class="toctree-l1 current"><a class="reference internal current" href="#">空地一体实验数据回传流程</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#_2">一、涉及的地址</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#_3">二、完整流程</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#_4">三、实测记录</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#_5">四、已知限制</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#_6">五、维护要点</a>
+    </li>
+    </ul>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">开源孪创</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">其他</li>
+      <li class="breadcrumb-item active">空地一体实验数据回传流程</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/OpenHUTB/doc/edit/master/docs/score_flow.md"> 编辑页面</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <div><h1 id="_1">空地一体实验数据回传流程</h1>
+<p>本文记录「空地一体协同智能载具虚拟仿真实验」在实验空间（ilab-x）完成实验后，实验数据自动计分并回传成绩的实际流程。文中步骤、返回值与截图均来自 2026-11-30 的线上实测。</p>
+<h2 id="_2">一、涉及的地址</h2>
+<table>
+<thead>
+<tr>
+<th>位置</th>
+<th>地址</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>实验空间实验详情</td>
+<td><code>https://www.ilab-x.com/details/page?id=15099</code></td>
+<td>学生做实验的入口</td>
+</tr>
+<tr>
+<td>本上传页面</td>
+<td><code>https://openhutb.github.io/doc/score/</code></td>
+<td>上传数据、显示得分、显示回传结果</td>
+</tr>
+<tr>
+<td>中继仓库（fork）</td>
+<td><code>https://github.com/Dame-time-0034/doc</code></td>
+<td>运行回传工作流 <code>score-upload.yml</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="_3">二、完整流程</h2>
+<p><strong>1. 平台带 ticket 跳转</strong></p>
+<p>学生在实验详情页点击「我要做实验」，平台跳转到：</p>
+<div class="highlight"><pre><span></span><code>https://openhutb.github.io?ticket=&lt;ticket&gt;&amp;token=&lt;平台 token&gt;
+</code></pre></div>
+<p>其中 <code>ticket</code> 是本次实验的凭证，<strong>一次性使用</strong>，只用于一次成绩回传。</p>
+<p><strong>2. 参数透传到上传页</strong></p>
+<p>站点根页面把查询串原样转发到 <code>/doc</code>，<code>/doc</code> 首页脚本再把 <code>ticket</code> 转发到 <code>/doc/score/</code>，学生看到的就是上传页面。</p>
+<p><strong>3. 页面计分</strong></p>
+<p>学生填写学号、姓名，选择实验数据 <code>.json</code>。页面在浏览器内按六模块评分表计算各模块得分与总评，评分细则不在页面展示。</p>
+<p><strong>4. 触发回传工作流</strong></p>
+<p>点击「上传并提交」后，页面调用 GitHub API 触发中继仓库的 <code>score-upload.yml</code>，参数为本次批次号 <code>originId</code>、<code>ticket</code>、学号姓名和最终分数。</p>
+<p><strong>5. 工作流回传成绩</strong></p>
+<p>工作流执行 <code>score.js</code>：</p>
+<ol>
+<li>用 <code>MD5(ticket + appid + secret)</code> 生成签名，调用 <code>/open/api/v2/token</code> 换取 <code>access_token</code>；</li>
+<li>调用 <code>/open/api/v2/data_upload</code> 上传成绩和 10 条实验步骤数据。</li>
+</ol>
+<p><code>APPID</code> 与 <code>SECRET</code> 保存在仓库的 Actions Secrets 中，不经过浏览器。</p>
+<p><strong>6. 页面显示结果</strong></p>
+<p>页面每 5 秒查询一次工作流运行状态，完成后显示「提交成功，成绩已回传实验平台。」或失败原因。</p>
+<p><strong>7. 平台查看成绩</strong></p>
+<p>实验空间「个人中心 → 做过实验 → 查看成绩」可看到对应记录。</p>
+<h2 id="_4">三、实测记录</h2>
+<p>2026-11-30 20:15，使用学生账号从实验平台进入上传页，提交示例数据 <code>实验数据示例.json</code>：</p>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>实测结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>六模块得分</td>
+<td>95.84 / 90.04 / 98.73 / 93.29 / 97.06 / 89.00</td>
+</tr>
+<tr>
+<td>总评</td>
+<td>93.99（优秀）</td>
+</tr>
+<tr>
+<td>工作流</td>
+<td><code>success</code>，约 20 秒</td>
+</tr>
+<tr>
+<td>换取 token</td>
+<td><code>code=0 un=mj_8062304</code></td>
+</tr>
+<tr>
+<td>回传返回</td>
+<td><code>{"code":0,"id":"18103499"}</code></td>
+</tr>
+<tr>
+<td>平台成绩记录</td>
+<td>94 分，实验时间 20:15:08–20:25:08</td>
+</tr>
+</tbody>
+</table>
+<p>提交后页面提示「已提交，正在回传」：</p>
+<p><img alt="正在回传" src="../img/score_flow/1-waiting.jpg"></p>
+<p>回传完成后的页面状态与模块得分：</p>
+<p><img alt="提交成功" src="../img/score_flow/2-success.jpg"></p>
+<p>实验空间「查看成绩」中的记录（最新一条 94 分）：</p>
+<p><img alt="平台成绩记录" src="../img/score_flow/3-platform-record.jpg"></p>
+<h2 id="_5">四、已知限制</h2>
+<ol>
+<li><strong>ticket 一次性</strong>：同一个链接再次提交会返回 <code>code=3</code>，需要回实验平台重新进入。</li>
+<li><strong>网络偶发卡住</strong>：GitHub Actions 的运行节点直连 <code>www.ilab-x.com</code> 时出现过连接长时间无响应。当前脚本对单次请求设置 20 秒硬超时并重试 3 次，页面最多等待 240 秒；仍失败时页面会提示稍后重试。</li>
+<li><strong>令牌位置</strong>：上传页源码中包含仅用于触发该仓库工作流的 GitHub 令牌。如需更换仓库，修改 <code>docs/score.md</code> 顶部的 <code>REPO</code> 常量。</li>
+</ol>
+<h2 id="_6">五、维护要点</h2>
+<ul>
+<li>评分规则：<code>docs/score.md</code> 中的 <code>RULES</code>，指标名与数据文件字段一一对应；</li>
+<li>回传字段与格式：<code>.github/scripts/score.js</code> 中的 <code>buildData</code>；</li>
+<li><code>APPID</code>、<code>SECRET</code>：仓库 Settings → Secrets and variables → Actions。</li>
+</ul></div>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../score/" class="btn btn-neutral float-left" title="空地一体实验数据上传"><span class="icon icon-circle-arrow-left"></span> 前一页</a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+      <p>OpenHUTB 版权所有 &copy; 2026</p>
+  </div>
+
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/OpenHUTB/doc" style="color: #fcfcfc">OpenHUTB</a>
+        </span>
+    
+    
+      <span><a href="../score/" style="color: #fcfcfc">&laquo; 前一页</a></span>
+    
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.4/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+      <script src="https://cdn.rawgit.com/knsv/mermaid/6.0.0/dist/mermaid.min.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/raphael/2.2.7/raphael.min.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/underscore.js/1.8.3/underscore-min.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/js-sequence-diagrams/1.0.6/sequence-diagram-min.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/flowchart/1.6.5/flowchart.min.js"></script>
+      <script src="../js/umlconvert.js"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>
