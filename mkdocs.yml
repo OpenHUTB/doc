@@ -50,6 +50,8 @@ extra:
   # 避免同一个链接/文案在多处重复维护。
   variables:
     wx_gzh_url: 'https://mp.weixin.qq.com/s/Fxfh98b-UEpJhbINDjroJQ'
+    # 实验数据上传服务的接口地址，部署后改成实际地址
+    score_api: 'http://127.0.0.1:5000'
 
 hooks:
   - hooks.py
