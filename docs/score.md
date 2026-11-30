@@ -38,7 +38,13 @@
     $("result").textContent = "上传中……";
     fetch(SERVER + "/api/upload", { method: "POST", body: form })
       .then(function (r) { return r.json(); })
-      .then(function (d) { $("result").textContent = JSON.stringify(d, null, 2); })
+      .then(function (d) {
+        if (d && d.code === 0) {
+          $("result").textContent = "上传成功";
+        } else {
+          $("result").textContent = "上传失败：" + (d && d.msg ? d.msg : JSON.stringify(d));
+        }
+      })
       .catch(function (e) {
         $("result").textContent = "上传失败：" + e.message + "\n请确认上传服务已启动";
       });
