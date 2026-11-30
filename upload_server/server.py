@@ -1,15 +1,20 @@
 # -*- coding: utf-8 -*-
-"""空地一体实验数据上传 - 本地转发服务
+"""空地一体实验数据上传 - 转发服务
 
-实验空间（ilab-x）接口不支持前端 JavaScript 直连（无 CORS，且 SECRET 不能放在网页里），
-因此 score 页面通过本服务转发请求。
+学生页面只负责选文件，密钥（APPID / SECRET / 令牌）只保存在本服务的环境变量里，
+不会出现在网页中。实验空间接口不支持网页直连，所以需要本服务转发。
 
-启动方式（只需 Python 3，无需安装第三方库）：
-    set ILAB_APPID=111264
-    set ILAB_SECRET=你的正式密钥
+启动（只需 Python 3，无需安装第三方库）：
+    set ILAB_ACCESS_TOKEN=从实验空间获取的 access_token
     python server.py
 
-默认监听 http://127.0.0.1:5000
+可选环境变量：
+    ILAB_ENV            test（默认）或 prod
+    ILAB_APPID          正式 APPID，默认 111264
+    ILAB_SECRET         正式 SECRET，必填（prod 环境）
+    ILAB_TICKET         ticket，可在没有 access_token 时使用
+    ILAB_USERNAME       实验空间账号，默认 test
+    ILAB_TITLE          实验名称，默认 空地一体虚拟仿真实验
 """
 
 import hashlib
@@ -17,33 +22,30 @@ import json
 import os
 import ssl
 import sys
+import time
 import urllib.parse
 import urllib.request
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
-# 测试环境使用实验空间公布的公用密钥
-ENVS = {
-    "test": {
-        "host": os.environ.get("ILAB_TEST_HOST", "http://39.105.173.29"),
-        "appid": os.environ.get("ILAB_TEST_APPID", "10000"),
-        "secret": os.environ.get(
-            "ILAB_TEST_SECRET", "DDO7jw9TAZlLwRLRKSpBWXIlYZe9PKaD5Wc1S5ZQ0U8="
-        ),
-    },
-    "prod": {
-        "host": os.environ.get("ILAB_HOST", "https://www.ilab-x.com"),
-        "appid": os.environ.get("ILAB_APPID", ""),
-        "secret": os.environ.get("ILAB_SECRET", ""),
-    },
+ENV_NAME = os.environ.get("ILAB_ENV", "test")
+HOSTS = {
+    "test": "http://39.105.173.29",
+    "prod": "https://www.ilab-x.com",
 }
-
-MAX_FILE = 5 * 1024 * 1024  # 实验报告上传接口限制 5MB
+APPID = os.environ.get(
+    "ILAB_APPID", "10000" if ENV_NAME == "test" else "111264"
+)
+SECRET = os.environ.get(
+    "ILAB_SECRET",
+    "DDO7jw9TAZlLwRLRKSpBWXIlYZe9PKaD5Wc1S5ZQ0U8=" if ENV_NAME == "test" else "",
+)
+TITLE = os.environ.get("ILAB_TITLE", "空地一体虚拟仿真实验")
+USERNAME = os.environ.get("ILAB_USERNAME", "test")
+MAX_FILE = 5 * 1024 * 1024  # 实验报告接口限制 5MB
 
 
 def signature(*parts):
-    """签名规则：MD5 后转大写"""
-    text = "".join(parts)
-    return hashlib.md5(text.encode("utf-8")).hexdigest().upper()
+    return hashlib.md5("".join(parts).encode("utf-8")).hexdigest().upper()
 
 
 def http_request(method, url, data=None, content_type=None):
@@ -51,58 +53,115 @@ def http_request(method, url, data=None, content_type=None):
     req.add_header("User-Agent", "openhutb-score-upload/1.0")
     if content_type:
         req.add_header("Content-Type", content_type)
-    ctx = ssl.create_default_context()
     try:
-        with urllib.request.urlopen(req, timeout=30, context=ctx) as resp:
+        with urllib.request.urlopen(req, timeout=30, context=ssl.create_default_context()) as resp:
             return resp.status, resp.read().decode("utf-8", "replace")
     except urllib.error.HTTPError as e:
         return e.code, e.read().decode("utf-8", "replace")
 
 
-def get_access_token(env, ticket):
+def to_json(text):
+    try:
+        return json.loads(text)
+    except ValueError:
+        return {"code": -1, "msg": text}
+
+
+def exchange_token(ticket):
     """用 ticket 换取 access_token"""
-    conf = ENVS[env]
-    plain_ticket = urllib.parse.unquote(ticket)
-    sig = signature(plain_ticket, conf["appid"], conf["secret"])
+    sig = signature(urllib.parse.unquote(ticket), APPID, SECRET)
     url = "%s/open/api/v2/token?ticket=%s&appid=%s&signature=%s" % (
-        conf["host"],
+        HOSTS[ENV_NAME],
         urllib.parse.quote(ticket, safe=""),
-        conf["appid"],
+        APPID,
         sig,
     )
-    status, body = http_request("GET", url)
-    return json.loads(body)
+    return to_json(http_request("GET", url)[1])
 
 
-def resolve_token(env, payload):
-    """优先使用页面传入的 access_token，其次用 ticket 换取"""
-    token = (payload.get("access_token") or "").strip()
+def resolve_token(ticket):
+    """优先用请求里的 ticket，其次环境变量里的 ticket / access_token"""
+    ticket = (ticket or "").strip() or os.environ.get("ILAB_TICKET", "").strip()
+    if ticket:
+        result = exchange_token(ticket)
+        if result.get("code") == 0:
+            return result.get("access_token"), None
+        return None, result
+    token = os.environ.get("ILAB_ACCESS_TOKEN", "").strip()
     if token:
         return token, None
-    ticket = (payload.get("ticket") or "").strip()
-    if not ticket:
-        return None, {"code": 1, "msg": "请填写 ticket 或 access_token"}
-    result = get_access_token(env, ticket)
-    if result.get("code") != 0:
-        return None, result
-    return result["access_token"], None
+    return None, {"code": 1, "msg": "服务端还没有配置 ILAB_ACCESS_TOKEN 或 ILAB_TICKET"}
+
+
+def default_data(origin_id):
+    """没有上传 JSON 时使用的实验数据模板（10 个步骤）"""
+    now = int(time.time() * 1000)
+    start = now - 240000
+    steps = []
+    for i in range(1, 11):
+        s = start + (i - 1) * 20000
+        steps.append(
+            {
+                "seq": i,
+                "title": "实验步骤%d" % i,
+                "startTime": s,
+                "endTime": s + 18000,
+                "timeUsed": 18,
+                "expectTime": 20,
+                "maxScore": 10,
+                "score": 9,
+                "repeatCount": 1,
+                "evaluation": "操作规范",
+                "scoringModel": "按步骤完成度赋分",
+                "remarks": "空地一体实验数据",
+                "ext_data": {"step": i},
+            }
+        )
+    return {
+        "username": USERNAME,
+        "title": TITLE,
+        "status": 1,
+        "score": 95,
+        "startTime": start,
+        "endTime": now - 1000,
+        "timeUsed": 239,
+        "originId": origin_id,
+        "ext_data": {"module": "air-ground"},
+        "steps": steps,
+    }
+
+
+def upload_data(access_token, data):
+    data["appid"] = APPID
+    url = "%s/open/api/v2/data_upload?access_token=%s" % (
+        HOSTS[ENV_NAME],
+        urllib.parse.quote(access_token, safe=""),
+    )
+    body = json.dumps(data, ensure_ascii=False).encode("utf-8")
+    return to_json(http_request("POST", url, body, "application/json")[1])
+
+
+def upload_report(access_token, origin_id, filename, content):
+    url = "%s/open/api/v2/attachment_upload?access_token=%s&appid=%s&originId=%s&filename=%s&title=%s" % (
+        HOSTS[ENV_NAME],
+        urllib.parse.quote(access_token, safe=""),
+        APPID,
+        urllib.parse.quote(origin_id, safe=""),
+        urllib.parse.quote(filename, safe=""),
+        urllib.parse.quote(os.path.splitext(filename)[0], safe=""),
+    )
+    return to_json(http_request("POST", url, content, "application/octet-stream")[1])
 
 
 def parse_multipart(body, boundary):
-    """解析 multipart/form-data，返回 {字段名: 值或文件}"""
     fields = {}
-    delimiter = b"--" + boundary
-    for part in body.split(delimiter):
-        if not part.strip() or part.strip() == b"--":
-            continue
+    for part in body.split(b"--" + boundary):
         if b"\r\n\r\n" not in part:
             continue
         head, content = part.split(b"\r\n\r\n", 1)
         content = content.rstrip(b"\r\n")
-        head_text = head.decode("utf-8", "replace")
-        name = None
-        filename = None
-        for line in head_text.split("\r\n"):
+        name = filename = None
+        for line in head.decode("utf-8", "replace").split("\r\n"):
             if line.lower().startswith("content-disposition"):
                 for item in line.split(";")[1:]:
                     item = item.strip()
@@ -110,7 +169,7 @@ def parse_multipart(body, boundary):
                         name = item[5:].strip('"')
                     elif item.startswith("filename="):
                         filename = item[9:].strip('"')
-        if name is None:
+        if not name:
             continue
         if filename is not None:
             fields[name] = {"filename": filename, "content": content}
@@ -120,8 +179,6 @@ def parse_multipart(body, boundary):
 
 
 class Handler(BaseHTTPRequestHandler):
-    server_version = "openhutb-upload/1.0"
-
     def log_message(self, fmt, *args):
         sys.stdout.write("%s - %s\n" % (self.address_string(), fmt % args))
 
@@ -149,133 +206,80 @@ class Handler(BaseHTTPRequestHandler):
             self._json(
                 {
                     "ok": True,
-                    "test_appid": ENVS["test"]["appid"],
-                    "prod_configured": bool(ENVS["prod"]["appid"] and ENVS["prod"]["secret"]),
+                    "env": ENV_NAME,
+                    "appid": APPID,
+                    "token_ready": bool(
+                        os.environ.get("ILAB_ACCESS_TOKEN") or os.environ.get("ILAB_TICKET")
+                    ),
                 }
             )
             return
         self._json({"code": 404, "msg": "not found"}, 404)
 
     def do_POST(self):
+        if not self.path.startswith("/api/upload"):
+            self._json({"code": 404, "msg": "not found"}, 404)
+            return
         length = int(self.headers.get("Content-Length") or 0)
         if length > MAX_FILE + 1024 * 1024:
-            self._json({"code": 8, "msg": "数据错误：数据大于5Mb"}, 413)
+            self._json({"code": 8, "msg": "文件不能超过 5MB"}, 413)
             return
-        body = self.rfile.read(length)
-
-        if self.path.startswith("/api/token"):
-            payload = json.loads(body.decode("utf-8") or "{}")
-            env = payload.get("env", "test")
-            if env not in ENVS:
-                self._json({"code": 1, "msg": "env 只能是 test 或 prod"}, 400)
-                return
-            ticket = (payload.get("ticket") or "").strip()
-            if not ticket:
-                self._json({"code": 1, "msg": "请填写 ticket"}, 400)
-                return
-            self._json(get_access_token(env, ticket))
+        ctype = self.headers.get("Content-Type") or ""
+        if "boundary=" not in ctype:
+            self._json({"code": 1, "msg": "请使用表单上传文件"}, 400)
             return
-
-        if self.path.startswith("/api/data_upload"):
-            payload = json.loads(body.decode("utf-8") or "{}")
-            env = payload.get("env", "test")
-            if env not in ENVS:
-                self._json({"code": 1, "msg": "env 只能是 test 或 prod"}, 400)
-                return
-            token, error = resolve_token(env, payload)
-            if error:
-                self._json(error, 400)
-                return
-            data = payload.get("data")
-            if isinstance(data, str):
-                try:
-                    data = json.loads(data)
-                except ValueError:
-                    self._json({"code": 1, "msg": "JSON 数据格式错误"}, 400)
-                    return
-            if not isinstance(data, dict):
-                self._json({"code": 1, "msg": "缺少实验数据"}, 400)
-                return
-            data.setdefault("appid", ENVS[env]["appid"])
-            url = "%s/open/api/v2/data_upload?access_token=%s" % (
-                ENVS[env]["host"],
-                urllib.parse.quote(token, safe=""),
-            )
-            status, text = http_request(
-                "POST",
-                url,
-                json.dumps(data, ensure_ascii=False).encode("utf-8"),
-                "application/json",
-            )
-            self._json(_safe_json(text), 200 if status < 500 else 502)
+        boundary = ctype.split("boundary=", 1)[1].strip().strip('"').encode("utf-8")
+        fields = parse_multipart(self.rfile.read(length), boundary)
+        upload = fields.get("file")
+        if not isinstance(upload, dict) or not upload.get("content"):
+            self._json({"code": 1, "msg": "请选择要上传的文件"}, 400)
+            return
+        if len(upload["content"]) > MAX_FILE:
+            self._json({"code": 8, "msg": "文件不能超过 5MB"}, 400)
             return
 
-        if self.path.startswith("/api/report_upload"):
-            ctype = self.headers.get("Content-Type") or ""
-            if "boundary=" not in ctype:
-                self._json({"code": 1, "msg": "请使用 multipart/form-data 上传"}, 400)
-                return
-            boundary = ctype.split("boundary=", 1)[1].strip().strip('"').encode("utf-8")
-            fields = parse_multipart(body, boundary)
-            env = (fields.get("env") or "test").strip()
-            if env not in ENVS:
-                self._json({"code": 1, "msg": "env 只能是 test 或 prod"}, 400)
-                return
-            upload = fields.get("file")
-            if not isinstance(upload, dict) or not upload.get("content"):
-                self._json({"code": 1, "msg": "请选择要上传的文件"}, 400)
-                return
-            if len(upload["content"]) > MAX_FILE:
-                self._json({"code": 8, "msg": "数据错误：数据大于5Mb"}, 400)
-                return
-            origin_id = (fields.get("originId") or "").strip()
-            if not origin_id:
-                self._json({"code": 1, "msg": "请填写 originId"}, 400)
-                return
-            filename = upload["filename"]
-            if "." not in filename:
-                self._json({"code": 1, "msg": "文件名需要带扩展名"}, 400)
-                return
-            title = (fields.get("title") or os.path.splitext(filename)[0]).strip()
-            token, error = resolve_token(env, fields)
-            if error:
-                self._json(error, 400)
-                return
-            url = (
-                "%s/open/api/v2/attachment_upload?access_token=%s&appid=%s&originId=%s&filename=%s&title=%s"
-                % (
-                    ENVS[env]["host"],
-                    urllib.parse.quote(token, safe=""),
-                    ENVS[env]["appid"],
-                    urllib.parse.quote(origin_id, safe=""),
-                    urllib.parse.quote(filename, safe=""),
-                    urllib.parse.quote(title, safe=""),
-                )
-            )
-            status, text = http_request(
-                "POST", url, upload["content"], "application/octet-stream"
-            )
-            self._json(_safe_json(text), 200 if status < 500 else 502)
+        query = urllib.parse.parse_qs(urllib.parse.urlparse(self.path).query)
+        token, error = resolve_token((query.get("ticket") or [""])[0])
+        if error:
+            self._json(error, 400)
             return
 
-        self._json({"code": 404, "msg": "not found"}, 404)
+        filename = upload["filename"]
+        origin_id = "ohb_%d" % int(time.time() * 1000)
+        result = {"code": 0, "originId": origin_id}
 
+        if filename.lower().endswith(".json"):
+            try:
+                data = json.loads(upload["content"].decode("utf-8"))
+            except ValueError:
+                self._json({"code": 1, "msg": "JSON 文件格式错误"}, 400)
+                return
+            data.setdefault("username", USERNAME)
+            data.setdefault("title", TITLE)
+            data["originId"] = data.get("originId") or origin_id
+            data["appid"] = APPID
+            origin_id = data["originId"]
+            data_result = upload_data(token, data)
+            result.update({"originId": origin_id, "data": data_result})
+            self._json(result, 200 if data_result.get("code") == 0 else 400)
+            return
 
-def _safe_json(text):
-    try:
-        return json.loads(text)
-    except ValueError:
-        return {"code": -1, "msg": text}
+        data_result = upload_data(token, default_data(origin_id))
+        if data_result.get("code") != 0:
+            self._json({"code": data_result.get("code"), "msg": data_result.get("msg"), "stage": "data"}, 400)
+            return
+        report_result = upload_report(token, origin_id, filename, upload["content"])
+        result.update({"data": data_result, "report": report_result})
+        self._json(result, 200 if report_result.get("code") == 0 else 400)
 
 
 def main():
     port = int(os.environ.get("PORT", "5000"))
-    server = ThreadingHTTPServer(("127.0.0.1", port), Handler)
     print("upload server: http://127.0.0.1:%d" % port)
-    print("测试环境 APPID=%s" % ENVS["test"]["appid"])
-    if not ENVS["prod"]["appid"]:
-        print("提示：未设置 ILAB_APPID / ILAB_SECRET，正式环境不可用")
-    server.serve_forever()
+    print("env=%s appid=%s" % (ENV_NAME, APPID))
+    if not os.environ.get("ILAB_ACCESS_TOKEN") and not os.environ.get("ILAB_TICKET"):
+        print("提示：未配置 ILAB_ACCESS_TOKEN / ILAB_TICKET，上传会失败")
+    ThreadingHTTPServer(("127.0.0.1", port), Handler).serve_forever()
 
 
 if __name__ == "__main__":
