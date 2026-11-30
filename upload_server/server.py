@@ -27,6 +27,17 @@ import urllib.parse
 import urllib.request
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
+try:
+    import scoring
+except ImportError:  # 某些环境不会把脚本目录加入 sys.path
+    import importlib.util
+
+    _spec = importlib.util.spec_from_file_location(
+        "scoring", os.path.join(os.path.dirname(os.path.abspath(__file__)), "scoring.py")
+    )
+    scoring = importlib.util.module_from_spec(_spec)
+    _spec.loader.exec_module(scoring)
+
 ENV_NAME = os.environ.get("ILAB_ENV", "test")
 HOSTS = {
     "test": "http://39.105.173.29",
@@ -127,6 +138,54 @@ def default_data(origin_id):
         "timeUsed": 239,
         "originId": origin_id,
         "ext_data": {"module": "air-ground"},
+        "steps": steps,
+    }
+
+
+def data_from_indicators(payload, origin_id):
+    """按六模块评分表算分，把指标得分转成实验步骤"""
+    result = scoring.score_experiment(payload["indicators"])
+    now = int(time.time() * 1000)
+    start = now - 600000
+    steps = []
+    seq = 0
+    for indicator, detail in result["indicators"].items():
+        seq += 1
+        s = start + (seq - 1) * 30000
+        score = int(round(detail["score"]))
+        steps.append(
+            {
+                "seq": seq,
+                "title": indicator,
+                "startTime": s,
+                "endTime": s + 25000,
+                "timeUsed": 25,
+                "expectTime": 30,
+                "maxScore": 100,
+                "score": max(0, min(100, score)),
+                "repeatCount": 1,
+                "evaluation": scoring.grade(detail["score"]),
+                "scoringModel": detail["kind"],
+                "remarks": detail["module_name"],
+                "ext_data": {"module": detail["module"]},
+            }
+        )
+    total = int(round(result["total"]))
+    return {
+        "username": payload.get("username", USERNAME),
+        "title": payload.get("title", TITLE),
+        "childProjectTitle": "六模块评分",
+        "status": 1,
+        "score": max(0, min(100, total)),
+        "startTime": int(payload.get("startTime", start)),
+        "endTime": int(payload.get("endTime", now)),
+        "timeUsed": int(payload.get("timeUsed", 600)),
+        "originId": origin_id,
+        "ext_data": {
+            "module_scores": {k: v["score"] for k, v in result["modules"].items()},
+            "total": result["total"],
+            "grade": result["grade"],
+        },
         "steps": steps,
     }
 
@@ -253,6 +312,23 @@ class Handler(BaseHTTPRequestHandler):
                 data = json.loads(upload["content"].decode("utf-8"))
             except ValueError:
                 self._json({"code": 1, "msg": "JSON 文件格式错误"}, 400)
+                return
+            if "indicators" in data:
+                try:
+                    scored = data_from_indicators(data, origin_id)
+                except (KeyError, TypeError, ValueError) as e:
+                    self._json({"code": 1, "msg": "评分数据有误：%s" % e}, 400)
+                    return
+                data_result = upload_data(token, scored)
+                result.update(
+                    {
+                        "originId": origin_id,
+                        "score": scored["score"],
+                        "modules": scored["ext_data"]["module_scores"],
+                        "data": data_result,
+                    }
+                )
+                self._json(result, 200 if data_result.get("code") == 0 else 400)
                 return
             data.setdefault("username", USERNAME)
             data.setdefault("title", TITLE)
