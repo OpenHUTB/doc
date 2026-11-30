@@ -351,11 +351,12 @@ class Handler(BaseHTTPRequestHandler):
 
 def main():
     port = int(os.environ.get("PORT", "5000"))
-    print("upload server: http://127.0.0.1:%d" % port)
+    bind = os.environ.get("ILAB_BIND", "127.0.0.1")
+    print("upload server: http://%s:%d" % (bind, port))
     print("env=%s appid=%s" % (ENV_NAME, APPID))
     if not os.environ.get("ILAB_ACCESS_TOKEN") and not os.environ.get("ILAB_TICKET"):
         print("提示：未配置 ILAB_ACCESS_TOKEN / ILAB_TICKET，上传会失败")
-    ThreadingHTTPServer(("127.0.0.1", port), Handler).serve_forever()
+    ThreadingHTTPServer((bind, port), Handler).serve_forever()
 
 
 if __name__ == "__main__":
