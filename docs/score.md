@@ -1,6 +1,6 @@
-# 空地一体实验数据上传
+<h1>空地一体实验数据上传</h1>
 
-学生在这里选择文件并上传即可，不需要填写密钥。密钥保存在转发服务里，网页上不会出现。
+本页面用于提交空地一体虚拟仿真实验的实验文件和实验报告，提交后由平台评分。
 
 <div class="upload-card">
   <div class="upload-row">
@@ -8,7 +8,7 @@
     <input id="file" type="file" accept=".json,.pdf,.doc,.docx,.zip,.txt" />
   </div>
   <button type="button" id="btn-upload">上传</button>
-  <p class="upload-tip">实验数据用 .json 文件，实验报告用 .pdf / .docx / .zip 等文件，单个文件不超过 5MB。</p>
+  <p class="upload-tip">实验数据请上传 .json 文件，实验报告请上传 .pdf / .docx / .zip 等文件。</p>
   <h4>上传结果</h4>
   <pre id="result">等待上传……</pre>
 </div>
@@ -29,8 +29,6 @@
   var $ = function (id) { return document.getElementById(id); };
   var SERVER = "http://127.0.0.1:5000";
 
-  $("result").textContent = "等待上传……";
-
   $("btn-upload").onclick = function () {
     var file = $("file").files[0];
     if (!file) { $("result").textContent = "请先选择文件"; return; }
@@ -48,37 +46,17 @@
 })();
 </script>
 
-## 管理员：启动上传服务
+<h2>上传说明</h2>
 
-学生页面上传的文件由本机（或服务器）上的转发服务提交到实验空间。只需要 Python 3，不需要安装第三方库：
+* 实验数据使用 `.json` 文件，内容需包含实验步骤等字段。
+* 实验报告支持 `.pdf`、`.docx`、`.zip` 等格式，单个文件不超过 `5MB`。
+* 同一份实验记录只能上传一次实验报告。
 
-```bat
-cd upload_server
-set ILAB_ACCESS_TOKEN=从实验空间获取的 access_token
-python server.py
-```
+<h2>常见问题</h2>
 
-正式环境还需要设置：
-
-```bat
-set ILAB_ENV=prod
-set ILAB_APPID=111264
-set ILAB_SECRET=正式密钥
-```
-
-服务启动后地址是 `http://127.0.0.1:5000`，页面里的服务地址写在 `score.md` 的 `SERVER` 变量中，部署到服务器时改成实际地址。
-
-## 对接说明
-
-| 项目 | 测试环境 | 正式环境 |
-| --- | --- | --- |
-| 接口地址 | `http://39.105.173.29` | `https://www.ilab-x.com` |
-| APPID / SECRET | 公用密钥 `10000`（已内置） | 申报管理—接口管理获取 |
-
-上传流程：转发服务用密钥换取 access_token → 上传实验结果数据（`/open/api/v2/data_upload`）→ 上传实验报告（`/open/api/v2/attachment_upload`）。
-
-注意：
-
-1. 上传 `.json` 文件时按文件内容回传实验数据；上传其他文件时，服务会先回传一份实验数据，再把该文件作为实验报告上传。
-2. 实验步骤至少 10 步，步骤里的 `ext_data` 不能是空对象，否则会返回“实验步骤数据错误：SEQ为[x]的步骤中ext_data格式不正确”。
-3. 同一个 originId 的实验报告只能上传一次。
+| 返回结果 | 说明 |
+| --- | --- |
+| `{"code":0,...}` | 上传成功 |
+| 文件不能超过 5MB | 请压缩或拆分文件 |
+| 实验步骤数据错误 | 检查 `.json` 中的步骤数量与字段 |
+| 重复上传实验报告 | 同一份记录已经提交过报告 |
