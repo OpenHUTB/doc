@@ -83,8 +83,6 @@
                   </li>
                   <li class="toctree-l1 current"><a class="reference internal current" href="#">空地一体实验数据上传</a>
                   </li>
-                  <li class="toctree-l1"><a class="reference internal" href="../score_flow/">空地一体实验数据回传流程</a>
-                  </li>
               </ul>
       </div>
     </div>
@@ -356,6 +354,16 @@
 })();
 </script>
 
+<h2>操作步骤</h2>
+
+<ol>
+<li>登录<a href="https://www.ilab-x.com">实验空间</a>，打开<a href="https://www.ilab-x.com/details/page?id=15099">实验详情页</a>，点「我要做实验」。</li>
+<li>浏览器自动跳转到本页面，地址中带有本次实验的 <code>ticket</code>。不要直接打开本页面网址，否则无法识别身份。</li>
+<li>填写学号、姓名，选择实验数据的 <code>.json</code> 文件，点「上传并提交」。</li>
+<li>页面先显示六个模块得分和总评，然后提示「已提交，正在回传（约 1 分钟，请勿关闭页面）」。</li>
+<li>显示「提交成功，成绩已回传实验平台。」即完成；失败会显示原因。</li>
+<li>回到实验空间：个人中心 → 做过实验 → 查看成绩，可以看到这条记录。</li>
+</ol>
 <h2>说明</h2>
 
 <ul>
@@ -363,14 +371,13 @@
 <li>数据文件为 <code>.json</code>，需包含六模块评分表要求的全部指标。</li>
 <li>页面按评分表自动算分并提交，成绩由实验平台统一管理。</li>
 <li>每次进入页面的链接只能提交一次，若提示失败请回实验平台重新进入。</li>
-<li>完整流程与实测记录见 <a href="../score_flow/">空地一体实验数据回传流程</a>。</li>
+<li>技术实现、接口参数与实测记录见 <a href="../score_flow/">空地一体实验数据回传流程</a>。</li>
 </ul></div>
               
             </div>
           </div><footer>
     <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
         <a href="../contribution/" class="btn btn-neutral float-left" title="贡献指南"><span class="icon icon-circle-arrow-left"></span> 前一页</a>
-        <a href="../score_flow/" class="btn btn-neutral float-right" title="空地一体实验数据回传流程">后一页 <span class="icon icon-circle-arrow-right"></span></a>
     </div>
 
   <hr/>
@@ -399,8 +406,6 @@
     
       <span><a href="../contribution/" style="color: #fcfcfc">&laquo; 前一页</a></span>
     
-    
-      <span><a href="../score_flow/" style="color: #fcfcfc">后一页 &raquo;</a></span>
     
   </span>
 </div>
