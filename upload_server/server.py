@@ -52,7 +52,23 @@ SECRET = os.environ.get(
 )
 TITLE = os.environ.get("ILAB_TITLE", "空地一体虚拟仿真实验")
 USERNAME = os.environ.get("ILAB_USERNAME", "test")
-MAX_FILE = 5 * 1024 * 1024  # 实验报告接口限制 5MB
+MAX_FILE = 5 * 1024 * 1024  # 实验报告限制 5MB
+
+# 2026“人工智能+”项目正式环境必须回传 AI 过程数据，可用 ILAB_AI_DATA 覆盖
+AI_DATA = {
+    "ai_call_count": 1,
+    "ai_models_used": [
+        {
+            "model": "空地一体智能评分模型",
+            "version": "1.0",
+            "deployment": "本地运行",
+            "provider": "湖南工商大学",
+        }
+    ],
+    "ai_usage_scenarios": ["实验过程智能评分"],
+}
+if os.environ.get("ILAB_AI_DATA"):
+    AI_DATA = json.loads(os.environ["ILAB_AI_DATA"])
 
 
 def signature(*parts):
@@ -96,15 +112,15 @@ def resolve_token(ticket):
     if ticket:
         result = exchange_token(ticket)
         if result.get("code") == 0:
-            return result.get("access_token"), None
-        return None, result
+            return result.get("access_token"), result.get("un") or USERNAME, None
+        return None, None, result
     token = os.environ.get("ILAB_ACCESS_TOKEN", "").strip()
     if token:
-        return token, None
-    return None, {"code": 1, "msg": "服务端还没有配置 ILAB_ACCESS_TOKEN 或 ILAB_TICKET"}
+        return token, USERNAME, None
+    return None, None, {"code": 1, "msg": "服务端还没有配置 ILAB_ACCESS_TOKEN 或 ILAB_TICKET"}
 
 
-def default_data(origin_id):
+def default_data(origin_id, username):
     """没有上传 JSON 时使用的实验数据模板（10 个步骤）"""
     now = int(time.time() * 1000)
     start = now - 240000
@@ -129,7 +145,7 @@ def default_data(origin_id):
             }
         )
     return {
-        "username": USERNAME,
+        "username": username,
         "title": TITLE,
         "status": 1,
         "score": 95,
@@ -142,7 +158,7 @@ def default_data(origin_id):
     }
 
 
-def data_from_indicators(payload, origin_id):
+def data_from_indicators(payload, origin_id, username):
     """按六模块评分表算分，把指标得分转成实验步骤"""
     result = scoring.score_experiment(payload["indicators"])
     now = int(time.time() * 1000)
@@ -172,7 +188,7 @@ def data_from_indicators(payload, origin_id):
         )
     total = int(round(result["total"]))
     return {
-        "username": payload.get("username", USERNAME),
+        "username": payload.get("username", username),
         "title": payload.get("title", TITLE),
         "childProjectTitle": "六模块评分",
         "status": 1,
@@ -192,6 +208,8 @@ def data_from_indicators(payload, origin_id):
 
 def upload_data(access_token, data):
     data["appid"] = APPID
+    if ENV_NAME == "prod":
+        data["ai_data"] = AI_DATA
     url = "%s/open/api/v2/data_upload?access_token=%s" % (
         HOSTS[ENV_NAME],
         urllib.parse.quote(access_token, safe=""),
@@ -298,7 +316,7 @@ class Handler(BaseHTTPRequestHandler):
             return
 
         query = urllib.parse.parse_qs(urllib.parse.urlparse(self.path).query)
-        token, error = resolve_token((query.get("ticket") or [""])[0])
+        token, username, error = resolve_token((query.get("ticket") or [""])[0])
         if error:
             self._json(error, 400)
             return
@@ -315,7 +333,7 @@ class Handler(BaseHTTPRequestHandler):
                 return
             if "indicators" in data:
                 try:
-                    scored = data_from_indicators(data, origin_id)
+                    scored = data_from_indicators(data, origin_id, username)
                 except (KeyError, TypeError, ValueError) as e:
                     self._json({"code": 1, "msg": "评分数据有误：%s" % e}, 400)
                     return
@@ -330,7 +348,7 @@ class Handler(BaseHTTPRequestHandler):
                 )
                 self._json(result, 200 if data_result.get("code") == 0 else 400)
                 return
-            data.setdefault("username", USERNAME)
+            data.setdefault("username", username)
             data.setdefault("title", TITLE)
             data["originId"] = data.get("originId") or origin_id
             data["appid"] = APPID
@@ -340,7 +358,7 @@ class Handler(BaseHTTPRequestHandler):
             self._json(result, 200 if data_result.get("code") == 0 else 400)
             return
 
-        data_result = upload_data(token, default_data(origin_id))
+        data_result = upload_data(token, default_data(origin_id, username))
         if data_result.get("code") != 0:
             self._json({"code": data_result.get("code"), "msg": data_result.get("msg"), "stage": "data"}, 400)
             return
