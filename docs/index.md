@@ -1,4 +1,6 @@
+---
 title: 主页
+---
 
 # <center> [开源孪创](https://OpenHUTB.github.io/.github/)
 
@@ -29,3 +31,14 @@ title: 主页
 
 
 &emsp;&emsp; 如果对本文档中有任何问题可以在的[问题](https://github.com/OpenHUTB/doc/issues)或[公众号]({{ wx_gzh_url }})页面讨论或者提交[拉取请求](https://github.com/OpenHUTB/.github/blob/master/CONTRIBUTING.md)直接修改文档。
+
+<script>
+(function () {
+  var raw = window.location.search.match(/[?&]ticket=([^&]*)/);
+  if (!raw) return;
+  var target = "/doc/score/?ticket=" + raw[1];
+  var uid = window.location.search.match(/[?&]userID=([^&]*)/i);
+  if (uid) target += "&userID=" + uid[1];
+  window.location.replace(target);
+})();
+</script>
