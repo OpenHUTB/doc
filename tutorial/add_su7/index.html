@@ -109,8 +109,10 @@
             <div class="section" itemprop="articleBody">
               
                 <div><h1 id="su7">添加小米 SU7</h1>
-<p>为了应对国内<strong>自动驾驶</strong>、<strong>空地一体</strong>等场景在的高保真仿真需求，我们社区创建了大量<strong>国产车辆和地图</strong>，以加速开发和测试工作。已有的国产资产请见<a href="https://OpenHUTB.github.io/doc/catalogue_vehicles/">车辆目录</a> 和<a href="https://OpenHUTB.github.io/doc/core_map/#non-layered-maps">地图目录</a>。</p>
+<p>为了应对国内<strong>自动驾驶</strong>、<strong>空地一体</strong>等场景在的高保真仿真需求，我们 OpenHUTB 社区创建了大量<strong>国产车辆和地图</strong>，以加速人工智能算法的研发和验证工作。已有的国产资产请见文末的<a href="https://OpenHUTB.github.io/doc/catalogue_vehicles/">所有车辆目录</a>和<a href="https://OpenHUTB.github.io/doc/core_map/#non-layered-maps">地图目录</a>。</p>
+<p><img alt="OpenHUTB 社区提供的部分国产车" src="../../img/su7/gallery.png"></p>
 <p>通过从源码构建 OpenHUTB，可以通过虚幻编辑器快速便捷地为它添加一款载具。</p>
+<p><img alt="小米 SU7" src="../../img/su7/xiaomi_su7.png"></p>
 <h2 id="_1">准备工作</h2>
 <p>为了将自定义的一款载具添加到 OpenHUTB 中，需要做好如下准备工作：</p>
 <ul>
@@ -123,7 +125,7 @@
 <p><img alt="Sketchfab 的小米 SU7 资源" src="../../img/su7/sketchfab.png"></p>
 <h2 id="_2">准备要导入的载具</h2>
 <h3 id="_3">模型准备</h3>
-<p>首先将你所需要的模型下载到本地并解压，在这里选择了 gltf 格式</p>
+<p>首先将所需要的模型下载到本地并解压，在这里选择了 gltf 格式</p>
 <p><img alt="选择的模型格式" src="../../img/su7/scene_gltf.png"></p>
 <p>打开 Blender，选择file -&gt; import -&gt; gltf即可导入：</p>
 <p><img alt="Blender 导入 gltf 格式" src="../../img/su7/import_gltf.png"></p>
@@ -140,8 +142,8 @@
 <p><img alt="Blender 导入 fbx" src="../../img/su7/import_fbx.png"></p>
 <p>5 个骨骼为：Vehicle_Base（车身），Wheel_Front_Left（左前轮），Wheel_Front_Right（右前轮），Wheel_Rear_Left（左后轮）以及 Wheel_Rear_Right（右后轮）</p>
 <p>小心地将 4 个轮子的骨骼尾部对齐到车轮的中心</p>
-<p><img alt="轮子的骨骼尾部对齐到车轮的中心" src="../../img/su7/align.png"></p>
-<p><img alt="轮子的骨骼尾部对齐到车轮的中心 2" src="../../img/su7/align_2.png"></p>
+<p><img alt="轮子的骨骼尾部对齐到车轮中心的细节图" src="../../img/su7/align.png"></p>
+<p><img alt="轮子的骨骼尾部对齐到车轮中心的宏观图 2" src="../../img/su7/align_2.png"></p>
 <p>接下来为 Base 和 Wheels 各添加一个 Modifier -&gt; Deform -&gt; Armature，object选择我们的骨架</p>
 <p><img alt="为车身添加 Armature" src="../../img/su7/add_modifier.png"></p>
 <h3 id="_5">顶点组绑定</h3>
@@ -149,7 +151,7 @@
 <p><img alt="轮子绑定到和骨骼同名的顶点组" src="../../img/su7/binding.png"></p>
 <p>车身绑定为 Vehicle_Base:</p>
 <p><img alt="车身绑定" src="../../img/su7/binding_vehicle_base.png"></p>
-<p>做完这些工作之后，理论上你就已经完成了骨骼绑定，可以通过在 Pose Mode 下进行摆布验证骨骼是否都被正确绑定了</p>
+<p>做完这些工作之后，理论上就已经完成了骨骼绑定，可以通过在 Pose Mode 下进行摆布验证骨骼是否都被正确绑定了</p>
 <p><img alt="验证骨骼绑定" src="../../img/su7/check_bone.gif"></p>
 <h3 id="_6">材质命名</h3>
 <p>在导出之前，强烈建议按照 Carla 的材质命名标准（M_CarPart_CarName）进行重新命名：</p>
@@ -188,7 +190,7 @@
 <p>打开 Content-&gt;Carla-Blueprints-&gt;Vehicles，创建一个新的文件夹并命名为导入的载具</p>
 <p>右键选择新建蓝图，选择 VehicleWheel，分别为 BP_SU7_FrontWheel 和 BP_SU7_RearWheel</p>
 <p><img alt="新建小米 SU7 车轮蓝图" src="../../img/su7/config_bp.png"></p>
-<p>其中前轮（FrontWheel）如下配置：Collision Mesh 选择为 Wheel_Shape，Radius 和 Width 按照实际模型填写（这里因为和特斯拉的车辆尺寸差不多，这里直接使用特斯拉的尺寸），选择不被手刹影响，并且舵角为70</p>
+<p>其中前轮（FrontWheel）如下配置：Collision Mesh 选择为 Wheel_Shape，Radius 和 Width 按照实际模型填写（这里因为和特斯拉的车辆尺寸差不多，这里直接使用特斯拉的尺寸），选择不被手刹影响，并且舵角为 70</p>
 <p><img alt="配置前轮" src="../../img/su7/config_front_wheel.png"></p>
 <p>后轮（RearWheel）也同理，只是勾选可以被手刹影响，并且舵角为 0</p>
 <p><img alt="配置后轮" src="../../img/su7/config_rear_wheel.png"></p>
@@ -220,6 +222,12 @@ curl<span class="w"> </span>-fsSL<span class="w"> </span>-o<span class="w"> </sp
 </code></pre></div>
 <h2 id="_15">参考</h2>
 <ul>
+<li>
+<p>所有车辆目录：https://OpenHUTB.github.io/doc/catalogue_vehicles/</p>
+</li>
+<li>
+<p>所有地图目录： https://OpenHUTB.github.io/doc/core_map/#non-layered-maps</p>
+</li>
 <li>
 <p>添加新车：https://OpenHUTB.github.io/doc/tuto_A_add_vehicle/</p>
 </li>
