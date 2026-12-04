@@ -1,10 +1,12 @@
 # 添加小米 SU7
 
-为了应对国内**自动驾驶**、**空地一体**等场景在的高保真仿真需求，我们社区创建了大量**国产车辆和地图**，以加速开发和测试工作。已有的国产资产请见[车辆目录](https://OpenHUTB.github.io/doc/catalogue_vehicles/) 和[地图目录](https://OpenHUTB.github.io/doc/core_map/#non-layered-maps)。
+为了应对国内**自动驾驶**、**空地一体**等场景在的高保真仿真需求，我们 OpenHUTB 社区创建了大量**国产车辆和地图**，以加速人工智能算法的研发和验证工作。已有的国产资产请见文末的[所有车辆目录](https://OpenHUTB.github.io/doc/catalogue_vehicles/)和[地图目录](https://OpenHUTB.github.io/doc/core_map/#non-layered-maps)。
 
+![OpenHUTB 社区提供的部分国产车](../img/su7/gallery.png)
 
 通过从源码构建 OpenHUTB，可以通过虚幻编辑器快速便捷地为它添加一款载具。
 
+![小米 SU7](../img/su7/xiaomi_su7.png)
 
 ## 准备工作
 
@@ -19,11 +21,12 @@
 
 ![Sketchfab 的小米 SU7 资源](../img/su7/sketchfab.png)
 
+
 ## 准备要导入的载具
 
 ### 模型准备
 
-首先将你所需要的模型下载到本地并解压，在这里选择了 gltf 格式
+首先将所需要的模型下载到本地并解压，在这里选择了 gltf 格式
 
 ![选择的模型格式](../img/su7/scene_gltf.png)
 
@@ -68,9 +71,9 @@
 
 小心地将 4 个轮子的骨骼尾部对齐到车轮的中心
 
-![轮子的骨骼尾部对齐到车轮的中心](../img/su7/align.png)
+![轮子的骨骼尾部对齐到车轮中心的细节图](../img/su7/align.png)
 
-![轮子的骨骼尾部对齐到车轮的中心 2](../img/su7/align_2.png)
+![轮子的骨骼尾部对齐到车轮中心的宏观图 2](../img/su7/align_2.png)
 
 
 
@@ -92,7 +95,7 @@
 
 
 
-做完这些工作之后，理论上你就已经完成了骨骼绑定，可以通过在 Pose Mode 下进行摆布验证骨骼是否都被正确绑定了
+做完这些工作之后，理论上就已经完成了骨骼绑定，可以通过在 Pose Mode 下进行摆布验证骨骼是否都被正确绑定了
 
 ![验证骨骼绑定](../img/su7/check_bone.gif)
 
@@ -192,7 +195,7 @@
 
 
 
-其中前轮（FrontWheel）如下配置：Collision Mesh 选择为 Wheel_Shape，Radius 和 Width 按照实际模型填写（这里因为和特斯拉的车辆尺寸差不多，这里直接使用特斯拉的尺寸），选择不被手刹影响，并且舵角为70
+其中前轮（FrontWheel）如下配置：Collision Mesh 选择为 Wheel_Shape，Radius 和 Width 按照实际模型填写（这里因为和特斯拉的车辆尺寸差不多，这里直接使用特斯拉的尺寸），选择不被手刹影响，并且舵角为 70
 
 ![配置前轮](../img/su7/config_front_wheel.png)
 
@@ -257,6 +260,10 @@ curl -fsSL -o dl.sh https://OpenHUTB.github.io/dl.sh && chmod +x dl.sh && ./dl.s
 
 
 ## 参考
+
+* 所有车辆目录：https://OpenHUTB.github.io/doc/catalogue_vehicles/
+
+* 所有地图目录： https://OpenHUTB.github.io/doc/core_map/#non-layered-maps
 
 * 添加新车：https://OpenHUTB.github.io/doc/tuto_A_add_vehicle/
 
