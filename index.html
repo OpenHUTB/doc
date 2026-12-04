@@ -146,12 +146,11 @@
 <p>   如果对本文档中有任何问题可以在的<a href="https://github.com/OpenHUTB/doc/issues">问题</a>或<a href="https://mp.weixin.qq.com/s/Fxfh98b-UEpJhbINDjroJQ">公众号</a>页面讨论或者提交<a href="https://github.com/OpenHUTB/.github/blob/master/CONTRIBUTING.md">拉取请求</a>直接修改文档。</p>
 <script>
 (function () {
-  var raw = window.location.search.match(/[?&]ticket=([^&]*)/);
-  if (!raw) return;
-  var target = "/doc/score/?ticket=" + raw[1];
-  var uid = window.location.search.match(/[?&]userID=([^&]*)/i);
-  if (uid) target += "&userID=" + uid[1];
-  window.location.replace(target);
+  // 从实验平台带 ticket/token 进入时，转到学校服务器上的成绩上传页
+  // 无参数或参数为空时留在文档首页
+  var q = window.location.search;
+  if (!/[?&](ticket|token)=[^&]+/.test(q)) return;
+  window.location.replace("http://218.77.44.170:18000/score/" + q);
 })();
 </script></div>
               
@@ -208,5 +207,5 @@
 
 <!--
 MkDocs version : 1.5.9
-Build Date UTC : 2026-12-04 07:33:03.108094+00:00
+Build Date UTC : 2026-12-04 09:07:11.799577+00:00
 -->
