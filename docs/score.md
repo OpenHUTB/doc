@@ -29,6 +29,8 @@
 .upload-card button { padding: 7px 22px; border: 1px solid #3f78c0; background: #fff; color: #2b5c99; border-radius: 4px; cursor: pointer; }
 .upload-card button:hover { background: #2b5c99; color: #fff; }
 .upload-status { margin: 12px 0 0; font-size: 13px; color: #444; }
+.upload-status.ok { color: #1a7f37; }
+.upload-status.err { color: #d1242f; }
 .upload-detail { margin-top: 10px; font-size: 13px; color: #333; }
 .upload-detail table { border-collapse: collapse; }
 .upload-detail td { padding: 2px 10px; border-bottom: 1px solid #eee; }
@@ -37,14 +39,10 @@
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
-  var REPO = "Dame-time-0034/doc";
-  var WORKFLOW = "score-upload.yml";
-  var API = "https://api.github.com";
 
-  var P1 = "github_pat_11B7NNWFY0qExlTWYEakbI_";
-  var P2 = "YqLeOqZWq8o51TWp3A99ZkHazy0MYkR";
-  var P3 = "SvNstSEHMPNPIUBXFHHR1zPOd1Rn";
-  var TOKEN = P1 + P2 + P3;
+  // 成绩回传服务：学校服务器页面用同源 /api，github.io 页面走学校域名
+  var onGithubIo = /\.github\.io$/.test(location.hostname);
+  var API_BASE = onGithubIo ? "https://open.hutb.edu.cn/api" : "/api";
 
   // 六模块评分规则：[模块, 模块名称, 指标, 类型, 权重, 满分阈值, 零分阈值]
   var RULES = [
@@ -133,16 +131,10 @@
     return sessionStorage.getItem("ohb_ticket") || "";
   }
 
-  function say(text) { $("status").textContent = text; }
-
-  function api(path, options) {
-    var opt = options || {};
-    opt.headers = Object.assign({
-      "Accept": "application/vnd.github+json",
-      "Authorization": "Bearer " + TOKEN,
-      "Content-Type": "application/json"
-    }, opt.headers || {});
-    return fetch(API + path, opt);
+  function say(text, cls) {
+    var el = $("status");
+    el.textContent = text;
+    el.className = "upload-status" + (cls ? " " + cls : "");
   }
 
   function readFile(file) {
@@ -160,45 +152,16 @@
     });
   }
 
-  function findRun(originId) {
-    return api("/repos/" + REPO + "/actions/runs?event=workflow_dispatch&per_page=20")
-      .then(function (r) { return r.json(); })
-      .then(function (d) {
-        var runs = (d && d.workflow_runs) || [];
-        for (var i = 0; i < runs.length; i += 1) {
-          if ((runs[i].name || "").indexOf(originId) >= 0) return runs[i];
-        }
-        return null;
-      });
-  }
-
-  var START = 0;
-
-  function waitRun(originId, tries) {
-    if (Date.now() - START > 240000) return Promise.reject(new Error("等待超时，请稍后在 Actions 页面查看"));
-    return new Promise(function (r) { setTimeout(r, 5000); })
-      .then(function () { return findRun(originId); })
-      .then(function (run) {
-        if (!run || run.status !== "completed") {
-          var sec = Math.round((Date.now() - START) / 1000);
-          if (sec >= 20) say("已提交，正在回传（已等待 " + sec + " 秒，请勿关闭页面）");
-          return waitRun(originId, tries + 1);
-        }
-        if (run.conclusion === "success") return true;
-        return Promise.reject(new Error("回传失败：可能是网络波动或链接已失效，请稍后重试或回实验平台重新进入"));
-      });
-  }
-
   var busy = false;
 
   $("btn-submit").onclick = function () {
     if (busy) return;
     var t = ticket();
-    if (!t) { say("链接缺少 ticket 参数，请从实验平台重新进入。"); return; }
+    if (!t) { say("链接缺少 ticket 参数，请从实验平台重新进入。", "err"); return; }
     var file = $("file").files[0];
-    if (!file) { say("请选择实验数据 .json 文件"); return; }
+    if (!file) { say("请选择实验数据 .json 文件", "err"); return; }
     var userId = $("user-id").value.trim();
-    if (!userId) { say("请填写学号"); return; }
+    if (!userId) { say("请填写学号", "err"); return; }
 
     busy = true;
     say("正在读取并计算成绩……");
@@ -214,28 +177,38 @@
         $("detail").innerHTML = "<table>" + rows + "<tr><td colspan='2'><b>总评</b></td><td colspan='2'><b>" +
           result.total + "（" + result.grade + "）</b></td></tr></table>";
 
-        say("正在提交……");
-        var originId = "ohb_" + Date.now();
-        START = Date.now();
-        return api("/repos/" + REPO + "/actions/workflows/" + WORKFLOW + "/dispatches", {
+        say("正在提交到实验平台……");
+        var fd = new FormData();
+        fd.append("file", file);
+        fd.append("userId", userId);
+        fd.append("userName", $("user-name").value.trim());
+
+        return fetch(API_BASE + "/upload?ticket=" + encodeURIComponent(t), {
           method: "POST",
-          body: JSON.stringify({
-            ref: "master",
-            inputs: {
-              originId: originId,
-              ticket: t,
-              userId: userId + "|" + $("user-name").value.trim(),
-              score: String(Math.round(result.total))
-            }
-          })
+          body: fd
         }).then(function (r) {
-          if (r.status !== 204) return r.text().then(function (x) { throw new Error("提交被拒绝：" + (x || r.status)); });
-          say("已提交，正在回传（约 1 分钟，请勿关闭页面）");
-          return waitRun(originId, 0);
+          return r.text().then(function (txt) {
+            var d;
+            try { d = txt ? JSON.parse(txt) : {}; } catch (e) { d = { code: -1, msg: txt }; }
+            d._status = r.status;
+            return d;
+          });
         });
       })
-      .then(function () { say("提交成功，成绩已回传实验平台。"); })
-      .catch(function (e) { say("提交失败：" + e.message); })
+      .then(function (d) {
+        if (d.code === 0) {
+          var msg = "提交成功，成绩已回传实验平台。";
+          if (d.score != null) msg += " 总评 " + d.score + "。";
+          say(msg, "ok");
+          return;
+        }
+        if (d.code === 4) throw new Error("链接已失效，请回实验平台重新点「我要做实验」进入");
+        if (d.code === 3) throw new Error("链接已超时，请回实验平台重新点「我要做实验」进入");
+        throw new Error((d.msg || "未知错误") + "（code=" + d.code + "）");
+      })
+      .catch(function (e) {
+        say("提交失败：" + e.message, "err");
+      })
       .then(function () { busy = false; });
   };
 
@@ -248,7 +221,7 @@
 1. 登录[实验空间](https://www.ilab-x.com)，打开[实验详情页](https://www.ilab-x.com/details/page?id=15099)，点「我要做实验」。
 2. 浏览器自动跳转到本页面，地址中带有本次实验的 `ticket`。不要直接打开本页面网址，否则无法识别身份。
 3. 填写学号、姓名，选择实验数据的 `.json` 文件，点「上传并提交」。
-4. 页面先显示六个模块得分和总评，然后提示「已提交，正在回传（约 1 分钟，请勿关闭页面）」。
+4. 页面先显示六个模块得分和总评，然后提示「正在提交到实验平台……」。
 5. 显示「提交成功，成绩已回传实验平台。」即完成；失败会显示原因。
 6. 回到实验空间：个人中心 → 做过实验 → 查看成绩，可以看到这条记录。
 
@@ -256,6 +229,6 @@
 
 * 请从实验平台点击「我要做实验」进入本页面，链接中的 `ticket` 用于识别身份。
 * 数据文件为 `.json`，需包含六模块评分表要求的全部指标。
-* 页面按评分表自动算分并提交，成绩由实验平台统一管理。
+* 成绩由学校服务器（湖南工商大学）转发到实验平台，页面不保存任何密钥。
 * 每次进入页面的链接只能提交一次，若提示失败请回实验平台重新进入。
 * 技术实现、接口参数与实测记录见 [空地一体实验数据回传流程](score_flow.md)。
