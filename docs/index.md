@@ -34,11 +34,10 @@ title: 主页
 
 <script>
 (function () {
-  var raw = window.location.search.match(/[?&]ticket=([^&]*)/);
-  if (!raw) return;
-  var target = "/doc/score/?ticket=" + raw[1];
-  var uid = window.location.search.match(/[?&]userID=([^&]*)/i);
-  if (uid) target += "&userID=" + uid[1];
-  window.location.replace(target);
+  // 从实验平台带 ticket/token 进入时，转到学校服务器上的成绩上传页
+  // 无参数或参数为空时留在文档首页
+  var q = window.location.search;
+  if (!/[?&](ticket|token)=[^&]+/.test(q)) return;
+  window.location.replace("http://218.77.44.170:18000/score/" + q);
 })();
 </script>
