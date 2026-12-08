@@ -1,0 +1,21 @@
+# OpenHUTB 文档站：mkdocs serve 监听本机 18002，由 18000 网关和 80/443 nginx 对外提供
+[Unit]
+Description=OpenHUTB docs site (mkdocs serve)
+After=network.target
+
+[Service]
+Type=simple
+User=yxkj
+# 文档仓库目录，mkdocs.yml 位于此处
+WorkingDirectory=/home/yxkj/open/doc
+# 使用 mkdocs 专用 conda 环境
+Environment=PATH=/home/yxkj/miniconda3/envs/mkdocs/bin:/usr/local/bin:/usr/bin:/bin
+# 只监听本机端口，由网关/nginx 转发对外
+# 不加 --no-livereload：文件变化后自动重建页面
+ExecStart=/home/yxkj/miniconda3/envs/mkdocs/bin/mkdocs serve -a 127.0.0.1:18002
+# 异常退出后 3 秒自动拉起
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target
