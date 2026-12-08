@@ -10,6 +10,10 @@ chmod +x restore_openhutb.sh
 ./restore_openhutb.sh
 ```
 
+* [部署 Nginx](./dev/nginx.md)
+
+
+
 
 ## 注意
 
