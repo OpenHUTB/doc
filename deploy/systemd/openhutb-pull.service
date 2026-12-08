@@ -1,0 +1,7 @@
+[Unit]
+Description=Auto pull OpenHUTB/doc latest code
+
+[Service]
+Type=oneshot
+User=yxkj
+ExecStart=/bin/bash /home/yxkj/open/pull_and_reload.sh
