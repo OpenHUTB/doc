@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <link rel="shortcut icon" href="../../img/favicon.ico" />
+    <title>文档服务 - 开源孪创</title>
+    <link rel="stylesheet" href="../../css/theme.css" />
+    <link rel="stylesheet" href="../../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../../extra.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "\u6587\u6863\u670d\u52a1";
+        var mkdocs_page_input_path = "dev/nginx.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../.." class="icon icon-home"> 开源孪创
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+      <input type="text" name="q" placeholder="搜索文档" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption"><span class="caption-text">载具</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../vehicle/">无人车</a>
+                  </li>
+                  <li class="toctree-l1"><a class="" href="https://openhutb.github.io/air_doc/dev/Carla_Air/">无人机</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >潜水器</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../rov/">使用说明</a>
+                </li>
+                <li class="toctree-l2"><a class="" href="https://openhutb.github.io/mujoco_plugin/underwater/">MuJoCo 插件</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">模拟</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../concept/">概念</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../modules/">模块</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../development/">开发</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">场景</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../map_twin/">地图孪生</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../assert_twin/">资产孪生</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../unreal_engine/">模拟引擎</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">其他</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../ref/">参考目录</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../ecology/">生态系统</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../contribution/">贡献指南</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../score/">空地一体实验数据上传</a>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../..">开源孪创</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../.." class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">文档服务</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/OpenHUTB/doc/edit/master/docs/dev/nginx.md"> 编辑页面</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <div><h1 id="_1">文档服务</h1>
+<p>Ubuntu 24.04</p>
+<div class="highlight"><pre><span></span><code><span class="c1"># Ubuntu</span>
+sudo<span class="w"> </span>apt-get<span class="w"> </span>install<span class="w"> </span>libpcre3<span class="w"> </span>libpcre3-dev
+sudo<span class="w"> </span>apt-get<span class="w"> </span>install<span class="w"> </span>zlib1g-dev
+
+<span class="c1"># Ubuntu 24.04 </span>
+wget<span class="w"> </span>http://nginx.org/download/nginx-1.24.0.tar.gz
+<span class="c1"># wget http://nginx.org/download/nginx-1.7.9.tar.gz</span>
+tar<span class="w"> </span>zxvf<span class="w"> </span>nginx-1.24.0.tar.gz
+<span class="nb">cd</span><span class="w"> </span>nginx-1.24.0
+
+./configure<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--with-http_ssl_module<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--with-http_stub_status_module<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--prefix<span class="o">=</span>/home/yxkj/open/nginx-1.24.0
+make<span class="w"> </span>-j8<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>make<span class="w"> </span>install
+</code></pre></div>
+<p>Q: error: this statement may fall through [-Werror=implicit-fallthrough=]</p>
+<p>A: (make CFLAGS='-Wno-implicit-fallthrough')</p>
+<div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>nginx-1.24.0
+<span class="c1"># 查看端口是否被占用</span>
+netstat<span class="w"> </span>-apn<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span><span class="m">17000</span>
+<span class="c1"># 如果看到 configure arguments: --with-http_ssl_module --with-http_stub_status_module 说明配置成功</span>
+./sbin/nginx<span class="w"> </span>-V
+vi<span class="w"> </span>./conf/nginx.conf
+</code></pre></div>
+<p>注意：仅列出修改的内容
+</p><div class="highlight"><pre><span></span><code>worker_processes  auto;
+
+http {
+    client_max_body_size 6m;
+
+    server {
+        # listen       17000;
+        listen       80;
+
+        server_name  open.hutb.edu.cn;
+
+        ssl_certificate      /home/yxkj/open/nginx-1.24.0/conf/private.crt;
+        ssl_certificate_key  /home/yxkj/open/nginx-1.24.0/conf/private.key;
+        ssl_protocols TLSv1.2;
+
+        location / {
+            # 指向你 mkdocs build 生成的 site 目录
+            proxy_pass http://127.0.0.1:18000;
+            root /home/yxkj/open/doc/site/;
+            index index.html;
+        }
+    }
+
+
+    server {
+        # SSL 默认访问端口号为 443
+        listen 443 ssl;
+        # 请填写绑定证书的域名
+        server_name open.hutb.edu.cn;
+        # 填写证书文件的相对路径或绝对路径
+        ssl_certificate  /home/yxkj/open/nginx-1.24.0/conf/fullchain.pem;
+        # 填写私钥文件的相对路径或绝对路径
+        ssl_certificate_key /home/yxkj/open/nginx-1.24.0/conf/private.key;
+        ssl_session_timeout 5m;
+        # 按照以下套件配置，配置加密套件，写法遵循 openssl 标准。
+        ssl_ciphers    ECDHE-RSA-AES128-GCM-SHA256:ECDHE:ECDH:AES:HIGH:!NULL:!aNULL:!MD5:!ADH:!RC4;
+        # 请按照以下协议配置
+        ssl_protocols TLSv1.2 TLSv1.3;
+        ssl_prefer_server_ciphers on;
+
+        location / {
+            # 指向你 mkdocs build 生成的 site 目录
+            proxy_pass http://127.0.0.1:18000;
+            root /home/yxkj/open/doc/site/;
+            index index.html;
+        }
+
+    }
+
+}
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="c1"># 检查语法</span>
+./sbin/nginx<span class="w"> </span>-t
+<span class="c1"># 启动服务</span>
+./sbin/nginx
+<span class="c1"># 重启服务</span>
+./sbin/nginx<span class="w"> </span>-s<span class="w"> </span>reload
+<span class="c1"># 停止服务</span>
+./sbin/nginx<span class="w"> </span>-s<span class="w"> </span>stop
+</code></pre></div>
+<h2 id="https">自签名 https 证书</h2>
+<p>（下面的仅供尝试）未配置之前访问  http://172.21.200.11:17000/ 后，按 F12 -&gt; Security 显示 This page isn’t secure</p>
+<div class="highlight"><pre><span></span><code>openssl<span class="w"> </span>genrsa<span class="w"> </span>-des3<span class="w"> </span>-out<span class="w"> </span>server.pass.key<span class="w"> </span><span class="m">2048</span>
+<span class="c1"># 1. 生成密钥（key 文件），生成 server.pass.key</span>
+<span class="c1"># -genra 生成RSA私钥 </span>
+<span class="c1"># -des3 des3算法 </span>
+<span class="c1"># -out server.key 生成的私钥文件名 </span>
+<span class="c1"># -2048 私钥长度</span>
+<span class="c1"># 输入一个4位以上的密码：aA.1</span>
+
+<span class="c1"># 2. 去除私钥中的密码，生成 server.key</span>
+openssl<span class="w"> </span>rsa<span class="w"> </span>-in<span class="w"> </span>server.pass.key<span class="w"> </span>-out<span class="w"> </span>server.key
+
+<span class="c1"># 3. 生成 CSR（整数签名请求）文件：server.csr</span>
+<span class="c1"># -req 生成证书签名请求 </span>
+<span class="c1"># -new 新生成 </span>
+<span class="c1"># -key 私钥文件 </span>
+<span class="c1"># -out 生成的CSR文件 </span>
+<span class="c1"># -subj 生成CSR证书的参数</span>
+openssl<span class="w"> </span>req<span class="w"> </span>-new<span class="w"> </span>-key<span class="w"> </span>server.key<span class="w"> </span>-out<span class="w"> </span>server.csr<span class="w"> </span>-subj<span class="w"> </span><span class="s2">"/C=CN/ST=Shanghai/L=Shanghai/O=cetc/OU=cetc/CN=snake.com"</span>
+
+<span class="c1"># 4. 生成自签名 SSL 证书，生成 server.crt</span>
+<span class="c1"># -days 证书有效期</span>
+openssl<span class="w"> </span>x509<span class="w"> </span>-req<span class="w"> </span>-days<span class="w"> </span><span class="m">365</span><span class="w"> </span>-in<span class="w"> </span>server.csr<span class="w"> </span>-signkey<span class="w"> </span>server.key<span class="w"> </span>-out<span class="w"> </span>server.crt
+
+<span class="c1"># 5. 将 server.crt 和 server.key 拷贝到 nginx 配置文件根目录下</span>
+cp<span class="w"> </span>server.crt<span class="w"> </span>server.key<span class="w"> </span>/home/yxkj/open/nginx-1.24.0/conf/
+</code></pre></div>
+<p>启动
+</p><div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>vi<span class="w"> </span>/etc/hosts
+<span class="c1"># 添加 </span>
+<span class="c1"># 127.0.0.1 openhutb.com</span>
+<span class="c1"># 测试</span>
+ping<span class="w"> </span>openhutb.com
+curl<span class="w"> </span>http://openhutb.com:17000
+</code></pre></div>
+<h2 id="https_1">配置 https</h2>
+<div class="highlight"><pre><span></span><code>    server {
+        # SSL 默认访问端口号为 443
+        listen 443 ssl;
+        # 请填写绑定证书的域名
+        server_name openhutb.com;
+        # 填写证书文件的相对路径或绝对路径
+        ssl_certificate  server.crt;
+        # 填写私钥文件的相对路径或绝对路径
+        ssl_certificate_key server.key;
+        ssl_session_timeout 5m;
+        # 按照以下套件配置，配置加密套件，写法遵循 openssl 标准。
+        ssl_ciphers    ECDHE-RSA-AES128-GCM-SHA256:ECDHE:ECDH:AES:HIGH:!NULL:!aNULL:!MD5:!ADH:!RC4;
+        # 请按照以下协议配置
+        ssl_protocols TLSv1.2 TLSv1.3;
+        ssl_prefer_server_ciphers on;
+    }
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="c1"># 问题：nginx: [emerg] bind() to 0.0.0.0:443 failed (13: Permission denied)</span>
+<span class="c1"># 原因：默认只允许 root 用户绑定 1024 以下的所有特权端口</span>
+<span class="c1"># 解决：赋予 nginx 文件绑定低端口的能力</span>
+sudo<span class="w"> </span>setcap<span class="w"> </span><span class="s1">'cap_net_bind_service=+ep'</span><span class="w"> </span>./nginx
+
+sudo<span class="w"> </span>ufw<span class="w"> </span>allow<span class="w"> </span><span class="m">443</span>/tcp
+sudo<span class="w"> </span>ufw<span class="w"> </span>reload
+sudo<span class="w"> </span>ufw<span class="w"> </span>status
+<span class="c1"># 测试</span>
+curl<span class="w"> </span>http://openhutb.com:17000
+curl<span class="w"> </span>https://openhutb.com:17000
+<span class="c1"># curl: (35) OpenSSL/3.0.13: error:0A00010B:SSL routines::wrong version number</span>
+</code></pre></div>
+<h2 id="_2">其他</h2>
+<p>nginx出现 “414 request-uri too large”
+nginx.conf修改http {
+client_header_buffer_size 1m;<br>
+large_client_header_buffers 4 1m; </p>
+<p>编译好的安装包
+https://pkgs.org/download/nginx</p>
+<h2 id="_3">参考</h2>
+<ul>
+<li><a href="https://juejin.cn/post/7418075685765447717">自签名 https 证书生成并配置 nginx</a></li>
+<li><a href="https://console.cloud.tencent.com/ssl/dsc/detail?id=cxU9b4tF">腾讯的签名方法</a></li>
+</ul></div>
+              
+            </div>
+          </div><footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+      <p>OpenHUTB 版权所有 &copy; 2026</p>
+  </div>
+
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/OpenHUTB/doc" style="color: #fcfcfc">OpenHUTB</a>
+        </span>
+    
+    
+    
+  </span>
+</div>
+    <script src="../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../..";</script>
+    <script src="../../js/theme_extra.js"></script>
+    <script src="../../js/theme.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.4/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+      <script src="https://cdn.rawgit.com/knsv/mermaid/6.0.0/dist/mermaid.min.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/raphael/2.2.7/raphael.min.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/underscore.js/1.8.3/underscore-min.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/js-sequence-diagrams/1.0.6/sequence-diagram-min.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/flowchart/1.6.5/flowchart.min.js"></script>
+      <script src="../../js/umlconvert.js"></script>
+      <script src="../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>
