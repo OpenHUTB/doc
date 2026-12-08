@@ -1,0 +1,15 @@
+[Unit]
+Description=OpenHUTB docs site (mkdocs serve)
+After=network.target
+
+[Service]
+Type=simple
+User=yxkj
+WorkingDirectory=/home/yxkj/open/doc
+Environment=PATH=/home/yxkj/miniconda3/envs/mkdocs/bin:/usr/local/bin:/usr/bin:/bin
+ExecStart=/home/yxkj/miniconda3/envs/mkdocs/bin/mkdocs serve -a 127.0.0.1:18002
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target
