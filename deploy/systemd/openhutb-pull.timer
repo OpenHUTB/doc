@@ -1,0 +1,10 @@
+[Unit]
+Description=Pull OpenHUTB/doc every 1 minute
+
+[Timer]
+OnBootSec=1min
+OnUnitActiveSec=1min
+Unit=openhutb-pull.service
+
+[Install]
+WantedBy=timers.target
