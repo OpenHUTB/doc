@@ -6,9 +6,12 @@
 #   pull 只拉取代码；文档服务已开启 livereload，文件变化后会自动重建页面，不需要重启
 set -euo pipefail
 
+# 脚本所在目录，用于推导默认仓库位置（不写死绝对路径，换目录部署也能用）
+BASE_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
 # 以下变量可用环境变量覆盖，便于测试或在其他机器上使用
 SERVICE="${SERVICE:-openhutb-docs}"   # systemd 服务名
-REPO="${REPO:-/home/yxkj/open/doc}"   # 文档仓库目录
+REPO="${REPO:-$BASE_DIR/doc}"         # 文档仓库目录，默认与脚本同级的 doc/
 PORT="${PORT:-18002}"                 # mkdocs 本地监听端口
 
 # 参数缺失或错误时打印用法
