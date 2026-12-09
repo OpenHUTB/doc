@@ -196,6 +196,48 @@ http {
 <span class="c1"># 停止服务</span>
 ./sbin/nginx<span class="w"> </span>-s<span class="w"> </span>stop
 </code></pre></div>
+<h3 id="_2">设置开机机器</h3>
+<p>创建 /etc/systemd/system/nginx.service 文件，内容为：
+</p><div class="highlight"><pre><span></span><code>[Unit]
+Description=A high performance web server and a reverse proxy server
+After=syslog.target network.target remote-fs.target nss-lookup.target
+
+[Service]
+Type=forking
+PIDFile=/home/yxkj/open/nginx-1.24.0/logs/nginx.pid
+ExecStartPre=/home/yxkj/open/nginx-1.24.0/sbin/nginx -t
+ExecStart=/home/yxkj/open/nginx-1.24.0/sbin/nginx -c /home/yxkj/open/nginx-1.24.0/conf/nginx.conf
+ExecReload=/home/yxkj/open/nginx-1.24.0/sbin/nginx -s reload
+ExecStop=-/sbin/start-stop-daemon --quiet --stop --retry QUIT/5 --pidfile /home/yxkj/open/nginx-1.24.0/logs/nginx.pid
+TimeoutStopSec=5
+KillMode=mixed
+
+[Install]
+WantedBy=multi-user.target
+</code></pre></div>
+<p>设置权限：
+</p><div class="highlight"><pre><span></span><code>chmod<span class="w"> </span><span class="m">777</span><span class="w"> </span>/etc/systemd/system/nginx.service
+</code></pre></div>
+<p>设置开机自启
+</p><div class="highlight"><pre><span></span><code><span class="c1"># 先执行配置重新加载命令</span>
+sudo<span class="w"> </span>systemctl<span class="w"> </span>daemon-reload
+
+<span class="c1"># nginx添加到开机自启</span>
+sudo<span class="w"> </span>systemctl<span class="w"> </span><span class="nb">enable</span><span class="w"> </span>nginx.service
+</code></pre></div>
+<p>其他命令：
+</p><div class="highlight"><pre><span></span><code><span class="c1"># 取消开机自启</span>
+sudo<span class="w"> </span>systemctl<span class="w"> </span>disable<span class="w"> </span>nginx
+
+<span class="c1"># 查看所有开机启动项</span>
+sudo<span class="w"> </span>systemctl<span class="w"> </span>list-unit-files
+<span class="c1"># 启动状态  含义</span>
+<span class="c1"># inactive 服务关闭</span>
+<span class="c1"># disable 服务开机不启动</span>
+<span class="c1"># enabled 服务开机启动</span>
+<span class="c1"># static 服务开机启动项被管理</span>
+<span class="c1"># failed 服务配置错误</span>
+</code></pre></div>
 <h2 id="https">自签名 https 证书</h2>
 <p>（下面的仅供尝试）未配置之前访问  http://172.21.200.11:17000/ 后，按 F12 -&gt; Security 显示 This page isn’t secure</p>
 <div class="highlight"><pre><span></span><code>openssl<span class="w"> </span>genrsa<span class="w"> </span>-des3<span class="w"> </span>-out<span class="w"> </span>server.pass.key<span class="w"> </span><span class="m">2048</span>
@@ -263,17 +305,18 @@ curl<span class="w"> </span>http://openhutb.com:17000
 curl<span class="w"> </span>https://openhutb.com:17000
 <span class="c1"># curl: (35) OpenSSL/3.0.13: error:0A00010B:SSL routines::wrong version number</span>
 </code></pre></div>
-<h2 id="_2">其他</h2>
+<h2 id="_3">其他</h2>
 <p>nginx出现 “414 request-uri too large”
 nginx.conf修改http {
 client_header_buffer_size 1m;<br>
 large_client_header_buffers 4 1m; </p>
 <p>编译好的安装包
 https://pkgs.org/download/nginx</p>
-<h2 id="_3">参考</h2>
+<h2 id="_4">参考</h2>
 <ul>
 <li><a href="https://juejin.cn/post/7418075685765447717">自签名 https 证书生成并配置 nginx</a></li>
 <li><a href="https://console.cloud.tencent.com/ssl/dsc/detail?id=cxU9b4tF">腾讯的签名方法</a></li>
+<li><a href="https://blog.csdn.net/zhimi520/article/details/140837856">ubuntu安装nginx（开机自启）两种安装方式</a></li>
 </ul></div>
               
             </div>
