@@ -98,6 +98,60 @@ http {
 ./sbin/nginx -s stop
 ```
 
+
+
+### 设置开机机器
+
+创建 /etc/systemd/system/nginx.service 文件，内容为：
+```
+[Unit]
+Description=A high performance web server and a reverse proxy server
+After=syslog.target network.target remote-fs.target nss-lookup.target
+
+[Service]
+Type=forking
+PIDFile=/home/yxkj/open/nginx-1.24.0/logs/nginx.pid
+ExecStartPre=/home/yxkj/open/nginx-1.24.0/sbin/nginx -t
+ExecStart=/home/yxkj/open/nginx-1.24.0/sbin/nginx -c /home/yxkj/open/nginx-1.24.0/conf/nginx.conf
+ExecReload=/home/yxkj/open/nginx-1.24.0/sbin/nginx -s reload
+ExecStop=-/sbin/start-stop-daemon --quiet --stop --retry QUIT/5 --pidfile /home/yxkj/open/nginx-1.24.0/logs/nginx.pid
+TimeoutStopSec=5
+KillMode=mixed
+
+[Install]
+WantedBy=multi-user.target
+```
+
+设置权限：
+```shell
+chmod 777 /etc/systemd/system/nginx.service
+```
+
+设置开机自启
+```shell
+# 先执行配置重新加载命令
+sudo systemctl daemon-reload
+ 
+# nginx添加到开机自启
+sudo systemctl enable nginx.service
+```
+
+其他命令：
+```shell
+# 取消开机自启
+sudo systemctl disable nginx
+
+# 查看所有开机启动项
+sudo systemctl list-unit-files
+# 启动状态	含义
+# inactive 服务关闭
+# disable 服务开机不启动
+# enabled 服务开机启动
+# static 服务开机启动项被管理
+# failed 服务配置错误
+```
+
+
 ## 自签名 https 证书
 
 （下面的仅供尝试）未配置之前访问  http://172.21.200.11:17000/ 后，按 F12 -> Security 显示 This page isn’t secure
@@ -196,3 +250,4 @@ https://pkgs.org/download/nginx
 
 * [自签名 https 证书生成并配置 nginx](https://juejin.cn/post/7418075685765447717)
 * [腾讯的签名方法](https://console.cloud.tencent.com/ssl/dsc/detail?id=cxU9b4tF)
+* [ubuntu安装nginx（开机自启）两种安装方式](https://blog.csdn.net/zhimi520/article/details/140837856)
