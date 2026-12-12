@@ -84,7 +84,7 @@ cd path/to/carla/root
 pip3 install hutb
 ```
 
-HUTB 软件包的 Python Wheels 也包含在 `PythonAPI/carla/dist` 中。**如果您使用的是从源代码构建的自定义软件包或 CARLA-latest 软件包，则需要安装软件包中包含的 wheels，而不是 PyPi 中的 wheels**。在此目录中，使用 PIP 安装相关的 wheels：
+OpenHUTB 软件包的 Python Wheels 也包含在 `PythonAPI/carla/dist` 中。**如果您使用的是从源代码构建的自定义软件包或 CARLA-latest 软件包，则需要安装软件包中包含的 wheels，而不是 PyPi 中的 wheels**。在此目录中，使用 PIP 安装相关的 wheels：
 
 ```sh
 cd PythonAPI/carla/dist
@@ -191,9 +191,6 @@ world = client.get_world()
 ```sh
 # Python 3
 pip3 uninstall carla
-
-# Python 2
-pip uninstall carla
 ```
 
 

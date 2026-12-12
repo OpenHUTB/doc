@@ -48,13 +48,7 @@
 所有版本都可以从 DockerHub 中获取：
 
 ```sh
-docker pull carlasim/carla:X.X.X
-```
-
-使用标签“latest”表示最新版本：
-
-```sh
-docker pull carlasim/carla:latest
+docker pull carlasim/carla:0.9.16
 ```
 
 
