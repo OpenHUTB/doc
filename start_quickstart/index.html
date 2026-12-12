@@ -180,7 +180,7 @@ pip3<span class="w"> </span>install<span class="w"> </span>--upgrade<span class=
 <p>使用 PIP 从 <a href="https://pypi.org/project/hutb/">PyPi</a> 安装 Python 客户端库以获取正式发布的版本：</p>
 <div class="highlight"><pre><span></span><code>pip3<span class="w"> </span>install<span class="w"> </span>hutb
 </code></pre></div>
-<p>HUTB 软件包的 Python Wheels 也包含在 <code>PythonAPI/carla/dist</code> 中。<strong>如果您使用的是从源代码构建的自定义软件包或 CARLA-latest 软件包，则需要安装软件包中包含的 wheels，而不是 PyPi 中的 wheels</strong>。在此目录中，使用 PIP 安装相关的 wheels：</p>
+<p>OpenHUTB 软件包的 Python Wheels 也包含在 <code>PythonAPI/carla/dist</code> 中。<strong>如果您使用的是从源代码构建的自定义软件包或 CARLA-latest 软件包，则需要安装软件包中包含的 wheels，而不是 PyPi 中的 wheels</strong>。在此目录中，使用 PIP 安装相关的 wheels：</p>
 <div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>PythonAPI/carla/dist
 pip3<span class="w"> </span>install<span class="w"> </span>carla-0.9.15-cp37m-manylinux_2_27_x86_64.whl<span class="w"> </span><span class="c1"># 对于使用 Python 3.7 的 CARLA v0.9.15</span>
 </code></pre></div>
@@ -249,9 +249,6 @@ python3<span class="w"> </span>manual_control.py<span class="w"> </span>
 <p>如果您使用 <strong>pip/pip3</strong> 安装了客户端库，则应通过运行以下命令将其卸载：</p>
 <div class="highlight"><pre><span></span><code><span class="c1"># Python 3</span>
 pip3<span class="w"> </span>uninstall<span class="w"> </span>carla
-
-<span class="c1"># Python 2</span>
-pip<span class="w"> </span>uninstall<span class="w"> </span>carla
 </code></pre></div>
 <hr>
 <h2 id="_6">湖工商内网访问资源 <span id="intranet"></span></h2>

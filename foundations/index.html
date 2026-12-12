@@ -110,9 +110,9 @@
               
                 <div><h1 id="_1"><a href="https://carla.readthedocs.io/en/latest/foundations/">基础</a></h1>
 <p>本页介绍了 Carla 服务器和客户端如何通过 API 进行操作和通信所需的基本概念。Carla 使用服务器-客户端架构运行，其中 Carla 服务器运行模拟并由客户端向其发送指令。客户端代码使用 <a href="../python_api/"><strong>API</strong></a> 与服务器进行通信。要使用 Python API，您必须通过 <code>pip</code> 安装该模块：</p>
-<div class="highlight"><pre><span></span><code>pip<span class="w"> </span>install<span class="w"> </span>carla-simulator<span class="w"> </span><span class="c1"># Python 2</span>
-pip3<span class="w"> </span>install<span class="w"> </span>carla-simulator<span class="w"> </span><span class="c1"># Python 3</span>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span><span class="nv">carla</span><span class="o">==</span><span class="m">0</span>.9.16
 </code></pre></div>
+<p>提供 Carla 服务器的版本。如果没有版本，PIP 会在 PyPI 上安装最新的 <code>carla</code>，PyPI 是虚幻引擎 5 上carla 1.0的客户端，并且无法连接到虚幻引擎 4 服务器。</p>
 <p>还要确保在 python 脚本中导入 Carla 包：</p>
 <div class="highlight"><pre><span></span><code><span class="kn">import</span> <span class="nn">carla</span>
 </code></pre></div>
