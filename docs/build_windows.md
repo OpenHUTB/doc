@@ -134,7 +134,7 @@ __3.__ 编译修改后的引擎：
 在默认情况下，Unreal Engine 使用 CPU 的所有核心进行编译。这可能导致内存不足的问题，尤其是在高性能电脑但内存有限的情况下。为避免此问题，可以通过以下两种方式解决：减少 CPU 核心使用数量。增加虚拟内存。以下是通过修改 CPU 核心数来优化编译的详细解决方案：
 
 （1）您需要修改 **BuildConfiguration.xml** 文件中的设置。文件路径如下：
-`~/UnrealEngine\Engine\Saved\UnrealBuildTool\BuildConfiguration.xml`
+`hutb\engine\Engine\Saved\UnrealBuildTool\BuildConfiguration.xml`
 
 （2）打开 **BuildConfiguration.xml** 文件，并添加或修改以下内容（使用7核进行编译）：
 ```xml

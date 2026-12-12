@@ -1,4 +1,4 @@
-site_name: 开源孪创
+﻿site_name: 开源孪创
 # 参考链接：https://blog.csdn.net/m0_63203517/article/details/129765689
 
 #repo_url: https://github.com/carla-simulator/carla
@@ -46,6 +46,12 @@ plugins:
 
 extra:
   generator: false
+  # 全局变量：在任意页面中用 {{ 变量名 }} 引用，由 hooks.py 统一替换，
+  # 避免同一个链接/文案在多处重复维护。
+  variables:
+    wx_gzh_url: 'https://mp.weixin.qq.com/s/Fxfh98b-UEpJhbINDjroJQ'
+    # 实验数据上传服务的接口地址，部署后改成实际地址
+    score_api: 'http://127.0.0.1:5000'
 
 hooks:
   - hooks.py
@@ -57,7 +63,9 @@ nav:
 - 载具:
   - 无人车: 'vehicle.md'
   - 无人机: 'https://openhutb.github.io/air_doc/dev/Carla_Air/'
-  - 潜水器: 'https://openhutb.github.io/mujoco_plugin/underwater/'
+  - 潜水器:
+    - 使用说明: 'rov.md'
+    - MuJoCo 插件: 'https://openhutb.github.io/mujoco_plugin/underwater/'
 - 模拟:
   - 概念: 'concept.md'
   - 模块: 'modules.md'
@@ -70,6 +78,7 @@ nav:
   - 参考目录: 'ref.md'
   - 生态系统: 'ecology.md'
   - 贡献指南: 'contribution.md'
+  - 空地一体实验数据上传: 'score.md'
 
 # - mdx_math 用于行内公式显示
 markdown_extensions:
@@ -83,3 +92,4 @@ markdown_extensions:
         ,{ name: sequence, class: uml-sequence-diagram }
         ,{ name: mermaid, class: mermaid }
       ]
+
