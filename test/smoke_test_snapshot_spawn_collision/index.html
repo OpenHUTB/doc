@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <link rel="shortcut icon" href="../../img/favicon.ico" />
+    <title>check.smoke 失败：test_snapshot 随机大车在相邻出生点碰撞（UE4.26 + hutb） - 开源孪创</title>
+    <link rel="stylesheet" href="../../css/theme.css" />
+    <link rel="stylesheet" href="../../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../../extra.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "check.smoke \u5931\u8d25\uff1atest_snapshot \u968f\u673a\u5927\u8f66\u5728\u76f8\u90bb\u51fa\u751f\u70b9\u78b0\u649e\uff08UE4.26 + hutb\uff09";
+        var mkdocs_page_input_path = "test/smoke_test_snapshot_spawn_collision.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../.." class="icon icon-home"> 开源孪创
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+      <input type="text" name="q" placeholder="搜索文档" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption"><span class="caption-text">载具</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../vehicle/">无人车</a>
+                  </li>
+                  <li class="toctree-l1"><a class="" href="https://openhutb.github.io/air_doc/dev/Carla_Air/">无人机</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >潜水器</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../rov/">使用说明</a>
+                </li>
+                <li class="toctree-l2"><a class="" href="https://openhutb.github.io/mujoco_plugin/underwater/">MuJoCo 插件</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">模拟</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../concept/">概念</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../modules/">模块</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../development/">开发</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">场景</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../map_twin/">地图孪生</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../assert_twin/">资产孪生</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../unreal_engine/">模拟引擎</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">其他</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../ref/">参考目录</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../ecology/">生态系统</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../contribution/">贡献指南</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../score/">空地一体实验数据上传</a>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../..">开源孪创</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../.." class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">check.smoke 失败：test_snapshot 随机大车在相邻出生点碰撞（UE4.26 + hutb）</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/OpenHUTB/doc/edit/master/docs/test/smoke_test_snapshot_spawn_collision.md"> 编辑页面</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <div><h1 id="checksmoke-test_snapshot-ue426-hutb">check.smoke 失败：test_snapshot 随机大车在相邻出生点碰撞（UE4.26 + hutb）</h1>
+<p>本文记录 CI 中 <code>make check.smoke</code> 的一次偶发失败：<code>smoke.test_snapshot.TestSnapshot.test_spawn_points</code> 断言失败，但测试本身只输出布尔值，真正的错误藏在模拟器日志里。内容包括现象、完整日志、调用链、根因分析与修复方案。</p>
+<blockquote>
+<p>环境：Ubuntu + UE4.26 + hutb，打包产物 <code>Build/UE4Carla/161ac1cdb-dirty/LinuxNoEditor</code>，Python 3.14 的 smoke 测试。</p>
+<p>相关文件：<code>PythonAPI/test/smoke/test_snapshot.py</code>、<code>PythonAPI/test/smoke/__init__.py</code>、<code>Util/BuildTools/Check.sh</code></p>
+</blockquote>
+<hr>
+<h2 id="1">1. 现象</h2>
+<ul>
+<li>CI 的 <code>make check.smoke</code> 步骤失败，43 个 smoke 测试中只有 1 个失败：</li>
+</ul>
+<div class="highlight"><pre><span></span><code>FAIL: test_spawn_points (smoke.test_snapshot.TestSnapshot.test_spawn_points)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File ".../PythonAPI/test/smoke/test_snapshot.py", line 35, in test_spawn_points
+    self.assertFalse(any(x.error for x in response))
+AssertionError: True is not false
+</code></pre></div>
+<ul>
+<li>
+<p>断言只输出 <code>True is not false</code>，<strong>看不到是哪条命令、什么错误</strong>；</p>
+</li>
+<li>
+<p>该测试用 <code>random.choice</code> 随机选车、随机分配到前 20 个出生点，属于偶发失败：换一组随机结果可能通过；</p>
+</li>
+<li>
+<p>冒烟步骤在第一个 Python 版本（3.14）失败后，由于 shell 的 <code>-e</code> 行为，后续版本不再执行；</p>
+</li>
+<li>
+<p>同一次 CI 中 <code>TestSpawnpoints.test_spawn_points</code>（对所有出生点、所有车型逐一 spawn）是通过的，说明不是 spawn 功能整体坏了。</p>
+</li>
+</ul>
+<hr>
+<h2 id="2">2. 问题日志</h2>
+<h3 id="21-ci">2.1 客户端侧（CI 日志）</h3>
+<p>CI 只保留了断言的布尔结果，没有服务端返回的错误文本。要定位必须去看模拟器日志。</p>
+<h3 id="22">2.2 模拟器侧</h3>
+<p><code>Check.sh</code> 会把模拟器的 stdout/stderr 保存到工作区外（<code>Build/</code> 会被 CI 清理）：</p>
+<p>日志如下：</p>
+<div class="highlight"><pre><span></span><code>LogPhysics: Warning: UWorld::FindTeleportSpot called with an actor that is intersecting geometry.
+LogSpawn: Warning: SpawnActor failed because of collision at the spawn location
+  [X=-7788.717 Y=3320.693 Z=64.888] for [BP_FusoRosa_C]
+LogCarla: Warning: Failed to spawn actor 'vehicle.mitsubishi.fusorosa'
+LogCarla: Error: Actor not Spawned
+LogCarlaServer: Responding error: Spawn failed because of collision at spawn position
+</code></pre></div>
+<hr>
+<h2 id="3">3. 根因分析</h2>
+<h3 id="31">3.1 调用链</h3>
+<p>完整调用链如下。<strong>行号基于 hdd4 工作区</strong>（submit 仓库可能因未提交改动而偏移，找函数名即可）：</p>
+<div class="highlight"><pre><span></span><code>test_snapshot.py:29-35
+└─ client.apply_batch_sync(batch, False)                        // Python 绑定
+   └─ ApplyBatchCommandsSync                                    // PythonAPI/carla/source/libcarla/Client.cpp:58
+      └─ carla::client::Client::ApplyBatchSync                  // LibCarla/source/carla/client/Client.h:171
+         └─ detail::Simulator::ApplyBatchSync                   // LibCarla/source/carla/client/detail/Simulator.h:810
+            └─ detail::Client::ApplyBatchSync                   // LibCarla/source/carla/client/detail/Client.cpp:780
+               └─ RawCall("apply_batch", ...)                   // detail/Client.cpp:61
+                  │  msgpack-rpc / TCP（测试端口 3654）
+服务端（游戏线程）
+BIND_SYNC(apply_batch)                                          // Unreal/.../Server/CarlaServer.cpp:3242
+└─ command_visitor 的 SpawnActor 分支                           // CarlaServer.cpp:3188
+   └─ spawn_actor(Description, Transform)                       // CarlaServer.cpp:943（同进程直调，不是二次 RPC）
+      └─ call_spawn_actor                                       // CarlaServer.cpp:3421
+         └─ Episode-&gt;SpawnActorWithInfo(Transform, Description) // Game/CarlaEpisode.cpp:464
+            └─ ActorDispatcher-&gt;SpawnActor(...)                 // Game/CarlaEpisode.cpp:477
+               └─ SpawnFunctions[UId-1](Transform, Desc)        // Actor/ActorDispatcher.cpp:69(通过查得到对应的工厂)
+                  └─ ActorFactory.SpawnActor(...)               // 工厂对象，如 BP_VehicleFactory
+                     └─ ACarlaActorFactoryBlueprint::SpawnActor // Actor/CarlaActorFactoryBlueprint.h:32
+                        └─ 蓝图事件 SpawnActor(..., FActorSpawnResult&amp;)
+                           └─ SpawnActor from Class → UWorld::SpawnActor
+                              └─ 碰撞检测失败，返回 nullptr
+错误回程
+FActorSpawnResult{Status=Collision, Actor=nullptr}
+└─ dispatcher 返回 (Collision, nullptr)                         // ActorDispatcher.cpp:90
+   └─ call_spawn_actor: RESPOND_ERROR_FSTRING(StatusToString)    // CarlaServer.cpp:3421
+      └─ CommandResponse(error) → apply_batch 结果数组 → msgpack-rpc 响应
+         └─ Python Response.error = GetError().What()           // libcarla/Commands.cpp:67
+</code></pre></div>
+<h3 id="32">3.2 直接原因：出生点间距放不下两辆大车</h3>
+<p>测试给这 20 个出生点各自随机选了一辆车，恰好：</p>
+<ul>
+<li><code>sp[11]</code> 抽到 <code>vehicle.mitsubishi.fusorosa</code>（长巴士），spawn 成功；</li>
+<li><code>sp[12]</code> 又抽到同一车型，碰撞体相交；</li>
+<li>UE4 的 <code>UWorld::SpawnActor</code> 做碰撞检测，目标位置被占，返回 <code>nullptr</code>；</li>
+<li>蓝图工厂把结果标为 <code>Collision</code>，dispatcher 不注册 actor，返回 <code>(Collision, nullptr)</code>；</li>
+<li><code>call_spawn_actor</code> 看到状态不是 <code>Success</code>，返回 RPC 错误。</li>
+</ul>
+<p>测试如下：
+两辆车都为fusorosa的情况下：</p>
+<p><img alt="1797075973733" src="../../img/test/smoke_test_snapshot_spawn_collision/1797075973733.png"></p>
+<p>两辆车都为audi的情况下：</p>
+<p><img alt="1797075929064" src="../../img/test/smoke_test_snapshot_spawn_collision/1797075929064.png"></p>
+<h3 id="33-test_snapshot">3.3 为什么只有 test_snapshot 出问题</h3>
+<p>测试基类里早就有“老城区不适配车型”的排除列表（<code>PythonAPI/test/smoke/__init__.py</code>）：</p>
+<div class="highlight"><pre><span></span><code><span class="n">VEHICLE_VEHICLES_EXCLUDE_FROM_OLD_TOWNS</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="s1">'vehicle.mitsubishi.fusorosa'</span><span class="p">,</span>
+    <span class="s1">'vehicle.carlamotors.european_hgv'</span><span class="p">,</span>
+    <span class="s1">'vehicle.carlamotors.firetruck'</span><span class="p">,</span>
+<span class="p">]</span>
+
+<span class="k">def</span> <span class="nf">filter_vehicles_for_old_towns</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">blueprint_list</span><span class="p">):</span>
+    <span class="o">...</span>
+</code></pre></div>
+<p>只应用到了：</p>
+<ul>
+<li><code>test_collision_sensor.py</code></li>
+<li><code>test_spawnpoints.py</code></li>
+<li><code>test_vehicle_physics.py</code></li>
+</ul>
+<p><strong>唯独漏掉了 <code>test_snapshot.py</code></strong>。而 <code>test_snapshot</code> 直接用未过滤的 <code>vehicle.*</code> 做 <code>random.choice</code>，于是可能抽到 fusorosa、HGV、消防车这类放不进老城区出生点间距的大车。同一轮 CI 中 <code>test_spawnpoints</code> 通过，正是因为它用了这个过滤器。</p>
+<h3 id="34">3.4 定位过程（可复用）</h3>
+<ol>
+<li><strong>断言无信息时，去服务端找错误文本</strong>：客户端只有 <code>x.error</code> 的布尔值，错误字符串由服务端 <code>call_spawn_actor</code> 产生；</li>
+<li><strong>从源码确定 grep 关键字</strong>：<code>call_spawn_actor</code> 在失败分支必定打印 <code>Actor not Spawned</code>（<code>CarlaServer.cpp:3421</code>），<code>StatusToString</code> 给出 <code>Spawn failed because of collision at spawn position</code>（<code>ActorSpawnResult.cpp:22</code>）；</li>
+<li><strong>最小化复现</strong>：固定两辆 fusorosa 到 <code>sp[11]</code>/<code>sp[12]</code>，第二辆必现失败；同位置换小车成功，排除静态几何阻挡。</li>
+</ol>
+<hr>
+<h2 id="4">4. 解决方案</h2>
+<p>修改 <code>PythonAPI/test/smoke/test_snapshot.py</code>：随机选车前先过滤老城区不适配车型，同时把断言改成能输出具体错误。</p>
+<div class="highlight"><pre><span></span><code><span class="w"> </span>        spawn_points = self.world.get_map().get_spawn_points()[:20]
+<span class="w"> </span>        vehicles = self.world.get_blueprint_library().filter('vehicle.*')
+<span class="gd">-        batch = [(random.choice(vehicles), t) for t in spawn_points]</span>
+<span class="gd">-        batch = [carla.command.SpawnActor(*args) for args in batch]</span>
+<span class="gi">+        # 老城区的出生点间距太小，放不下最大的车辆：两辆 fusorosa 放在</span>
+<span class="gi">+        # 相邻出生点会互相碰撞，导致第二辆出生失败。</span>
+<span class="gi">+        vehicles = self.filter_vehicles_for_old_towns(vehicles)</span>
+<span class="gi">+        spawns = [(random.choice(vehicles), t) for t in spawn_points]</span>
+<span class="gi">+        batch = [carla.command.SpawnActor(bp, t) for bp, t in spawns]</span>
+<span class="w"> </span>        response = self.client.apply_batch_sync(batch, False)
+
+<span class="gd">-        self.assertFalse(any(x.error for x in response))</span>
+<span class="gi">+        errors = [</span>
+<span class="gi">+            "spawn point {}: {} -&gt; {}".format(i, bp.id, result.error)</span>
+<span class="gi">+            for i, (result, (bp, _)) in enumerate(zip(response, spawns))</span>
+<span class="gi">+            if result.error]</span>
+<span class="gi">+        self.assertFalse(errors, "Spawn errors:\n" + "\n".join(errors))</span>
+<span class="w"> </span>        ids = [x.actor_id for x in response]
+</code></pre></div>
+<p>两点考虑：</p>
+<ul>
+<li><strong>过滤而不是改 spawn 逻辑</strong>：<code>Collision</code> 是引擎的合法拒绝，不是 bug；测试要验证的是“在合法出生点生成车辆后快照一致”，不是“所有车型都能塞进所有出生点”；</li>
+<li><strong>断言带上细节</strong>：以后再出现同类失败，CI 日志直接给出「出生点序号 + 车型 + 服务端错误」，不需要再去翻 100 MB 的模拟器日志。</li>
+</ul>
+<hr>
+<h2 id="5">5.总结</h2>
+<p><code>test_snapshot.test_spawn_points</code> 用随机车辆填前 20 个出生点，而 <code>sp[11]</code>/<code>sp[12]</code> 一旦随机抽到两辆 fusorosa，第二辆就会被 UE4 的碰撞检测拒绝，服务端返回 <code>Spawn failed because of collision at spawn position</code>。测试基类本来就有老城区车型排除列表，只是这个测试漏用了。补上 <code>filter_vehicles_for_old_towns()</code> 并让断言输出具体错误后，测试稳定通过。</p></div>
+              
+            </div>
+          </div><footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+      <p>OpenHUTB 版权所有 &copy; 2026</p>
+  </div>
+
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/OpenHUTB/doc" style="color: #fcfcfc">OpenHUTB</a>
+        </span>
+    
+    
+    
+  </span>
+</div>
+    <script src="../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../..";</script>
+    <script src="../../js/theme_extra.js"></script>
+    <script src="../../js/theme.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.4/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+      <script src="https://cdn.rawgit.com/knsv/mermaid/6.0.0/dist/mermaid.min.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/raphael/2.2.7/raphael.min.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/underscore.js/1.8.3/underscore-min.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/js-sequence-diagrams/1.0.6/sequence-diagram-min.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/flowchart/1.6.5/flowchart.min.js"></script>
+      <script src="../../js/umlconvert.js"></script>
+      <script src="../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>
