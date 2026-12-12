@@ -371,3 +371,7 @@ python -m nose2 -v smoke.test_sync.TestSynchronousMode
 
 参考 [链接](https://www.cnblogs.com/dotnet261010/p/11495762.html) 进行软件的安装。
 
+## 常见失败排查
+
+- [check.smoke 失败：test_snapshot 随机大车在相邻出生点碰撞](smoke_test_snapshot_spawn_collision.md)
+
