@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <link rel="shortcut icon" href="../../img/favicon.ico" />
+    <title>原生 ROS 2 话题参考 - 开源孪创</title>
+    <link rel="stylesheet" href="../../css/theme.css" />
+    <link rel="stylesheet" href="../../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../../extra.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "\u539f\u751f ROS 2 \u8bdd\u9898\u53c2\u8003";
+        var mkdocs_page_input_path = "ros2/topics.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../.." class="icon icon-home"> 开源孪创
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+      <input type="text" name="q" placeholder="搜索文档" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption"><span class="caption-text">载具</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../vehicle/">无人车</a>
+                  </li>
+                  <li class="toctree-l1"><a class="" href="https://openhutb.github.io/air_doc/dev/Carla_Air/">无人机</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >潜水器</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../rov/">使用说明</a>
+                </li>
+                <li class="toctree-l2"><a class="" href="https://openhutb.github.io/mujoco_plugin/underwater/">MuJoCo 插件</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">模拟</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../concept/">概念</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../modules/">模块</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../development/">开发</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">场景</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../map_twin/">地图孪生</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../assert_twin/">资产孪生</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../unreal_engine/">模拟引擎</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">其他</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../ref/">参考目录</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../ecology/">生态系统</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../contribution/">贡献指南</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../score/">空地一体实验数据上传</a>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../..">开源孪创</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../.." class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">原生 ROS 2 话题参考</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/OpenHUTB/doc/edit/master/docs/ros2/topics.md"> 编辑页面</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <div><h1 id="ros-2">原生 ROS 2 话题参考</h1>
+<p>本文说明了当 Carla 以 <code>--ros2</code> 模式运行时（可通过 <code>--rmw=fastdds|cyclonedds|zenoh</code> 选择中间件），其原生 ROS 2 接口所发布及订阅的所有话题（Topic）。该接口遵循一项作用域原则：仅公开真实线控车辆（drive-by-wire vehicle）会产生的数据，并接收此类车辆所能接受的控制指令。至于仿真控制（如生成对象、天气设置、同步时钟步进等），则仍由 Python API 负责。</p>
+<p>标准的各类消息类型随每个 ROS 2 发行版一同提供。其中 <code>carla_msgs/*</code> 类型源自 <a href="https://github.com/carla-simulator/ros-carla-msgs">ros-carla-msgs</a> 桥接包；若需对其进行反序列化，请在 ROS 端安装该软件包。</p>
+<p>下文所列的话题名称均为 ROS 命名。在底层的 DDS 通信中，每个话题名称前都会带有标准的 <code>rt/</code> 前缀（例如 <code>rt/carla/map</code>），但在 ROS 2 工具中，该前缀会被自动隐藏。</p>
+<h2 id="_1">整个仿真范围内的话题</h2>
+<p>在模拟器启动时即发布；无需参与者（Actor）进行选择性加入。</p>
+<table>
+<thead>
+<tr>
+<th>话题</th>
+<th>类型</th>
+<th>服务质量（QoS）</th>
+<th>节奏（Cadence）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/clock</code></td>
+<td><code>rosgraph_msgs/Clock</code></td>
+<td>volatile</td>
+<td>每一帧</td>
+</tr>
+<tr>
+<td><code>/carla/map</code></td>
+<td><code>std_msgs/String</code></td>
+<td>transient_local</td>
+<td>每轮次一次</td>
+</tr>
+<tr>
+<td><code>/carla/traffic_lights/info</code></td>
+<td><code>carla_msgs/CarlaTrafficLightInfoList</code></td>
+<td>transient_local</td>
+<td>每轮次一次</td>
+</tr>
+<tr>
+<td><code>/carla/traffic_lights/status</code></td>
+<td><code>carla_msgs/CarlaTrafficLightStatusList</code></td>
+<td>transient_local</td>
+<td>在状态改变时</td>
+</tr>
+<tr>
+<td><code>/tf_static</code></td>
+<td><code>tf2_msgs/TFMessage</code></td>
+<td>transient_local</td>
+<td>在英雄车辆注册时</td>
+</tr>
+<tr>
+<td><code>/tf</code></td>
+<td><code>tf2_msgs/TFMessage</code></td>
+<td>volatile</td>
+<td>每一帧</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><code>/carla/map</code> 包含当前地图完整的 OpenDRIVE 描述，即 <code>carla.Map.to_opendrive()</code> 所返回的字符串。该话题采用“锁存”（latched）机制（被发布者缓存），因此后续加入的节点无需等待地图变更，即可直接获取该信息。</li>
+<li><code>/carla/traffic_lights/info</code> 会在每个轮次（episode）中为每个交通灯提供一次描述信息，内容包括：Actor ID、世界坐标系下的位姿（pose），以及触发区域（trigger volume）——该区域以位姿为中心，并包含完整的长方体尺寸信息；这与 Python API 中 <code>actor.trigger_volume</code> 所呈现的内容一致。 </li>
+<li><code>/carla/traffic_lights/status</code> 包含每个交通信号灯的状态（红灯=0，黄灯=1，绿灯=2，关闭=3，未知=4）。仅当至少有一个信号灯的状态发生变化时，才会重新发布完整的状态列表；通过“锁存”（latched）机制，即使在状态变更的间隙，新加入的订阅者也能获取到当前的信号灯状态。</li>
+</ul>
+<h2 id="ego-vehicle">自车（Ego vehicle）相关话题</h2>
+<p>当生成一个 <code>role_name</code> 为 <code>hero</code> 的车辆时，系统会创建这些话题。<code>&lt;ros_name&gt;</code> 即该车辆的 <code>ros_name</code> 属性（若未设置，则默认为 <code>actor&lt;id&gt;</code>）。销毁该车辆时，这些话题也会随之移除。</p>
+<table>
+<thead>
+<tr>
+<th>话题</th>
+<th>方向</th>
+<th>类型</th>
+<th>服务质量（QoS）</th>
+<th>节奏（Cadence）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/carla/&lt;ros_name&gt;/odometry</code></td>
+<td>发布</td>
+<td><code>nav_msgs/Odometry</code></td>
+<td>volatile</td>
+<td>每一帧</td>
+</tr>
+<tr>
+<td><code>/carla/&lt;ros_name&gt;/vehicle_status</code></td>
+<td>发布</td>
+<td><code>carla_msgs/CarlaEgoVehicleStatus</code></td>
+<td>volatile</td>
+<td>每一帧</td>
+</tr>
+<tr>
+<td><code>/carla/&lt;ros_name&gt;/vehicle_info</code></td>
+<td>发布</td>
+<td><code>carla_msgs/CarlaEgoVehicleInfo</code></td>
+<td>transient_local</td>
+<td>在出生点时一次</td>
+</tr>
+<tr>
+<td><code>/carla/&lt;ros_name&gt;/vehicle_control_cmd</code></td>
+<td>订阅</td>
+<td><code>carla_msgs/CarlaEgoVehicleControl</code></td>
+<td>volatile</td>
+<td>消费者驱动的</td>
+</tr>
+<tr>
+<td><code>/carla/&lt;ros_name&gt;/ackermann_control_cmd</code></td>
+<td>订阅</td>
+<td><code>ackermann_msgs/AckermannDriveStamped</code></td>
+<td>volatile</td>
+<td>消费者驱动的</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>里程计位姿（odometry pose）即 ROS 坐标系下的真值，其中 <code>frame_id</code> 为 <code>odom</code>，<code>child_frame_id</code> 为 <code>&lt;ros_frame_id&gt;</code>；运动旋量（twist）则是在车辆本体坐标系下表示的。</li>
+<li>车辆状态包含速度、加速度（根据速度历史计算得出）、世界坐标系下的朝向，以及最后一次所执行控制指令的反馈信息。 </li>
+<li>车辆信息是指来自车辆物理控制系统的、已固定的静态描述，包括：质量、车轮、变速箱及质心。</li>
+</ul>
+<h2 id="tf">TF 树</h2>
+<p>这些变换（transform）话题构成了一棵符合 REP-105 标准的树：</p>
+<div class="highlight"><pre><span></span><code>map -&gt; odom -&gt; &lt;vehicle frame&gt; -&gt; &lt;sensor frames&gt;
+</code></pre></div>
+<ul>
+<li><code>map -&gt; odom</code>: 当主车（hero vehicle）注册时，其身份信息会关联至 <code>/tf_static</code>。由于 Carla 会发布真值（ground truth）数据，因此里程计坐标系（<code>odom</code> frame）绝不会相对于地图坐标<code>map</code>系产生漂移。</li>
+<li><code>odom -&gt; &lt;vehicle frame&gt;</code>: 在 <code>/tf</code> 上针对英雄载具每帧发布一次。</li>
+<li><code>&lt;parent frame&gt; -&gt; &lt;sensor frame&gt;</code>: 在启用 ROS 2 的情况下，每个传感器都会在每一帧向 <code>/tf</code> 发布数据；其中，父级（parent）为该传感器所挂载的“参与者”（actor）（若传感器未挂载于任何对象，则父级为 <code>map</code>）。 </li>
+</ul>
+<p>传感器的坐标系（frame）默认采用其 <code>ros_name</code>，也可通过 <code>ros_frame_id</code> 属性进行覆盖；此外，可通过 <code>ros_publish_tf</code> 属性禁用针对特定参与者（actor）的 TF 发布功能。</p>
+<h2 id="_2">传感器话题</h2>
+<p>传感器话题的发布需针对每个执行主体（actor）单独开启：可通过 Python API 在传感器对象上调用 <code>enable_for_ros()</code> 方法（<a href="https://github.com/OpenHUTB/hutb/tree/hutb/PythonAPI/examples/ros2">PythonAPI/examples/ros2</a> 目录下的 <code>ros2_native.py</code> 脚本即实现了针对整个传感器栈的此项操作）。话题名称的基础部分由其挂载层级决定：若传感器已挂载，则话题名称为 <code>/carla/&lt;父级 ros_name&gt;/&lt;传感器 ros_name&gt;</code>；若未挂载，则为 <code>/carla/&lt;传感器 ros_name&gt;</code>。所有传感器话题均属于“瞬态”（volatile）类型，并按照传感器自身的更新频率（tick rate）进行发布。</p>
+<table>
+<thead>
+<tr>
+<th>传感器</th>
+<th>话题</th>
+<th>类型</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RGB 相机</td>
+<td><code>&lt;base&gt;/image</code>, <code>&lt;base&gt;/camera_info</code></td>
+<td><code>sensor_msgs/Image</code>, <code>sensor_msgs/CameraInfo</code></td>
+</tr>
+<tr>
+<td>深度相机</td>
+<td><code>&lt;base&gt;/image</code>, <code>&lt;base&gt;/camera_info</code></td>
+<td><code>sensor_msgs/Image</code>, <code>sensor_msgs/CameraInfo</code></td>
+</tr>
+<tr>
+<td>语义分割相机</td>
+<td><code>&lt;base&gt;/image</code>, <code>&lt;base&gt;/camera_info</code></td>
+<td><code>sensor_msgs/Image</code>, <code>sensor_msgs/CameraInfo</code></td>
+</tr>
+<tr>
+<td>实例分割相机</td>
+<td><code>&lt;base&gt;/image</code>, <code>&lt;base&gt;/camera_info</code></td>
+<td><code>sensor_msgs/Image</code>, <code>sensor_msgs/CameraInfo</code></td>
+</tr>
+<tr>
+<td>法线相机</td>
+<td><code>&lt;base&gt;/image</code>, <code>&lt;base&gt;/camera_info</code></td>
+<td><code>sensor_msgs/Image</code>, <code>sensor_msgs/CameraInfo</code></td>
+</tr>
+<tr>
+<td>光流相机</td>
+<td><code>&lt;base&gt;/image</code>, <code>&lt;base&gt;/camera_info</code></td>
+<td><code>sensor_msgs/Image</code>, <code>sensor_msgs/CameraInfo</code></td>
+</tr>
+<tr>
+<td>动态视觉传感器（DVS）</td>
+<td><code>&lt;base&gt;/image</code>, <code>&lt;base&gt;/camera_info</code>, <code>&lt;base&gt;/point_cloud</code></td>
+<td><code>sensor_msgs/Image</code>, <code>sensor_msgs/CameraInfo</code>, <code>sensor_msgs/PointCloud2</code></td>
+</tr>
+<tr>
+<td>激光雷达（光线投射）</td>
+<td><code>&lt;base&gt;/point_cloud</code></td>
+<td><code>sensor_msgs/PointCloud2</code></td>
+</tr>
+<tr>
+<td>语义激光雷达</td>
+<td><code>&lt;base&gt;/point_cloud</code></td>
+<td><code>sensor_msgs/PointCloud2</code></td>
+</tr>
+<tr>
+<td>混合固态激光雷达</td>
+<td><code>&lt;base&gt;/point_cloud</code></td>
+<td><code>sensor_msgs/PointCloud2</code></td>
+</tr>
+<tr>
+<td>雷达</td>
+<td><code>&lt;base&gt;/point_cloud</code></td>
+<td><code>sensor_msgs/PointCloud2</code></td>
+</tr>
+<tr>
+<td>GNSS</td>
+<td><code>&lt;base&gt;</code></td>
+<td><code>sensor_msgs/NavSatFix</code></td>
+</tr>
+<tr>
+<td>IMU</td>
+<td><code>&lt;base&gt;</code></td>
+<td><code>sensor_msgs/Imu</code></td>
+</tr>
+<tr>
+<td>碰撞</td>
+<td><code>&lt;base&gt;</code></td>
+<td><code>carla_msgs/CarlaCollisionEvent</code></td>
+</tr>
+</tbody>
+</table>
+<p>车道侵入、障碍物检测及 RSS 传感器在 ROS 2 中没有原生的发布者（publisher）；请通过 Python API 读取这些传感器的数据。</p>
+<h2 id="qos">QoS 概要</h2>
+<p>每个发布者均采用“保留最新”（keep-last）的历史记录策略，且具备可靠性（reliable）。上文中标记为 <code>transient_local</code> 的主题采用了“锁定”（latched）机制，深度为 1：即晚加入的订阅者会立即收到最新发布的数据样本。在执行回显（echo）操作时，请确保其持久性（durability）配置相匹配，例如：</p>
+<div class="highlight"><pre><span></span><code>ros2<span class="w"> </span>topic<span class="w"> </span><span class="nb">echo</span><span class="w"> </span>--qos-durability<span class="w"> </span>transient_local<span class="w"> </span>--qos-reliability<span class="w"> </span>reliable<span class="w"> </span>/carla/map
+</code></pre></div></div>
+              
+            </div>
+          </div><footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+      <p>OpenHUTB 版权所有 &copy; 2026</p>
+  </div>
+
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/OpenHUTB/doc" style="color: #fcfcfc">OpenHUTB</a>
+        </span>
+    
+    
+    
+  </span>
+</div>
+    <script src="../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../..";</script>
+    <script src="../../js/theme_extra.js"></script>
+    <script src="../../js/theme.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.4/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+      <script src="https://cdn.rawgit.com/knsv/mermaid/6.0.0/dist/mermaid.min.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/raphael/2.2.7/raphael.min.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/underscore.js/1.8.3/underscore-min.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/js-sequence-diagrams/1.0.6/sequence-diagram-min.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/flowchart/1.6.5/flowchart.min.js"></script>
+      <script src="../../js/umlconvert.js"></script>
+      <script src="../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>
