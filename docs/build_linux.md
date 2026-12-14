@@ -4,9 +4,13 @@
 
 构建过程很长（4小时或更长时间）并且涉及多种软件。强烈建议在开始之前完整阅读该指南。
 
+!!! 提示
+    **Ubuntu 24.04 用户**请优先阅读 [__Ubuntu 24.04 构建与验证__](build_linux_Ubuntu24.04.md)。该文档包含在 24.04 上实测通过的编译器环境搭建（GCC 7.5.0 / LLVM 10）、boost 1.90.0 依赖包、编译运行、OpenGL 启动与常见问题处理；本文保留通用 Linux 构建流程和旧版本 Ubuntu 的依赖说明。
+
 - [__第一部分：先决条件__](#part-one-prerequisites)
     - [系统要求](#system-requirements)
     - [软件要求](#software-requirements)
+        - [Ubuntu 24.04](#ubuntu-2404)
         - [虚幻引擎](#unreal-engine)
 - [__第二部分：构建 Carla__](#part-two-build-carla)
     - [克隆 Carla 仓库](#clone-the-carla-repository)
@@ -48,57 +52,13 @@ sudo apt-get update
 !!! 警告
     以下命令取决于您的 Ubuntu 版本。请务必做出相应的选择。
 
-__Ubuntu 24.04__
-```shell
-# 显卡驱动使用nvidia-driver-470-server（转有）
-# 已经安装了clang-14
-# sudo apt install g++-10
-# sudo apt-get install clang++-10
+#### Ubuntu 24.04 <span id="ubuntu-2404"></span>
 
-# 源代码编译安装 llvm-10
-sudo apt install gcc-multilib
-git clone --branch release/10.x --recursive https://github.com/llvm/llvm-project
-cd llvm-project/llvm
-cmake -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Release -DLLVM_ENABLE_PROJECTS=lld -DCMAKE_INSTALL_PREFIX=/usr/local/llvm-10 ..
-make -j8
-sudo make install
-# /usr/local/llvm-10/bin
-# 编译clang-10（默认LLVM编译完没有clang）
-# 回到llvm-project目录
-cd llvm-project/clang/
-mkdir build
-cd build
-cmake -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr/local/clang-10 ..
-make -j8
-sudo make install
-# 创建软链接
-sudo ln -s /usr/local/clang-10/bin/clang++ /usr/bin/clang++
-sudo ln -s /usr/local/clang-10/bin/clang /usr/bin/clang
-# 检查版本
-clang --version
+Ubuntu 24.04（系统预装 GCC 12 / Clang 14）下的多版本编译器环境搭建（源码编译 GCC 7.5.0、LLVM/Clang/LLD 10）、boost 1.90.0 依赖、编译与运行验证，已整理为独立文档：
 
-# 源代码编译安装 gcc-7
-wget http://ftp.gnu.org/gnu/gcc/gcc-7.5.0/gcc-7.5.0.tar.gz
-tar -zxvf gcc-7.5.0.tar.gz
-cd gcc-7.5.0
-mkdir build
-cd build
-../configure --prefix=/usr/local/gcc-7  # 开始配置安装
-# 如果安装缺少的库，则运行下面这一条命令
-sudo apt-get install libgmp-dev libmpfr-dev libmpc-dev gcc-multilib g++-multilib
-# 再次使用下面命令构建安装环境
-../configure --enable-multilib
-# 构建完成后得到一个Makefile文件。开始编译
-make -j8  # -j选项后的数字取决于机器的逻辑处理器数量
-sudo make install
-# 创建软链接
-sudo ln -s /usr/local/clang-10/bin/clang++ /usr/bin/g++
+- [__Ubuntu 24.04 构建与验证__](build_linux_Ubuntu24.04.md)
 
-
-sudo update-alternatives --install /usr/bin/clang++ clang++ /usr/bin/clang++-14 180
-sudo update-alternatives --install /usr/bin/clang clang /usr/bin/clang-14 180
-sudo update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-12 180
-```
+> 以下为 Ubuntu 22.04 及更早版本的依赖安装说明。
 
 !!! 警告
     构建时对`Util/BuildTools/Setup.sh`所做的修改：1. 构建boost时，执行`./bootstrap.sh`的命令中去除了`--with-toolset=clang`选项。2. 对rcplib执行cmake时，去除了`-stdlib=libc++`选项。

@@ -1,0 +1,41 @@
+name: 实验数据回传
+
+on:
+  workflow_dispatch:
+    inputs:
+      originId:
+        description: 本次提交批次号
+        required: true
+      ticket:
+        description: 平台下发的 ticket
+        required: true
+      userId:
+        description: 学生标识（仅记录）
+        required: false
+        default: ''
+      score:
+        description: 分数（0-100）
+        required: false
+        default: '88'
+
+run-name: 数据回传-${{ inputs.originId }}
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    env:
+      NODE_OPTIONS: --dns-result-order=ipv4first
+    steps:
+      # 不 checkout、不 setup-node：运行器自带 Node 20，直接拉脚本可以少等约 30 秒，
+      # 避免 ticket 在排队和准备阶段就过期
+      - name: 回传实验数据到实验空间
+        env:
+          ILAB_APPID: ${{ secrets.ILAB_APPID }}
+          ILAB_SECRET: ${{ secrets.ILAB_SECRET }}
+          INPUT_ORIGIN_ID: ${{ inputs.originId }}
+          INPUT_TICKET: ${{ inputs.ticket }}
+          INPUT_USER_ID: ${{ inputs.userId }}
+          INPUT_SCORE: ${{ inputs.score }}
+        run: |
+          curl -sSL --retry 3 --max-time 20 -o score.js https://raw.githubusercontent.com/OpenHUTB/doc/master/.github/scripts/score.js
+          node score.js
