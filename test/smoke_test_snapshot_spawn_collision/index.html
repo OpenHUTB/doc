@@ -201,7 +201,7 @@ FActorSpawnResult{Status=Collision, Actor=nullptr}
 <p>两辆车都为audi的情况下：</p>
 <p><img alt="1797075929064" src="../../img/test/smoke_test_snapshot_spawn_collision/1797075929064.png"></p>
 <h3 id="33-test_snapshot">3.3 为什么只有 test_snapshot 出问题</h3>
-<p>测试基类里早就有“老城区不适配车型”的排除列表（<code>PythonAPI/test/smoke/__init__.py</code>）：</p>
+<p>测试基类里早就有“不适配车型”的排除列表（<code>PythonAPI/test/smoke/__init__.py</code>）：</p>
 <div class="highlight"><pre><span></span><code><span class="n">VEHICLE_VEHICLES_EXCLUDE_FROM_OLD_TOWNS</span> <span class="o">=</span> <span class="p">[</span>
     <span class="s1">'vehicle.mitsubishi.fusorosa'</span><span class="p">,</span>
     <span class="s1">'vehicle.carlamotors.european_hgv'</span><span class="p">,</span>
@@ -217,7 +217,7 @@ FActorSpawnResult{Status=Collision, Actor=nullptr}
 <li><code>test_spawnpoints.py</code></li>
 <li><code>test_vehicle_physics.py</code></li>
 </ul>
-<p><strong>唯独漏掉了 <code>test_snapshot.py</code></strong>。而 <code>test_snapshot</code> 直接用未过滤的 <code>vehicle.*</code> 做 <code>random.choice</code>，于是可能抽到 fusorosa、HGV、消防车这类放不进老城区出生点间距的大车。同一轮 CI 中 <code>test_spawnpoints</code> 通过，正是因为它用了这个过滤器。</p>
+<p><strong>唯独漏掉了 <code>test_snapshot.py</code></strong>。而 <code>test_snapshot</code> 直接用未过滤的 <code>vehicle.*</code> 做 <code>random.choice</code>，于是可能抽到 fusorosa、HGV、消防车这类放不进出生点间距的大车。同一轮 CI 中 <code>test_spawnpoints</code> 通过，正是因为它用了这个过滤器。</p>
 <h3 id="34">3.4 定位过程（可复用）</h3>
 <ol>
 <li><strong>断言无信息时，去服务端找错误文本</strong>：客户端只有 <code>x.error</code> 的布尔值，错误字符串由服务端 <code>call_spawn_actor</code> 产生；</li>
@@ -226,12 +226,12 @@ FActorSpawnResult{Status=Collision, Actor=nullptr}
 </ol>
 <hr>
 <h2 id="4">4. 解决方案</h2>
-<p>修改 <code>PythonAPI/test/smoke/test_snapshot.py</code>：随机选车前先过滤老城区不适配车型，同时把断言改成能输出具体错误。</p>
+<p>修改 <code>PythonAPI/test/smoke/test_snapshot.py</code>：随机选车前先过滤不适配车型，同时把断言改成能输出具体错误。</p>
 <div class="highlight"><pre><span></span><code><span class="w"> </span>        spawn_points = self.world.get_map().get_spawn_points()[:20]
 <span class="w"> </span>        vehicles = self.world.get_blueprint_library().filter('vehicle.*')
 <span class="gd">-        batch = [(random.choice(vehicles), t) for t in spawn_points]</span>
 <span class="gd">-        batch = [carla.command.SpawnActor(*args) for args in batch]</span>
-<span class="gi">+        # 老城区的出生点间距太小，放不下最大的车辆：两辆 fusorosa 放在</span>
+<span class="gi">+        # 的出生点间距太小，放不下最大的车辆：两辆 fusorosa 放在</span>
 <span class="gi">+        # 相邻出生点会互相碰撞，导致第二辆出生失败。</span>
 <span class="gi">+        vehicles = self.filter_vehicles_for_old_towns(vehicles)</span>
 <span class="gi">+        spawns = [(random.choice(vehicles), t) for t in spawn_points]</span>
@@ -253,7 +253,7 @@ FActorSpawnResult{Status=Collision, Actor=nullptr}
 </ul>
 <hr>
 <h2 id="5">5.总结</h2>
-<p><code>test_snapshot.test_spawn_points</code> 用随机车辆填前 20 个出生点，而 <code>sp[11]</code>/<code>sp[12]</code> 一旦随机抽到两辆 fusorosa，第二辆就会被 UE4 的碰撞检测拒绝，服务端返回 <code>Spawn failed because of collision at spawn position</code>。测试基类本来就有老城区车型排除列表，只是这个测试漏用了。补上 <code>filter_vehicles_for_old_towns()</code> 并让断言输出具体错误后，测试稳定通过。</p></div>
+<p><code>test_snapshot.test_spawn_points</code> 用随机车辆填前 20 个出生点，而 <code>sp[11]</code>/<code>sp[12]</code> 一旦随机抽到两辆 fusorosa，第二辆就会被 UE4 的碰撞检测拒绝，服务端返回 <code>Spawn failed because of collision at spawn position</code>。测试基类本来就有车型排除列表，只是这个测试漏用了。补上 <code>filter_vehicles_for_old_towns()</code> 并让断言输出具体错误后，测试稳定通过。</p></div>
               
             </div>
           </div><footer>
