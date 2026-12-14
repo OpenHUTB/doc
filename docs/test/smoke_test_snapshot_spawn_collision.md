@@ -111,7 +111,7 @@ FActorSpawnResult{Status=Collision, Actor=nullptr}
 
 ### 3.3 为什么只有 test_snapshot 出问题
 
-测试基类里早就有“老城区不适配车型”的排除列表（`PythonAPI/test/smoke/__init__.py`）：
+测试基类里早就有“不适配车型”的排除列表（`PythonAPI/test/smoke/__init__.py`）：
 
 ```python
 VEHICLE_VEHICLES_EXCLUDE_FROM_OLD_TOWNS = [
@@ -130,7 +130,7 @@ def filter_vehicles_for_old_towns(self, blueprint_list):
 - `test_spawnpoints.py`
 - `test_vehicle_physics.py`
 
-**唯独漏掉了 `test_snapshot.py`**。而 `test_snapshot` 直接用未过滤的 `vehicle.*` 做 `random.choice`，于是可能抽到 fusorosa、HGV、消防车这类放不进老城区出生点间距的大车。同一轮 CI 中 `test_spawnpoints` 通过，正是因为它用了这个过滤器。
+**唯独漏掉了 `test_snapshot.py`**。而 `test_snapshot` 直接用未过滤的 `vehicle.*` 做 `random.choice`，于是可能抽到 fusorosa、HGV、消防车这类放不进出生点间距的大车。同一轮 CI 中 `test_spawnpoints` 通过，正是因为它用了这个过滤器。
 
 ### 3.4 定位过程（可复用）
 
@@ -142,14 +142,14 @@ def filter_vehicles_for_old_towns(self, blueprint_list):
 
 ## 4. 解决方案
 
-修改 `PythonAPI/test/smoke/test_snapshot.py`：随机选车前先过滤老城区不适配车型，同时把断言改成能输出具体错误。
+修改 `PythonAPI/test/smoke/test_snapshot.py`：随机选车前先过滤不适配车型，同时把断言改成能输出具体错误。
 
 ```diff
          spawn_points = self.world.get_map().get_spawn_points()[:20]
          vehicles = self.world.get_blueprint_library().filter('vehicle.*')
 -        batch = [(random.choice(vehicles), t) for t in spawn_points]
 -        batch = [carla.command.SpawnActor(*args) for args in batch]
-+        # 老城区的出生点间距太小，放不下最大的车辆：两辆 fusorosa 放在
++        # 的出生点间距太小，放不下最大的车辆：两辆 fusorosa 放在
 +        # 相邻出生点会互相碰撞，导致第二辆出生失败。
 +        vehicles = self.filter_vehicles_for_old_towns(vehicles)
 +        spawns = [(random.choice(vehicles), t) for t in spawn_points]
@@ -174,4 +174,4 @@ def filter_vehicles_for_old_towns(self, blueprint_list):
 
 ## 5.总结
 
-`test_snapshot.test_spawn_points` 用随机车辆填前 20 个出生点，而 `sp[11]`/`sp[12]` 一旦随机抽到两辆 fusorosa，第二辆就会被 UE4 的碰撞检测拒绝，服务端返回 `Spawn failed because of collision at spawn position`。测试基类本来就有老城区车型排除列表，只是这个测试漏用了。补上 `filter_vehicles_for_old_towns()` 并让断言输出具体错误后，测试稳定通过。
+`test_snapshot.test_spawn_points` 用随机车辆填前 20 个出生点，而 `sp[11]`/`sp[12]` 一旦随机抽到两辆 fusorosa，第二辆就会被 UE4 的碰撞检测拒绝，服务端返回 `Spawn failed because of collision at spawn position`。测试基类本来就有车型排除列表，只是这个测试漏用了。补上 `filter_vehicles_for_old_towns()` 并让断言输出具体错误后，测试稳定通过。
