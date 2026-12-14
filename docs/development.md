@@ -1,21 +1,21 @@
 ### 开发 <span id="development"></span>
 <!-- Carla 开发 -->
 
-[__编译 HUTB__](build_carla.md) — 进行 HUTB 编译
+[__编译 OpenHUTB__](build_carla.md) — 进行 OpenHUTB 编译
 
 [__Windows 上编译__](build_windows.md) — 在 Windows 上进行构建
 
 [__Linux 上编译__](build_linux.md) — 在 Linux 上进行编译
 
-[__HUTB 更新__](build_update.md) — 了解最新内容
+[__OpenHUTB 更新__](build_update.md) — 了解最新内容
 
 [__构建系统__](build_system.md) — 了解构建及其制作方式
 
 [__虚拟环境__](./dev/venv.md) - 开发和测试模拟器所用到 Python 虚拟环境
 
-[__Docker 中的 HUTB__](build_docker.md) — 使用容器解决方案运行 HUTB
+[__Docker 中的 OpenHUTB__](build_docker.md) — 使用容器解决方案运行 OpenHUTB
 
-[__在 Docker 中构建虚幻引擎和 HUTB__](build_docker_unreal.md) — 在 Docker 中构建虚幻引擎和 HUTB
+[__在 Docker 中构建虚幻引擎和 OpenHUTB__](build_docker_unreal.md) — 在 Docker 中构建虚幻引擎和 OpenHUTB
 
 [__常见问题__](build_faq.md) — 一些最常见的安装问题
 
