@@ -1,0 +1,12 @@
+# 每分钟拉取一次仓库；拉取后由 mkdocs livereload 自动重建页面
+[Unit]
+Description=Pull OpenHUTB/doc every 1 minute
+
+[Timer]
+# 开机 1 分钟后首次执行，之后每 1 分钟执行一次
+OnBootSec=1min
+OnUnitActiveSec=1min
+Unit=openhutb-pull.service
+
+[Install]
+WantedBy=timers.target

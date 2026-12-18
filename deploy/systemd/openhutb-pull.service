@@ -1,0 +1,9 @@
+# 定时拉取任务：由 openhutb-pull.timer 触发，执行拉取脚本
+[Unit]
+Description=Auto pull OpenHUTB/doc latest code
+
+[Service]
+Type=oneshot
+User=yxkj
+# 拉取脚本只做 git pull，不重启文档服务
+ExecStart=/bin/bash /home/yxkj/open/pull_and_reload.sh
