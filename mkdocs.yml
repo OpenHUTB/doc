@@ -65,6 +65,7 @@ nav:
   - 无人机: 'https://openhutb.github.io/air_doc/dev/Carla_Air/'
   - 潜水器:
     - 使用说明: 'rov.md'
+    - 双模式（无人机 + 水下机器人）: 'dual_simmode.md'
     - MuJoCo 插件: 'https://openhutb.github.io/mujoco_plugin/underwater/'
 - 模拟:
   - 概念: 'concept.md'
