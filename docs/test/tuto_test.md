@@ -212,11 +212,6 @@ smoke.test_geoconversion
 
 
 
-### 打包测试
-
-#### MuJoCo G1 自动 PD [check.mujoco](mujoco_g1_pd_packaged_test.md)
-
-在打包产物中验证 G1 自动 PD 创建后出生即站稳。
 
 ### Windows 平台
 
