@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <link rel="shortcut icon" href="../../img/favicon.ico" />
+    <title>打包版 Town10HD 的 UnderwaterROV 模型编译失败：AddDefault 的 TCHAR_TO_UTF8 悬垂指针导致 default 继承丢失（UE4.26 + hutb） - 开源孪创</title>
+    <link rel="stylesheet" href="../../css/theme.css" />
+    <link rel="stylesheet" href="../../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../../extra.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "\u6253\u5305\u7248 Town10HD \u7684 UnderwaterROV \u6a21\u578b\u7f16\u8bd1\u5931\u8d25\uff1aAddDefault \u7684 TCHAR_TO_UTF8 \u60ac\u5782\u6307\u9488\u5bfc\u81f4 default \u7ee7\u627f\u4e22\u5931\uff08UE4.26 + hutb\uff09";
+        var mkdocs_page_input_path = "test/mujoco_mjspec_adddefault_dangling.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../.." class="icon icon-home"> 开源孪创
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+      <input type="text" name="q" placeholder="搜索文档" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption"><span class="caption-text">载具</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../vehicle/">无人车</a>
+                  </li>
+                  <li class="toctree-l1"><a class="" href="https://openhutb.github.io/air_doc/dev/Carla_Air/">无人机</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >潜水器</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../../rov/">使用说明</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../../dual_simmode/">双模式（无人机 + 水下机器人）</a>
+                </li>
+                <li class="toctree-l2"><a class="" href="https://openhutb.github.io/mujoco_plugin/underwater/">MuJoCo 插件</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">模拟</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../concept/">概念</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../modules/">模块</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../development/">开发</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">场景</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../map_twin/">地图孪生</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../assert_twin/">资产孪生</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../unreal_engine/">模拟引擎</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">其他</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../ref/">参考目录</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../ecology/">生态系统</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../contribution/">贡献指南</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../score/">空地一体实验数据上传</a>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../..">开源孪创</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../.." class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">打包版 Town10HD 的 UnderwaterROV 模型编译失败：AddDefault 的 TCHAR_TO_UTF8 悬垂指针导致 default 继承丢失（UE4.26 + hutb）</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/OpenHUTB/doc/edit/master/docs/test/mujoco_mjspec_adddefault_dangling.md"> 编辑页面</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <div><h1 id="town10hd-underwaterrov-adddefault-tchar_to_utf8-default-ue426-hutb">打包版 Town10HD 的 UnderwaterROV 模型编译失败：AddDefault 的 TCHAR_TO_UTF8 悬垂指针导致 default 继承丢失（UE4.26 + hutb）</h1>
+<p>本文记录打包版 Town10HD 中 <code>BP_UnderwaterROV</code> 的 MuJoCo 模型编译失败的问题：日志先出现 <code>[AddDefault] Could not find Parent Class 'ur5e'</code>，随后 MuJoCo 报 <code>size 0 must be positive in geom</code>（<code>UnderwaterROV_gripper_left_pad1</code>），导致 <code>AMjManager</code> 模型初始化失败。</p>
+<p>需要先说明证据边界：Town10HD 只有 <code>BP_UnderwaterROV</code>，<strong>日志中没有任何 G1</strong>；这份日志直接证明的是 <strong>ROV 自身在旧打包版就会编译失败并使得整个 <code>AMjManager</code>无法使用</strong>。之后按测试要求把 G1 放进默认 Town10HD 时，G1 与 ROV 共用同一个 <code>AMjManager</code> 模型，因此必须先修好 ROV 编译，否则同图中的 G1 也会被阻塞。修复后Town10HD 中 ROV 和 G1 都已同时编译成功。</p>
+<blockquote>
+<p>环境：Ubuntu20.04 + UE4.26 + hutb，打包产物 <code>Build/UE4Carla/c5f1f4884-dirty/LinuxNoEditor</code>
+相关文件：<code>Unreal/CarlaUE4/Plugins/UnrealRoboticsLab/Source/URLab/Private/MuJoCo/Core/Spec/MjSpecWrapper.cpp</code>、<code>Unreal/CarlaUE4/Plugins/UnrealRoboticsLab/Source/URLab/Private/MuJoCo/Core/MjArticulation.cpp</code>、<code>Unreal/CarlaUE4/Config/DefaultGame.ini</code>、Town10HD 地图（Content 仓库）。</p>
+</blockquote>
+<hr>
+<h2 id="1">1. 现象</h2>
+<ul>
+<li>旧打包版 Town10HD（当时地图中只有 <code>BP_UnderwaterROV</code>，没有 G1）启动时，首先出现一批 <code>AddDefault</code> 找不到父类的警告：</li>
+</ul>
+<p></p><div class="highlight"><pre><span></span><code>LogURLabWrapper: Warning: [AddDefault] Could not find Parent Class 'ur5e' for 'size3'
+LogURLabWrapper: Warning: [AddDefault] Could not find Parent Class 'ur5e' for 'collision'
+LogURLabWrapper: Warning: [AddDefault] Could not find Parent Class 'gripper_2f85' for 'gripper_collision'
+...
+</code></pre></div>
+- 接着 <code>AMjManager</code> 编译 MuJoCo 模型失败，报错元素是 <code>UnderwaterROV_gripper_left_pad1</code>：
+<p></p><div class="highlight"><pre><span></span><code>LogURLab: Error: Model compilation failed: Error: size 0 must be positive in geom
+Element name 'UnderwaterROV_gripper_left_pad1', id 71
+LogURLab: Error: Skipping RunMuJoCoAsync: m_model or m_data is invalid.
+</code></pre></div>
+- 所有 articulation 共用 <code>AMjManager</code> 的同一个 MuJoCo 模型；ROV 的模型编译失败会使整个 <code>Manager</code> 无效。因此后来把 G1 放入默认 Town10HD 时，G1 也会因为同一个 <code>Manager</code> 无法初始化而不能步进、无法创建自动 PD。
+- 注意：UE 的 <strong>cook / 打包阶段本身不会因此报错</strong>，失败发生在打包产物启动后 <code>AMjManager</code> 编译 MuJoCo 模型的阶段。
+<hr>
+<h2 id="2">2. 问题日志</h2>
+<h3 id="21-default">2.1 旧打包日志：default 继承链断裂</h3>
+<p>打包版 Town10HD 启动时，日志先出现 <code>AddDefault</code> 警告：</p>
+<div class="highlight"><pre><span></span><code>LogURLabWrapper: [AddDefault] Using root default for class 'main'
+LogURLabWrapper: [AddDefault] Linked Class 'ur5e' to Parent 'main'
+LogURLabWrapper: Warning: [AddDefault] Could not find Parent Class 'ur5e' for 'size3'
+LogURLabWrapper: Warning: [AddDefault] Could not find Parent Class 'size3' for 'size3_limited'
+LogURLabWrapper: Warning: [AddDefault] Could not find Parent Class 'ur5e' for 'size1'
+LogURLabWrapper: Warning: [AddDefault] Could not find Parent Class 'ur5e' for 'collision'
+LogURLabWrapper: Warning: [AddDefault] Could not find Parent Class 'collision' for 'eef_collision'
+LogURLabWrapper: Warning: [AddDefault] Could not find Parent Class 'ur5e' for 'visual'
+LogURLabWrapper: [AddDefault] Linked Class 'gripper_2f85' to Parent 'main'
+LogURLabWrapper: Warning: [AddDefault] Could not find Parent Class 'gripper_2f85' for 'gripper_collision'
+LogURLabWrapper: Warning: [AddDefault] Could not find Parent Class 'gripper_collision' for 'gripper_pad_box1'
+LogURLabWrapper: Warning: [AddDefault] Could not find Parent Class 'gripper_collision' for 'gripper_pad_box2'
+LogURLabWrapper: Warning: [AddDefault] Could not find Parent Class 'gripper_2f85' for 'gripper_coupler'
+LogURLabWrapper: Warning: [AddDefault] Could not find Parent Class 'gripper_2f85' for 'gripper_driver'
+LogURLabWrapper: Warning: [AddDefault] Could not find Parent Class 'gripper_2f85' for 'gripper_follower'
+LogURLabWrapper: Warning: [AddDefault] Could not find Parent Class 'gripper_2f85' for 'gripper_spring_link'
+LogURLabWrapper: Warning: [AddDefault] Could not find Parent Class 'gripper_2f85' for 'gripper_visual'
+</code></pre></div>
+<p>随后 <code>UnderwaterROV</code> 的 MuJoCo 模型在编译阶段失败：</p>
+<div class="highlight"><pre><span></span><code>LogURLab: [Setup] 'UnderwaterROV' actuators: total=11, defaults=4, registered=7
+LogURLab: [mjs_attach] 'UnderwaterROV' — Attaching child spec (element=0x173fb4f0) to world frame with prefix='UnderwaterROV_'
+LogURLab: [mjs_attach] 'UnderwaterROV' — SUCCESS (returned 0x174757e8). Prefix='UnderwaterROV_'
+LogURLab: Compiling MuJoCo model
+LogURLab: Error: Model compilation failed: Error: size 0 must be positive in geom
+Element name 'UnderwaterROV_gripper_left_pad1', id 71
+LogURLab: [AAMjManager] Registering 2 ZMQ callbacks on PhysicsEngine
+LogURLab: Error: Skipping RunMuJoCoAsync: m_model or m_data is invalid.
+</code></pre></div>
+<blockquote>
+<p>说明：日志中没有任何 G1 记录，Town10HD 当时只有 <code>BP_MjManager</code> 和 <code>BP_UnderwaterROV</code>。日志后半段加载 <code>/Game/URLabG1PDTest</code> 才是单独测试 G1 的地图，且 ROV 的失败发生在 Town10HD，不是 G1 与 ROV 同图失败的记录。它直接证明的是 <strong>ROV 自身模型编译失败</strong>；G1 受影响是因为两者共用同一个 <code>AMjManager</code> 模型，属于调用链上的必然结果，而不是另一条独立的 G1/ROV 冲突。</p>
+</blockquote>
+<hr>
+<h2 id="3">3. 根因分析</h2>
+<h3 id="31">3.1 调用链</h3>
+<p>完整调用链如下。<strong>行号基于 hdd4 工作区</strong>（submit 仓库可能因未提交改动而偏移，找函数名即可）：</p>
+<div class="highlight"><pre><span></span><code>AAMjManager::BeginPlay()                                  // AMjManager.cpp:87
+└─ Compile()                                              // AMjManager.cpp:137 → :70
+   └─ UMjPhysicsEngine::Compile()                         // MjPhysicsEngine.cpp:216
+      ├─ PreCompile()                                     // MjPhysicsEngine.cpp:146
+      │  ├─ m_spec = mj_makeSpec(); mj_defaultVFS(&amp;m_vfs) // 整个关卡唯一的根 spec
+      │  └─ GetAllActorsOfClass(...) -&gt; 遍历关卡 Actor    // :155-158
+      │     └─ AMjArticulation::Setup(m_spec, &amp;m_vfs)     // :168-171
+      │        ├─ m_ChildSpec = mj_makeSpec()             // MjArticulation.cpp:247
+      │        ├─ m_wrapper = FMujocoSpecWrapper(m_ChildSpec, m_vfs)
+      │        ├─ 1b. 标记全部 UMjDefault 的 bIsDefault
+      │        │      并从附加关系同步 ParentClassName    // :259-299
+      │        ├─ 2. 深度优先处理 default 树（父类先于子类）// :303-334
+      │        │  └─ ProcessDefaultTree(Def)
+      │        │     └─ FMujocoSpecWrapper::AddDefault(Def)// MjSpecWrapper.cpp:158
+      │        │        ├─ 旧代码：const char* ClassName =
+      │        │        │       TCHAR_TO_UTF8(*DefaultComp-&gt;ClassName)
+      │        │        │       // 临时 FTCHARToUTF8 在本行分号结束析构
+      │        │        ├─ parentDef = mjs_findDefault(Spec, ParentName)
+      │        │        ├─ def = mjs_addDefault(Spec, ClassName, parentDef)
+      │        │        │     └─ 读取已经悬垂的 ClassName → 注册名损坏
+      │        │        └─ DefaultComp-&gt;ExportTo(def)    // 写入 geom/joint 默认值
+      │        │
+      │        ├─ 3. 构建 body / geom / joint 层次       // MjArticulation.cpp:338-487
+      │        │  ├─ WorldBody-&gt;GetAttachChildren()      // :354
+      │        │  │  └─ 对每个根 UMjBody:
+      │        │  │     └─ UMjBody::Setup(nullptr, nullptr, m_wrapper) // :362
+      │        │  │        │                           // MjBody.cpp:95
+      │        │  │        ├─ Wrapper-&gt;CreateBody(...)   // :111 → mjs_addBody(...)
+      │        │  │        │                           // MjSpecWrapper.cpp:60-77
+      │        │  │        └─ 遍历 DirectChildren       // MjBody.cpp:146-225
+      │        │  │           ├─ UMjBody / UMjFrame -&gt; 递归 Setup   // :150-165
+      │        │  │           └─ IMjSpecElement::RegisterToSpec(...) // :192-203
+      │        │  │              ├─ UMjGeom::RegisterToSpec(...)      // MjGeom.cpp:556
+      │        │  │              │  ├─ SpecDef = mjs_findDefault(Spec, MjClassName) // :569
+      │        │  │              │  │     // 例：gripper_pad_box1 已被注册成损坏名
+      │        │  │              │  │     //     返回 nullptr
+      │        │  │              │  ├─ if (!SpecDef) SpecDef = mjs_getSpecDefault(Spec) // :570
+      │        │  │              │  ├─ mjs_addGeom(ParentBody, SpecDef) // :573
+      │        │  │              │  └─ ExportTo(geom, SpecDef)         // :746
+      │        │  │              │        // gripper_left_pad1 没有显式 size，
+      │        │  │              │        // 又没继承到 gripper_pad_box1 的 size
+      │        │  │              │        // → geom-&gt;size 保持 0
+      │        │  │              ├─ UMjJoint::RegisterToSpec(...)      // MjJoint.cpp
+      │        │  │              ├─ UMjActuator::RegisterToSpec(...)   // MjActuator.cpp
+      │        │  │              └─ 其他 IMjSpecElement（site/inertial 等）同理
+      │        │  │
+      │        │  ├─ 注册 worldbody 直接子组件              // MjArticulation.cpp:374-391
+      │        │  ├─ 注册 flexcomp                          // :393-421
+      │        │  └─ 注册 tendon / sensor / actuator / contact / equality / keyframe
+      │        │                                             // :423-487
+      │        │
+      │        └─ 4. mjs_attach：把 child spec 合并进根 spec // MjArticulation.cpp:489-533
+      │           ├─ parentWorld = mjs_findBody(Spec, "world")        // :489
+      │           ├─ attachmentFrame = mjs_addFrame(parentWorld, 0)   // :490
+      │           ├─ mjs_attach(attachmentFrame-&gt;element,             // :495
+      │           │             m_ChildSpec-&gt;element, *m_prefix, "")
+      │           │     └─ 成功：日志 [mjs_attach] ... SUCCESS
+      │           │        child spec 元素并入根 spec
+      │           └─ 用 ActorTransform 设置 attachmentFrame 位姿     // :519-531
+      │
+      ├─ UE_LOG(Log, "Compiling MuJoCo model")           // MjPhysicsEngine.cpp:220
+      ├─ m_model = mj_compile(m_spec, &amp;m_vfs)            // :226
+      │  └─ MuJoCo 编译根 spec 内所有已 attach 的模型
+      │     └─ 校验到 UnderwaterROV_gripper_left_pad1 -&gt; size=0
+      │        └─ 失败，返回 nullptr
+      ├─ if (!m_model)                                   // :228
+      │  ├─ spec_error = mjs_getError(m_spec)            // :230
+      │  │     = "Error: size 0 must be positive in geom\nElement name 'UnderwaterROV_gripper_left_pad1', id 71"
+      │  ├─ UE_LOG(Error, "Model compilation failed: %s")// :232
+      │  └─ return;                                      // :237
+      │        // m_data = mj_makeData(m_model) 不会执行（:308）
+      │        // ApplyOptions()/PostCompile() 也不会执行（:318-319）
+      │        // 因此各 articulation 的 PostSetup/自动 PD 也不会执行
+      │
+      └─ (返回 AAMjManager::BeginPlay)
+         └─ PhysicsEngine-&gt;RunMujocoAsync()               // AMjManager.cpp:174
+            └─ if (!m_model || !m_data)                   // MjPhysicsEngine.cpp:339
+               └─ UE_LOG(Error, "Skipping RunMuJoCoAsync: m_model or m_data is invalid.")
+                  return;                                 // :341-342
+                  // 物理异步循环没有启动，所有 articulation 都不会步进
+</code></pre></div>
+<p>关键顺序是：<code>AddDefault</code> 在步骤 2 已经因为悬垂 <code>ClassName</code> 把 default 名注册坏了；步骤 3 的 <code>UMjGeom::RegisterToSpec</code> 只是发现 <code>mjs_findDefault</code> 找不到 <code>gripper_pad_box1</code>，退回 spec 默认值，因此 <code>gripper_left_pad1</code> 的 <code>size</code> 留在 0；步骤 4 <code>mjs_attach</code> 把子 spec 合进根 spec 后，<code>mj_compile</code> 才统一校验并抛出 <code>size 0 must be positive in geom</code>，然后整个 <code>AMjManager</code> 的模型失效。</p>
+<h3 id="32-tchar_to_utf8">3.2 直接原因：<code>TCHAR_TO_UTF8</code> 返回临时对象缓冲区指针</h3>
+<p><code>MjSpecWrapper.cpp</code> 的旧写法：</p>
+<div class="highlight"><pre><span></span><code><span class="kt">void</span><span class="w"> </span><span class="nf">FMujocoSpecWrapper::AddDefault</span><span class="p">(</span><span class="n">UMjDefault</span><span class="o">*</span><span class="w"> </span><span class="n">DefaultComp</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">DefaultComp</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="p">;</span>
+
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="n">ClassName</span><span class="w"> </span><span class="o">=</span>
+<span class="w">        </span><span class="n">DefaultComp</span><span class="o">-&gt;</span><span class="n">ClassName</span><span class="p">.</span><span class="n">IsEmpty</span><span class="p">()</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="k">nullptr</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">TCHAR_TO_UTF8</span><span class="p">(</span><span class="o">*</span><span class="n">DefaultComp</span><span class="o">-&gt;</span><span class="n">ClassName</span><span class="p">);</span>
+
+<span class="w">    </span><span class="c1">// ... 中间还有 mjs_findDefault / UE_LOG 等语句 ...</span>
+
+
+<span class="w">    </span><span class="n">def</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">mjs_addDefault</span><span class="p">(</span><span class="n">Spec</span><span class="p">,</span><span class="w"> </span><span class="n">ClassName</span><span class="p">,</span><span class="w"> </span><span class="n">parentDef</span><span class="p">);</span><span class="w">   </span><span class="c1">// ClassName 已经悬垂</span>
+<span class="p">}</span>
+</code></pre></div>
+<p><code>TCHAR_TO_UTF8</code> 在 UE4.26 中的定义（<code>Engine/Source/Runtime/Core/Public/Containers/StringConv.h:1189</code>）：</p>
+<div class="highlight"><pre><span></span><code><span class="cp">#define TCHAR_TO_UTF8(str) (ANSICHAR*)FTCHARToUTF8((const TCHAR*)str).Get()</span>
+</code></pre></div>
+<p>它构造一个临时的 <code>FTCHARToUTF8</code> 对象并返回其内部缓冲区指针。临时对象只存活到<strong>当前完整表达式（分号）结束</strong>：</p>
+<ol>
+<li>声明 <code>ClassName</code> 的那一行执行完，临时 <code>FTCHARToUTF8</code> 析构，其缓冲区生命周期结束；</li>
+<li>后面 <code>mjs_findDefault</code>、<code>UE_LOG</code> 等调用继续使用栈，原缓冲区内容被覆盖；</li>
+<li>到 <code>mjs_addDefault(Spec, ClassName, parentDef)</code> 时，<code>ClassName</code> 已经是悬垂指针，读取属于未定义行为（use-after-free）；</li>
+<li>MuJoCo 因此把 default class 注册成了错误/空名称，后续 <code>mjs_findDefault("ur5e")</code> / <code>mjs_findDefault("gripper_2f85")</code> 找不到父类，<code>size3 -&gt; ur5e</code>、<code>gripper_* -&gt; gripper_2f85</code> 等继承链全部断开；</li>
+<li>依赖 default 继承的 geom 参数缺失，最终 <code>size=0</code> 导致整个 <code>AMjManager</code> 编译失败。</li>
+</ol>
+<p>UE 的头文件注释也明确警告过这种用法（<code>StringConv.h</code>）：</p>
+<div class="highlight"><pre><span></span><code><span class="c1">// const char* SomePointer = TCHAR_TO_ANSI(SomeUnicodeString); &lt;--- Bad!!!</span>
+</code></pre></div>
+<h3 id="33-tchar_to_utf8">3.3 为什么其他 <code>TCHAR_TO_UTF8</code> 调用不用改</h3>
+<p><code>MjSpecWrapper.cpp</code> 里还有多处 <code>TCHAR_TO_UTF8</code>，例如：</p>
+<div class="highlight"><pre><span></span><code><span class="n">mjs_setName</span><span class="p">(</span><span class="n">NewBody</span><span class="o">-&gt;</span><span class="n">element</span><span class="p">,</span><span class="w"> </span><span class="n">TCHAR_TO_UTF8</span><span class="p">(</span><span class="o">*</span><span class="n">Name</span><span class="p">));</span>
+<span class="n">mjs_findBody</span><span class="p">(</span><span class="n">Spec</span><span class="p">,</span><span class="w"> </span><span class="n">TCHAR_TO_UTF8</span><span class="p">(</span><span class="o">*</span><span class="n">ParentName</span><span class="p">));</span>
+</code></pre></div>
+<p>它们都是把转换结果<strong>直接作为函数实参</strong>传入：临时 <code>FTCHARToUTF8</code> 的生命周期覆盖整个函数调用，调用返回后才析构，因此是安全的。风险只出现在把 <code>TCHAR_TO_UTF8(...)</code> 的返回值保存到 <code>const char*</code> 变量、并在<strong>后续语句</strong>中继续使用的情况。</p>
+<h3 id="34">3.4 定位过程（可复用）</h3>
+<ol>
+<li>先看到 <code>size 0 must be positive in geom</code>，向前查同一时间段的 <code>LogURLabWrapper</code>，找到更早的根因日志 <code>[AddDefault] Could not find Parent Class 'ur5e' / 'gripper_2f85'</code>；</li>
+<li>在源码中搜索日志文本，定位到 <code>FMujocoSpecWrapper::AddDefault()</code>；</li>
+<li>检查 <code>Default</code> 处理顺序：<code>MjArticulation::Setup</code> 已经按父类先于子类处理，排除“注册顺序”问题；</li>
+<li>检查 UE 的 <code>TCHAR_TO_UTF8</code> 宏定义，确认它返回临时 <code>FTCHARToUTF8</code> 对象的缓冲区指针，而 <code>ClassName</code> 被保存到后续语句中使用；</li>
+<li>改为局部 <code>FTCHARToUTF8</code> 保活后重新打包，日志中 <code>ur5e</code> / <code>gripper_2f85</code> 全部出现 <code>Linked Class ... to Parent ...</code>，ROV 和 G1 同时编译通过。</li>
+</ol>
+<hr>
+<h2 id="4">4. 解决方案</h2>
+<p>修改 <code>Unreal/CarlaUE4/Plugins/UnrealRoboticsLab/Source/URLab/Private/MuJoCo/Core/Spec/MjSpecWrapper.cpp</code> 的 <code>FMujocoSpecWrapper::AddDefault()</code>：用局部 <code>FTCHARToUTF8</code> 对象保活转换缓冲区，再把 <code>.Get()</code> 传给 MuJoCo C API。</p>
+<div class="highlight"><pre><span></span><code><span class="w"> </span>void FMujocoSpecWrapper::AddDefault(UMjDefault* DefaultComp)
+<span class="w"> </span>{
+<span class="w"> </span>    if (!DefaultComp) return;
+
+<span class="gd">-    const char* ClassName = DefaultComp-&gt;ClassName.IsEmpty() ? nullptr : TCHAR_TO_UTF8(*DefaultComp-&gt;ClassName);</span>
+<span class="gd">-  </span>
+<span class="gi">+    FTCHARToUTF8 ClassNameConv(*DefaultComp-&gt;ClassName);</span>
+<span class="gi">+    const char* ClassName = DefaultComp-&gt;ClassName.IsEmpty() ? nullptr : ClassNameConv.Get();</span>
+<span class="gi">+</span>
+<span class="w"> </span>    mjsDefault* parentDef = nullptr;
+<span class="w"> </span>    if (!DefaultComp-&gt;ParentClassName.IsEmpty())
+<span class="w"> </span>    {
+<span class="gd">-        parentDef = mjs_findDefault(Spec, TCHAR_TO_UTF8(*DefaultComp-&gt;ParentClassName));</span>
+<span class="gi">+        FTCHARToUTF8 ParentNameConv(*DefaultComp-&gt;ParentClassName);</span>
+<span class="gi">+        parentDef = mjs_findDefault(Spec, ParentNameConv.Get());</span>
+<span class="w"> </span>        if (parentDef)
+<span class="w"> </span>        {
+<span class="w"> </span>             UE_LOG(LogURLabWrapper, Log, TEXT("[AddDefault] Linked Class '%s' to Parent '%s'"), *DefaultComp-&gt;ClassName, *DefaultComp-&gt;ParentClassName);
+</code></pre></div>
+<p>修改要点：</p>
+<ul>
+<li><code>ClassNameConv</code> 在函数作用域内保持存活，直到 <code>mjs_addDefault(Spec, ClassName, parentDef)</code> 及整个函数返回后才析构，<code>ClassName</code> 始终有效；</li>
+<li><code>ParentNameConv</code> 在 <code>if</code> 作用域内保活，覆盖 <code>mjs_findDefault</code> 调用；虽然直接把 <code>TCHAR_TO_UTF8(...)</code> 放进实参本身是安全的，改成显式局部对象后语义更清晰，也避免后续有人在两条语句之间复用该指针；</li>
+<li>空字符串和 <code>main</code> 分支的判断逻辑保持不变，只改变转换缓冲区的生命周期，不改变 default 的层次结构或导出顺序。</li>
+</ul>
+<p>考虑点：
+- <strong>排查范围</strong>：只改跨语句保存 <code>TCHAR_TO_UTF8</code> 结果的写法；直接作为函数实参的调用无需改动。仓库中其他同类模式（例如 <code>MjTendon.cpp</code> 中把 <code>TCHAR_TO_UTF8(*Wrap.SideSite)</code> 存入 <code>SideSiteStr</code> 后再调用 <code>mjs_wrapGeom</code>）也应按同样原则检查。</p>
+<hr>
+<h2 id="5">5. 总结</h2>
+<p>打包版 Town10HD 中的 <code>BP_UnderwaterROV</code> 因 <code>FMujocoSpecWrapper::AddDefault()</code> 中 <code>TCHAR_TO_UTF8</code> 临时对象悬垂而丢失 default 继承，<code>UnderwaterROV_gripper_left_pad1</code> 的 <code>size</code> 变为 0，导致 <code>AMjManager</code> 编译失败、<code>RunMuJoCoAsync</code> 被跳过。日志直接记录的是 Town10HD 中 ROV 单独的编译失败（当时地图还没有 G1）；由于 G1 测试要求放在默认 Town10HD。</p>
+<p>修复方式是在 <code>AddDefault</code> 中使用局部 <code>FTCHARToUTF8</code> 对象（<code>ClassNameConv</code> / <code>ParentNameConv</code>）让 UTF-8 缓冲区活到调用结束，再通过 <code>.Get()</code> 传给 <code>mjs_findDefault</code> / <code>mjs_addDefault</code>。重新编译打包后，Town10HD 中的 <code>UnderwaterROV</code> 和 G1 可以同时完成 MuJoCo 编译和运行，G1 自动 PD 正常创建并稳定站立（<code>base_z=0.811</code>），不再需要删除 <code>BP_UnderwaterROV</code>。</p></div>
+              
+            </div>
+          </div><footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+      <p>OpenHUTB 版权所有 &copy; 2026</p>
+  </div>
+
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/OpenHUTB/doc" style="color: #fcfcfc">OpenHUTB</a>
+        </span>
+    
+    
+    
+  </span>
+</div>
+    <script src="../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../..";</script>
+    <script src="../../js/theme_extra.js"></script>
+    <script src="../../js/theme.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.4/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+      <script src="https://cdn.rawgit.com/knsv/mermaid/6.0.0/dist/mermaid.min.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/raphael/2.2.7/raphael.min.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/underscore.js/1.8.3/underscore-min.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/js-sequence-diagrams/1.0.6/sequence-diagram-min.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/flowchart/1.6.5/flowchart.min.js"></script>
+      <script src="../../js/umlconvert.js"></script>
+      <script src="../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>
