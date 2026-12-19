@@ -212,6 +212,7 @@ smoke.test_geoconversion
 
 
 
+
 ### Windows 平台
 
 脚本`src\test>check.bat`用于启动windows平台下的测试，运行的第一个测试用例为：
@@ -374,4 +375,6 @@ python -m nose2 -v smoke.test_sync.TestSynchronousMode
 ## 常见失败排查
 
 - [check.smoke 失败：test_snapshot 随机大车在相邻出生点碰撞](smoke_test_snapshot_spawn_collision.md)
+
+- [MuJoCo 导入失败：AddDefault 的 TCHAR_TO_UTF8 悬垂指针导致 default 继承丢失](mujoco_mjspec_adddefault_dangling.md)
 
