@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>陆海空一体传感器测试 - 开源孪创</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../extra.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "\u9646\u6d77\u7a7a\u4e00\u4f53\u4f20\u611f\u5668\u6d4b\u8bd5";
+        var mkdocs_page_input_path = "sensor_fusion_test.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> 开源孪创
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="搜索文档" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption"><span class="caption-text">载具</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../vehicle/">无人车</a>
+                  </li>
+                  <li class="toctree-l1"><a class="" href="https://openhutb.github.io/air_doc/dev/Carla_Air/">无人机</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >潜水器</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../rov/">使用说明</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../dual_simmode/">双模式（无人机 + 水下机器人）</a>
+                </li>
+                <li class="toctree-l2"><a class="" href="https://openhutb.github.io/mujoco_plugin/underwater/">MuJoCo 插件</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">模拟</span></p>
+              <ul class="current">
+                  <li class="toctree-l1"><a class="reference internal" href="../concept/">概念</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../modules/">模块</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../development/">开发</a>
+                  </li>
+                  <li class="toctree-l1 current"><a class="reference internal current" href="#">陆海空一体传感器测试</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#_1">这是什么</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#_2">准备</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#_3">启动</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#_4">跑测试脚本</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#_5">预期输出</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#_6">关开关验证（确认测试真能抓坏）</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#ci">CI 里怎么跑</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#_7">常见问题</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#_8">相关文档</a>
+    </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">场景</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../map_twin/">地图孪生</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../assert_twin/">资产孪生</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../unreal_engine/">模拟引擎</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">其他</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../ref/">参考目录</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../ecology/">生态系统</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../contribution/">贡献指南</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../score/">空地一体实验数据上传</a>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">开源孪创</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">模拟</li>
+      <li class="breadcrumb-item active">陆海空一体传感器测试</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/OpenHUTB/doc/edit/master/docs/sensor_fusion_test.md"> 编辑页面</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <div><h1 id="5560">陆海空一体传感器测试（统一出口 5560）</h1>
+<p>传感器融合子系统把 <strong>Carla（地面）/ 无人机（AirSim）/ 水下机器人（MuJoCo）</strong> 三个域的传感器样本，统一成一条 ZMQ 出口（端口 <strong>5560</strong>）。本文用一条命令验证它确实在工作。</p>
+<h2 id="_1">这是什么</h2>
+<ul>
+<li>在 settings 里打开 <code>SensorFusion.Enabled</code> 后，仿真器每一帧把三域样本以一行 JSON 发到 <code>tcp://*:5560</code>（ZMQ PUB，订阅者只收不看）。</li>
+<li>测试脚本订阅 5560，检查四件事：<strong>有样本、三域都在（0=Carla、1=AirSim、2=MuJoCo）、字段齐全、时间单调（t_sim 不倒退）</strong>；任何一项不满足就报 FAIL 并以非 0 退出码结束（CI 也用它）。</li>
+</ul>
+<h2 id="_2">准备</h2>
+<ol>
+<li>安装依赖（<strong>需要 pyzmq</strong>）：</li>
+</ol>
+<div class="highlight"><pre><span></span><code><span class="n">pip</span> <span class="n">install</span> <span class="n">pyzmq</span>
+</code></pre></div>
+<ol>
+<li>准备 settings：用 hutb 仓库自带的 <code>Unreal/CarlaUE4/settings_sensorfusion.json</code>（双模式 + 传感器统一出口已打开），覆盖到 <code>settings.json</code>：</li>
+</ol>
+<div class="highlight"><pre><span></span><code><span class="nb">copy </span><span class="n">Unreal</span><span class="p">\</span><span class="n">CarlaUE4</span><span class="p">\</span><span class="n">settings_sensorfusion</span><span class="p">.</span><span class="n">json</span> <span class="n">Unreal</span><span class="p">\</span><span class="n">CarlaUE4</span><span class="p">\</span><span class="n">settings</span><span class="p">.</span><span class="n">json</span>
+</code></pre></div>
+<p>关键字段（JSON 不能写注释，含义见下表）：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">字段</th>
+<th style="text-align: left;">值</th>
+<th style="text-align: left;">作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>SimMode</code></td>
+<td style="text-align: left;"><code>Multirotor+Rov</code></td>
+<td style="text-align: left;">双模式（无人机 + 水下机器人），这样三域才齐</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>RovApiServerPort</code></td>
+<td style="text-align: left;"><code>41452</code></td>
+<td style="text-align: left;">双模式下 ROV API 端口（无人机仍是 41451）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>SensorFusion.Enabled</code></td>
+<td style="text-align: left;"><code>true</code></td>
+<td style="text-align: left;">传感器融合总开关（默认 false）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>SensorFusion.ZmqPort</code></td>
+<td style="text-align: left;"><code>5560</code></td>
+<td style="text-align: left;">统一出口端口</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>SensorFusion.ClockMode</code></td>
+<td style="text-align: left;"><code>realtime</code></td>
+<td style="text-align: left;">统一时钟模式（按真实帧间隔推进 T_sim）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>SensorFusion.ClockTakeover</code></td>
+<td style="text-align: left;"><code>true</code></td>
+<td style="text-align: left;">让 AirSim / MuJoCo 的时钟跟随统一时钟</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>SensorFusion.CollectCarla</code> / <code>CollectAirSim</code> / <code>CollectMujoco</code></td>
+<td style="text-align: left;"><code>true</code></td>
+<td style="text-align: left;">三域采集开关</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>SensorFusion.WaterPressure</code></td>
+<td style="text-align: left;"><code>true</code></td>
+<td style="text-align: left;">新传感器示例（水压传感器，编号 201）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>SensorFusion.LogPath</code></td>
+<td style="text-align: left;"><code>""</code></td>
+<td style="text-align: left;">留空 = 自动写到 <code>Saved/Logs/SensorFusion_&lt;时间&gt;.csv</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="_3">启动</h2>
+<p>和平常一样启动仿真（编辑器或打包版；双模式启动方式见 <a href="../dual_simmode/">双模式（无人机 + 水下机器人）</a>）。启动日志里应能看到：</p>
+<div class="highlight"><pre><span></span><code>SensorFusionSubsystem: enabled, clock mode=realtime ...
+SensorFusionSubsystem: ZMQ PUB outlet bound to tcp://*:5560 (non-blocking, drop on EAGAIN)
+</code></pre></div>
+<h2 id="_4">跑测试脚本</h2>
+<p>脚本在 hutb 仓库：<code>PythonAPI/test/sensorfusion/test_sensor_fusion.py</code></p>
+<div class="highlight"><pre><span></span><code><span class="n">python</span> <span class="n">PythonAPI</span><span class="p">\</span><span class="n">test</span><span class="p">\</span><span class="n">sensorfusion</span><span class="p">\</span><span class="n">test_sensor_fusion</span><span class="p">.</span><span class="n">py</span>
+</code></pre></div>
+<p>可选参数：<code>--zmq-port 5560</code>、<code>--carla-port 2000</code>（仿真不是默认 Carla 端口时用，例如 CI 用 3654）、<code>--no-carla-spawn</code>、<code>--duration 10</code>（采样秒数）、<code>--min-samples 50</code>、<code>--wait 60</code>（等仿真起来的最长秒数）。</p>
+<blockquote>
+<p>说明：Carla 域（0）的样本只在场景里有 Carla 车辆时才出现。脚本若发现没有 Carla 车，会自动用 Carla Python API 生成一辆（<code>vehicle.audi.a2</code>），测试结束后再销毁——所以本地只需要装好 <code>pyzmq</code>（以及 hutb/carla 的 Python 包）。</p>
+</blockquote>
+<h2 id="_5">预期输出</h2>
+<div class="highlight"><pre><span></span><code>carla vehicle      : spawned Carla vehicle id=25
+subscribing to tcp://127.0.0.1:5560 ...
+=== Sensor-fusion unified outlet test (tcp://127.0.0.1:5560) ===
+samples collected : 1431  (window 5.0 s)
+domains           : 0=Carla:221, 1=AirSim:550, 2=MuJoCo:660
+sensor types      : 3:110, 10:331, 11:220, 12:110, 13:220, 15:110, 16:110, 17:110, 201:110
+frame range       : 10690 .. 10800
+t_sim range       : 400.681505 .. 405.747457  (5.066 s)
+checks            : PASS (fields complete, 3 domains present, t_sim monotonic, frame monotonic)
+RESULT: PASS
+</code></pre></div>
+<p>（数字随运行时长/帧率变化，重点是最后一行 <code>RESULT: PASS</code> 与退出码 0。）</p>
+<h2 id="_6">关开关验证（确认测试真能抓坏）</h2>
+<ol>
+<li>把 <code>settings.json</code> 里 <code>SensorFusion.Enabled</code> 改成 <code>false</code>（或删掉整个 <code>SensorFusion</code> 块），重启仿真；</li>
+<li>再跑一次脚本 → 等待 <code>--wait</code> 秒后报：</li>
+</ol>
+<div class="highlight"><pre><span></span><code>FAIL: no samples received from tcp://127.0.0.1:5560 within 60 s.
+RESULT: FAIL
+</code></pre></div>
+<p>退出码为 <strong>1</strong>（非 0）。
+3. 改回 <code>true</code> 重启，再跑 → <code>RESULT: PASS</code>，退出码 0。</p>
+<h2 id="ci">CI 里怎么跑</h2>
+<p>hutb CI（<code>.github/workflows/build_windows.yml</code> 的 <code>test</code> 步骤）已加入：</p>
+<div class="highlight"><pre><span></span><code>make check.sensorfusion || exit /b 1
+</code></pre></div>
+<p>它等于 <code>Check.bat --sensorfusion</code>：先把包里的 <code>settings_sensorfusion.json</code> 复制成 <code>settings.json</code>，启动打包版仿真，再对 Python 3.7–3.14 的每个环境跑一遍本脚本（带 <code>--carla-port 3654</code>，因为 CI 的仿真用 3654 端口）。位置排在 <code>check.water</code> 之前（<code>check.water</code> 会切到水下模式，必须最后跑）。</p>
+<h2 id="_7">常见问题</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">现象</th>
+<th style="text-align: left;">原因</th>
+<th style="text-align: left;">处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>FAIL: no samples received ...</code></td>
+<td style="text-align: left;"><code>SensorFusion.Enabled</code> 没开、没重启、或端口不是 5560</td>
+<td style="text-align: left;">用 <code>settings_sensorfusion.json</code> 覆盖 settings.json 后重启；看启动日志有没有 <code>ZMQ PUB outlet bound to tcp://*:5560</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>ModuleNotFoundError: No module named 'zmq'</code></td>
+<td style="text-align: left;">没装 pyzmq</td>
+<td style="text-align: left;"><code>pip install pyzmq</code></td>
+</tr>
+<tr>
+<td style="text-align: left;">报缺某个域（如 <code>missing domain(s): 2(MuJoCo)</code>）</td>
+<td style="text-align: left;">不是双模式（没有 ROV）或 <code>CollectMujoco=false</code></td>
+<td style="text-align: left;">用 <code>settings_sensorfusion.json</code>（双模式）</td>
+</tr>
+<tr>
+<td style="text-align: left;">启动慢，等不到样本</td>
+<td style="text-align: left;">仿真还在加载</td>
+<td style="text-align: left;">加大 <code>--wait</code>（如 <code>--wait 120</code>）</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_8">相关文档</h2>
+<ul>
+<li><a href="../dual_simmode/">双模式（无人机 + 水下机器人）</a></li>
+<li><a href="../rov/">水下机器人（ROV）仿真</a></li>
+</ul></div>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../development/" class="btn btn-neutral float-left" title="开发"><span class="icon icon-circle-arrow-left"></span> 前一页</a>
+        <a href="../map_twin/" class="btn btn-neutral float-right" title="地图孪生">后一页 <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+      <p>OpenHUTB 版权所有 &copy; 2026</p>
+  </div>
+
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/OpenHUTB/doc" style="color: #fcfcfc">OpenHUTB</a>
+        </span>
+    
+    
+      <span><a href="../development/" style="color: #fcfcfc">&laquo; 前一页</a></span>
+    
+    
+      <span><a href="../map_twin/" style="color: #fcfcfc">后一页 &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.4/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+      <script src="https://cdn.rawgit.com/knsv/mermaid/6.0.0/dist/mermaid.min.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/raphael/2.2.7/raphael.min.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/underscore.js/1.8.3/underscore-min.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/js-sequence-diagrams/1.0.6/sequence-diagram-min.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/flowchart/1.6.5/flowchart.min.js"></script>
+      <script src="../js/umlconvert.js"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>
