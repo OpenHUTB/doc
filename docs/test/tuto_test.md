@@ -376,5 +376,7 @@ python -m nose2 -v smoke.test_sync.TestSynchronousMode
 
 - [check.smoke 失败：test_snapshot 随机大车在相邻出生点碰撞](smoke_test_snapshot_spawn_collision.md)
 
-- [MuJoCo 导入失败：AddDefault 的 TCHAR_TO_UTF8 悬垂指针导致 default 继承丢失](mujoco_mjspec_adddefault_dangling.md)
+- [打包版 Town10HD 的 UnderwaterROV 模型编译失败：AddDefault 的 TCHAR_TO_UTF8 悬垂指针导致 default 继承丢失](mujoco_mjspec_adddefault_dangling.md)
+
+- [check.mujoco 误报：打包版 G1 网格退化包围盒丢失中心偏移导致倒地](mujoco_g1_packaged_bbox_collision.md)
 
