@@ -3,10 +3,10 @@
 1. 在终端运行下面命令下载模拟器：
 	```shell
 	# Windows 系统的下载命令，运行 StartOpenHUTB.bat 启动模拟器，运行 StopOpenHUTB.bat 停止模拟器
-	curl -fsSL -o dl.bat https://openhutb.github.io/dl.bat && dl.bat
+	curl -fsSLo dl.bat https://openhutb.github.io/dl.bat && dl.bat
 
 	# Ubuntu 系统的下载命令，运行 CarlaUE4.sh 启动模拟器
-	curl -fsSL -o dl.sh https://openhutb.github.io/dl.sh && chmod +x dl.sh && ./dl.sh
+	curl -fsSL https://openhutb.github.io/dl.sh | bash
 	```
 
 2. 安装特定 Python 版本的功能包：`pip install PythonAPI/carla/dist/hutb-*.whl`（或者使用`pip install hutb` 安装 ），然后运行 [PythonAPI/examples](https://github.com/OpenHUTB/hutb/tree/hutb/PythonAPI/examples) 中的脚本（如果运行报错，请参考 [解决方法](faq/use_faq.md)）：
