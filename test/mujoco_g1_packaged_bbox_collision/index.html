@@ -136,6 +136,8 @@ OK
 <li>日志里自动 PD 已经创建、绑定并播种了 29 个位置目标，增益也是 <code>Kp=300 / Kv=5</code>。</li>
 </ul>
 <p>也就是说，不是“自动 PD 没创建”，而是 <strong>G1 在测试开始采样前就已经倒地，之后一直保持躺地高度</strong> <code>base_z≈0.203</code>，测试只检查了 <code>start - end</code> 所以误判通过。</p>
+<p>修改之后的效果：</p>
+<p><img alt="打包地图中站稳的 G1" src="../../img/test/mujoco_g1_packaged_bbox_collision/g1_standing.png"></p>
 <hr>
 <h2 id="2">2. 问题日志</h2>
 <h3 id="21">2.1 打包测试输出</h3>
