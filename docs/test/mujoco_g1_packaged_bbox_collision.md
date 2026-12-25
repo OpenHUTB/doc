@@ -28,6 +28,10 @@
 
 也就是说，不是“自动 PD 没创建”，而是 **G1 在测试开始采样前就已经倒地，之后一直保持躺地高度** `base_z≈0.203`，测试只检查了 `start - end` 所以误判通过。
 
+修改之后的效果：
+
+![打包地图中站稳的 G1](../img/test/mujoco_g1_packaged_bbox_collision/g1_standing.png)
+
 ---
 
 ## 2. 问题日志
