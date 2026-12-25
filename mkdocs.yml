@@ -71,6 +71,7 @@ nav:
   - 概念: 'concept.md'
   - 模块: 'modules.md'
   - 开发: 'development.md'
+  - 陆海空一体传感器测试: 'sensor_fusion_test.md'
 - 场景:
   - 地图孪生: 'map_twin.md'
   - 资产孪生: 'assert_twin.md'
