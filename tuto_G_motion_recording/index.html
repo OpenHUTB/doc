@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>动作场景批量录制 - 开源孪创</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../extra.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "\u52a8\u4f5c\u573a\u666f\u6279\u91cf\u5f55\u5236";
+        var mkdocs_page_input_path = "tuto_G_motion_recording.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> 开源孪创
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="搜索文档" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption"><span class="caption-text">载具</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../vehicle/">无人车</a>
+                  </li>
+                  <li class="toctree-l1"><a class="" href="https://openhutb.github.io/air_doc/dev/Carla_Air/">无人机</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >潜水器</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../rov/">使用说明</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../dual_simmode/">双模式（无人机 + 水下机器人）</a>
+                </li>
+                <li class="toctree-l2"><a class="" href="https://openhutb.github.io/mujoco_plugin/underwater/">MuJoCo 插件</a>
+                </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">模拟</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../concept/">概念</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../modules/">模块</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../development/">开发</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../sensor_fusion_test/">陆海空一体传感器测试</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">场景</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../map_twin/">地图孪生</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../assert_twin/">资产孪生</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../unreal_engine/">模拟引擎</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">其他</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../ref/">参考目录</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../ecology/">生态系统</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../contribution/">贡献指南</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../score/">空地一体实验数据上传</a>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">开源孪创</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">动作场景批量录制</li>
+    <li class="wy-breadcrumbs-aside">
+          <a href="https://github.com/OpenHUTB/doc/edit/master/docs/tuto_G_motion_recording.md"> 编辑页面</a>
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <div><h1 id="_1">动作场景批量录制</h1>
+<p>OpenHUTB 支持通过 Python API 控制场景和相机。本文介绍如何使用动作采集脚本，批量录制预先定义的行人和车辆动作，并检查录制画面是否重复。  </p>
+<h2 id="_2">适用情景</h2>
+<p>或许你会需要大量的视频来进行网络的训练或者是其他的用途，同时这些视频又不能过于重复，这时如果要手动去逐个录制肯定是非常耗费时间和精力的，所以我们提供了下述方法来使用HUTB模拟器进行预定义场景的自动化批量录制。<br>
+我们尽量让录制脚本通过自动调用不同的人物模型以及切换不同的录制角度和背景来不让多段同语义场景的视频重复。                                                                                                                    </p>
+<h2 id="_3">脚本与运行环境</h2>
+<p>我们提供一个<a href="https://github.com/OpenHUTB/doc/tree/master/src/motion">简单的批量录制框架</a>，你可以根据自己的需求来进行调整修改。<code>hutb_motion_main.py</code> 是采集入口，<code>motion_actions.py</code> 定义可录制的动作，运行时需要将两个文件放在同一目录。</p>
+<ol>
+<li>启动 OpenHUTB 并加载地图，确认 Python 客户端可以连接模拟器。采集脚本会控制同步模式，启动前请确认没有其他客户端控制同步模式，场景中也没有其他车辆或行人。</li>
+<li>在与模拟器版本匹配的 Python 环境中安装 <code>carla</code> 客户端、<code>numpy</code> 和 <code>opencv-python</code>。客户端安装可参考 <a href="../introduction/">入门文档</a>。</li>
+<li>在 PowerShell 中进入克隆得到的仓库根目录，再进入脚本目录。</li>
+</ol>
+<div class="highlight"><pre><span></span><code><span class="nb">cd </span><span class="p">.\</span><span class="n">src</span><span class="p">\</span><span class="n">motion</span>
+<span class="n">python</span> <span class="p">.\</span><span class="n">hutb_motion_main</span><span class="p">.</span><span class="n">py</span> <span class="p">-</span><span class="n">-list-actions</span>
+<span class="n">python</span> <span class="p">.\</span><span class="n">hutb_motion_main</span><span class="p">.</span><span class="n">py</span> <span class="p">-</span><span class="n">-help</span>
+</code></pre></div>
+<p>第一条 Python 命令列出已注册的动作。默认方案的 <code>--category all</code> 采集动作，包含行走、跑步和车辆行驶等。其他动作方案可查看 <code>--class-set</code> 参数。无人机动作还需要 <code>airsim</code> Python 包和运行着 <code>airsim.drone</code> 的空地一体场景。</p>
+<h2 id="_4">开始录制</h2>
+<p>以下命令在新目录中进行小规模试采，为每个默认动作录制 3 段视频。脚本将这 3 段分别分配到 <code>search</code>、<code>validation</code> 和 <code>test</code>。</p>
+<div class="highlight"><pre><span></span><code><span class="n">python</span> <span class="n">-u</span> <span class="p">.\</span><span class="n">hutb_motion_main</span><span class="p">.</span><span class="n">py</span> <span class="p">`</span>
+    <span class="p">-</span><span class="n">-output</span> <span class="p">.\</span><span class="n">dataset_example</span> <span class="p">`</span>
+    <span class="p">-</span><span class="n">-category</span> <span class="n">all</span> <span class="p">-</span><span class="n">-count</span> <span class="n">3</span> <span class="p">-</span><span class="n">-regions</span> <span class="n">3</span> <span class="p">-</span><span class="n">-keep-going</span>
+</code></pre></div>
+<p>脚本默认连接 <code>127.0.0.1:2000</code>，可用 <code>--host</code> 和 <code>--port</code> 修改。主要参数如下。</p>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--output</code></td>
+<td>输出数据集的目录，新建数据集时使用新目录</td>
+</tr>
+<tr>
+<td><code>--category</code></td>
+<td>选择动作，<code>all</code> 表示当前计划中的全部类别</td>
+</tr>
+<tr>
+<td><code>--count</code></td>
+<td>每类录制的片段数，至少为 3</td>
+</tr>
+<tr>
+<td><code>--regions</code></td>
+<td>采集区域数，范围为 3 至每类的片段数</td>
+</tr>
+<tr>
+<td><code>--keep-going</code></td>
+<td>某个样本重试耗尽后继续采集其他样本，失败样本仍需补采</td>
+</tr>
+</tbody>
+</table>
+<p>也可以指定动作名称，例如只录制行走和跑步。</p>
+<div class="highlight"><pre><span></span><code><span class="n">python</span> <span class="n">-u</span> <span class="p">.\</span><span class="n">hutb_motion_main</span><span class="p">.</span><span class="n">py</span> <span class="p">`</span>
+    <span class="p">-</span><span class="n">-output</span> <span class="p">.\</span><span class="n">dataset_selected</span> <span class="p">`</span>
+    <span class="p">-</span><span class="n">-category</span> <span class="n">walking</span> <span class="n">running</span> <span class="p">-</span><span class="n">-count</span> <span class="n">3</span> <span class="p">-</span><span class="n">-regions</span> <span class="n">3</span> <span class="p">-</span><span class="n">-keep-going</span>
+</code></pre></div>
+<p>这个例子会创建默认的 15 类地面动作计划，本次只录制其中两类。之后可在同一目录中沿用相同采集配置，指定其他类别继续录制。中断后使用原命令续采，脚本会读取已有计划并跳过已完成的样本。  </p>
+<h3 id="_5">录制示例</h3>
+<p><strong>车辆掉头</strong><br>
+<div class="video-container"><video style="position:relative;width:100%;height:22.172vw" loop controls autoplay alt="type:video"><source src="../img/motion_recording/vehicle_u_turn_search_001.mp4" type="video/mp4"></source></video></div><br>
+<div class="video-container"><video style="position:relative;width:100%;height:22.172vw" loop controls autoplay alt="type:video"><source src="../img/motion_recording/vehicle_u_turn_search_002.mp4" type="video/mp4"></source></video></div></p>
+<p>可以看到即使对同一个预定义的场景，我们的录制逻辑可以让同一种语义尽量的在不重复的背景以及录制角度下实现。<br>
+<strong>高抬腿</strong>
+<div class="video-container"><video style="position:relative;width:100%;height:22.172vw" loop controls autoplay alt="type:video"><source src="../img/motion_recording/kicking_search_001.mp4" type="video/mp4"></source></video></div><br>
+<div class="video-container"><video style="position:relative;width:100%;height:22.172vw" loop controls autoplay alt="type:video"><source src="../img/motion_recording/kicking_search_004.mp4" type="video/mp4"></source></video></div></p>
+<h2 id="_6">检查重复画面</h2>
+<p>采集时，每个新片段都会与当前数据集中已保存的片段比较。</p>
+<ol>
+<li>脚本计算完整原始 RGB 帧序列的 SHA-256。若与已保存片段的哈希一致，则拒绝该样本并重新尝试。</li>
+<li>脚本抽取片段中的 5 帧，分别比较整幅画面和主体区域的感知哈希。符合近似条件时，会将对应样本编号记录在逐样本元数据的 <code>quality.near_duplicate_samples</code> 中，供人工查看。</li>
+</ol>
+<p>疑似近重复片段会被记录并保存。感知哈希用于筛查，无法保证发现所有相似画面，建议结合 <code>preview</code> 中的视频人工检查主体、动作和背景。</p>
+<p>整个采集计划完成后，可以离线检查数据集。</p>
+<div class="highlight"><pre><span></span><code><span class="n">python</span> <span class="p">.\</span><span class="n">hutb_motion_main</span><span class="p">.</span><span class="n">py</span> <span class="p">-</span><span class="n">-validate-only</span> <span class="p">-</span><span class="n">-output</span> <span class="p">.\</span><span class="n">dataset_example</span>
+</code></pre></div>
+<p>检查会读取 NPZ 原始帧并核对签名、完全重复内容、清单和各类别数量，无需连接模拟器。如果只录制了计划中的部分动作，需要先完成整个计划再运行该命令。</p>
+<h3 id="_7">检查示例</h3>
+<p>这里我们录制2种语义场景，10段视频，然后运行检验命令<br>
+<img alt="数据集完整性检查结果" src="../img/motion_recording/data_process.png"><br>
+可以看到采集的数据在完整性上是否满足你的要求。</p>
+<h2 id="_8">输出文件</h2>
+<div class="highlight"><pre><span></span><code>dataset_example/
+├── collection_plan.json    采集计划
+├── manifest.csv            已完成的样本清单
+├── metadata/               采集信息和重复检查结果
+├── npz/                    原始 RGB 帧
+└── preview/                MP4 预览视频
+</code></pre></div>
+<p>默认每段视频为 40 帧、20 FPS、640 × 480 像素。NPZ 保存原始 RGB 帧，MP4 供预览使用。关于模拟时间和客户端同步的原理，可参考 <a href="../adv_synchrony_timestep/">同步和时间步长</a>。</p></div>
+              
+            </div>
+          </div><footer>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+      <p>OpenHUTB 版权所有 &copy; 2026</p>
+  </div>
+
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/OpenHUTB/doc" style="color: #fcfcfc">OpenHUTB</a>
+        </span>
+    
+    
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.4/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>
+      <script src="https://cdn.rawgit.com/knsv/mermaid/6.0.0/dist/mermaid.min.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/raphael/2.2.7/raphael.min.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/underscore.js/1.8.3/underscore-min.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/js-sequence-diagrams/1.0.6/sequence-diagram-min.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/flowchart/1.6.5/flowchart.min.js"></script>
+      <script src="../js/umlconvert.js"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>
