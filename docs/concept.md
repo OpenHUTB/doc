@@ -24,3 +24,5 @@
 [__责任敏感安全__](adv_rss.md) — OpenHUTB 客户端库中的责任敏感安全实现
 
 [__Carla 模式下的键盘输入__](simulator_keyboard_input.md) — 在模拟器窗口中玩游戏时使用的按键绑定
+
+[__动作场景批量录制__](tuto_G_motion_recording.md) — 批量采集预定义动作并检查重复画面
