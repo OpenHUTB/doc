@@ -1,5 +1,7 @@
 ## Windows 下 OpenRadioss 的使用
 
+注意：OpenRadioss 已被社区迁移至 [OpenCourant](https://github.com/OpenCourant/OpenCourant)，参考[机器学习在仿真结果预测中的部分应用](https://openhutb.github.io/eco/fem/)。
+
 ### 测试实例
 测试例子是 [车辆撞墙模拟](https://openradioss.atlassian.net/wiki/spaces/OPENRADIOSS/pages/47546369/HPC+Benchmark+Models#Taurus-10-Million-finite-elements) 的 [模型文件](https://openradioss.atlassian.net/wiki/download/attachments/47546369/Neon1m11_2017.zip?api=v2) 。
 

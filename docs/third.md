@@ -21,8 +21,6 @@
 
 [__OpenSCENARIO 播放器__](tuto_G_esmini.md) — 基本的 OpenSCENARIO 播放器
 
-[__OpenRadios 有限元模拟__](OpenRadioss/use_OpenRadioss_windows.md) — 针对动态负载下的高度非线性问题评估和优化产品性能
-
 [__RoadRunner__](https://ww2.mathworks.cn/help/roadrunner/index.html) — 用于构建静态场景
 
 [__RoadRunner Scenario__](https://ww2.mathworks.cn/help/roadrunner-scenario/index.html) — 用于构建动态交通场景
