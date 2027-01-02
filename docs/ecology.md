@@ -38,7 +38,7 @@
 
 [__驾驶基准__](benchmark_start.md) — 用于评估驾驶控制器（代理）并获取有关其性能的指标
 
-[__基准性能__](adv_benchmarking.md) — 分析 HUTB 在自己的环境中的性能
+[__基准性能__](adv_benchmarking.md) — 分析 OpenHUTB 在自己的环境中的性能
 
 [__驾驶基准结构__](benchmark_structure.md) — 驾驶基准模块的总体结构
 
@@ -46,7 +46,6 @@
 
 [__计算的基准性能指标__](benchmark_metrics.md) — 用于根据代理在基准测试期间执行的操作计算结果摘要
 
-[__OpenCourant 有限元模拟__](OpenRadioss/use_OpenRadioss_windows.md) — 针对动态负载下的高度非线性问题评估和优化产品性能
-
+[__OpenCourant 有限元模拟__](https://openhutb.github.io/eco/OpenCourant/) — 针对动态负载下的高度非线性问题评估和优化产品性能
 
 [__OpenHUTB 相关的第三方链接__](./third.md) — 其他相关链接
